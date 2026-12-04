@@ -77,16 +77,9 @@ ranges are the following:
 }
 
 For detailed information about the 4Wings AIS vessel presence API, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence
-}
-
-For more details on the 4Wings AIS vessel presence API data caveats, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
-}
+refer to the official Global Fishing Watch AIS Vessel Presence
+\href{https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence}{documentation}
+and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#ais-vessel-presence-caveats}{Data Caveats}
 }
 \examples{
 \dontrun{

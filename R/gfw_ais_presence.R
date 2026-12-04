@@ -43,12 +43,9 @@
 #'  + `>25` – Greater than 25 knots
 #'
 #' For detailed information about the 4Wings AIS vessel presence API, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence
-#'
-#' For more details on the 4Wings AIS vessel presence API data caveats, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
+#' refer to the official Global Fishing Watch AIS Vessel Presence
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence)
+#' and [Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#ais-vessel-presence-caveats)
 #'
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging

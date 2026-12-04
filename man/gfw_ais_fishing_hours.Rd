@@ -59,16 +59,10 @@ Retrieve apparent fishing hours derived from AIS data and convert response to ti
 }
 \details{
 For detailed information about the 4Wings AIS apparent fishing hours API,
-please refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#ais-apparent-fishing-effort
-}
+please refer to the official API Apparent Fishing Activity \href{https://globalfishingwatch.org/our-apis/documentation#ais-apparent-fishing-effort}{documentation} and
+\href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#apparent-fishing-activity}{Data Caveats}
 
-For more details on the 4Wings apparent fishing hours API data caveats,
-please refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort
-}
+See also \href{https://globalfishingwatch.org/dataset-and-code-fishing-activity/}{Datasets and Code: Apparent Fishing Activity}
 }
 \examples{
 \dontrun{
