@@ -3,8 +3,9 @@
 This is a major release of the package, with one key breaking change and many 
 additions and corrections.
 
-## Breaking change - `group-by = MMSI` and `group-by = VESSEL_ID` and new 
-`spatial-aggregation` parameter
+## Breaking change 
+
+### `group-by = MMSI` and `group-by = VESSEL_ID` and new `spatial-aggregation` parameter
 
 - Due to infrastructure constraints and an upstream data dependency issue, we 
 have paused the following specific query parameters: `group-by = MMSI` and 
@@ -16,13 +17,24 @@ package, and its default is `false`, so requests in previous versions of the
 package will fail. 
 
 - This version has been updated to implement `spatial_aggregation` and reflect 
-these changes. The main effect of this change is that 4wings requests grouped by
+these changes. The main effect of this change is that __4Wings requests grouped by
 `MMSI` and `VESSEL_ID` require `spatial_agreggation = TRUE`, and these results 
-will no longer have `lat` and `lon` columns. Only requests grouped by other 
+will no longer have `lat` and `lon` columns__. Only requests grouped by other 
 parameters (`FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`) will have spatialized results. 
 
 
 ## New functions and endpoints 
+
+- **`gfw_s2_vessel_detections()`** — new function implementing the Sentinel-2 
+vessel detections dataset. Works similarly to other 4Wings functions, and 
+includes a `filter_by` option to filter by vessel length (in meters):
+  - `length = "<20"`
+  - `length = "20-60"`
+  - `length = "60-100"`
+  - `length = ">100"`
+  
+  See the [Optical Sentinel 2 Vessel Detections](https://globalfishingwatch.org/our-apis/documentation/docs/v3/4wings#optical-sentinel-2-vessel-detections) documentation for more details 
+  
 
 - **`gfw_vessel_insights()`** — new function implementing the GFW Insights API. 
 Returns analytical indicators for one or more vessels. The `includes` parameter
@@ -40,6 +52,8 @@ and `"VESSEL-IDENTITY-MOU-LIST"` are not publicly available. Please reach out to
 apis@globalfishingwatch.org in case you want access to them.
 
 An accompanying vignette has been added to the package website.
+
+See the [Insights API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights) documentation for more details
 
 
 ## Bug fixes

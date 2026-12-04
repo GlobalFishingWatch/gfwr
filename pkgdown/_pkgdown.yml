@@ -12,6 +12,7 @@ articles:
   - articles/fishing_activity_maps
   - articles/sar_vessel_detections
 
+
 reference:
 - title: "Vessel identity"
   contents:
@@ -27,9 +28,10 @@ reference:
   - gfw_event
   - gfw_event_stats
   - gfw_vessel_insights
-- title: "SAR-based vessel detections"
+- title: "Satellite imagery vessel detections"
   contents:
   - gfw_sar_vessel_detections
+  - gfw_s2_vessel_detections
 - title: "Auxiliary functions"
   contents:
   - gfw_auth

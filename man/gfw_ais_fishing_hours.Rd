@@ -11,7 +11,8 @@ gfw_ais_fishing_hours(
   end_date = NULL,
   region_source = NULL,
   region = NULL,
-  group_by = NULL,
+  group_by = "VESSEL_ID",
+  spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -38,7 +39,11 @@ YYYY-MM-DD format and excluding this date.}
 \code{region_source = "USER_SHAPEFILE"}, \code{sf} shapefile with the area of interest.}
 
 \item{group_by}{Optional. Parameter to group by. Can be \code{"VESSEL_ID"}, \code{"FLAG"},
-\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}.}
+\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or
+\code{"MMSI"} is chosen, \code{spatial_aggregation} must be set to \code{TRUE}.}
+
+\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
+if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
 
 \item{filter_by}{Fields to filter AIS-based apparent fishing effort. Possible
 options are \code{flag}, \code{shipname}, \code{geartype} and \code{id} (to filter for vessel ids).
@@ -89,17 +94,18 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
 code_rfmo <- gfw_region_id(region_name = "IATTC", region_source = "RFMO")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
+           spatial_aggregation = TRUE,
            start_date = "2022-01-01",
            end_date = "2023-01-01",
            region = code_rfmo$id[1],
            region_source = "RFMO")
 #using a sf from disk /loading a test sf object
-data(test_shape)
+data(gfw_test_shape)
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
             temporal_resolution = "YEARLY",
             start_date = "2021-01-01",
             end_date = "2021-10-01",
-            region = test_shape,
+            region = gfw_test_shape,
             region_source = "USER_SHAPEFILE",
             print_request = TRUE)
 }

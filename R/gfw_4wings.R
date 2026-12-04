@@ -1,8 +1,8 @@
 #' Retrieve datasets from the 4 wings API
 #'
 #' This is the basic internal function to retrieve 4wings datasets.
-#' It is used under the hood by `gfw_ais_` and `gfw_sar_` functions, which are
-#' split because the source data (AIS vs SAR) their documentation and parameters
+#' It is used under the hood by `gfw_ais_`, `gfw_sar_` and `gfw_s2_` functions, which are
+#' split because the source data (AIS, SAR and Sentinel-2), their documentation and parameters
 #' differ
 #'
 #' @details
@@ -20,7 +20,7 @@
 #' @param spatial_resolution Raster spatial resolution. Can be `"LOW"` (0.1 degree)
 #'  or `"HIGH"` (0.01 degree).
 #' @param temporal_resolution Raster temporal resolution. Can be `"HOURLY"`,
-#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"`.
+#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"` or `"ENTIRE"`
 #' @param start_date Required. Start of date range to search events, in
 #' YYYY-MM-DD format and including this date.
 #' @param end_date Required. End of date range to search events, in
@@ -31,7 +31,8 @@
 #' `"RFMO"`, GFW region code (see [gfw_region_id()]). If
 #' `region_source = "USER_SHAPEFILE"`, `sf` shapefile with the area of interest.
 #' @param group_by Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
-#' `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
+#' `"GEARTYPE"`, `"FLAGANDGEARTYPE"`, `"MMSI"` or `"DETECT_ID"` (only available
+#' for Sentinel-2 detections).
 #' @param filter_by Fields to filter, variable depending on data source.
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging
@@ -80,6 +81,7 @@ gfw_4wings <- function(api_endpoint = "AIS",
   if (data == "AIS") dataset_type = "raster"
   if (data == "AISpres") dataset_type = "raster-pres"
   if (data == "SAR") dataset_type = "sar-presence"
+  if (data == "SENTINEL2") dataset_type = "sentinel-2"
   if (data == "INFRA") dataset_type = "public-fixed-infrastructure-filtered"
   #if (data == "SARinfra") dataset_type = "sar-infra"
 

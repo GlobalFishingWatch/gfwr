@@ -41,7 +41,8 @@ gfw_endpoint <- function(dataset_type,
     'raster' = "public-global-fishing-effort:latest",
     'raster-pres' = "public-global-presence:latest", ## New
     'sar-presence' = "public-global-sar-presence:latest",
-    'sar-infra' = "public-fixed-infrastructure-filtered:latest"
+    'sar-infra' = "public-fixed-infrastructure-filtered:latest",
+    'sentinel-2' = "public-global-sentinel2-presence:latest"
   )
 
   base <- httr2::request(gfw_base_url())
@@ -60,7 +61,7 @@ gfw_endpoint <- function(dataset_type,
       httr2::req_url_path_append('events') %>%
       httr2::req_url_query(!!!args)
 
-  } else if (dataset_type %in% c('raster', 'raster-pres', 'sar-presence')) {
+  } else if (dataset_type %in% c('raster', 'raster-pres', 'sar-presence', 'sentinel-2')) {
 
     args <- c(`datasets[0]` = dataset, args)
     endpoint <- base %>%

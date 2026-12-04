@@ -10,7 +10,7 @@
 #' @param spatial_resolution Raster spatial resolution. Can be `"LOW"` (0.1 degree)
 #'  or `"HIGH"` (0.01 degree).
 #' @param temporal_resolution Raster temporal resolution. Can be `"HOURLY"`,
-#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"`.
+#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"` or `"ENTIRE"`
 #' @param start_date Required. Start of date range to search events, in
 #' YYYY-MM-DD format and including this date.
 #' @param end_date Required. End of date range to search events, in

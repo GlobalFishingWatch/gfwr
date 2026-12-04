@@ -12,6 +12,7 @@ gfw_sar_vessel_detections(
   region_source = NULL,
   region = NULL,
   group_by = NULL,
+  spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -22,7 +23,7 @@ gfw_sar_vessel_detections(
 or \code{"HIGH"} (0.01 degree).}
 
 \item{temporal_resolution}{Raster temporal resolution. Can be \code{"HOURLY"},
-\code{"DAILY"}, \code{"MONTHLY"}, \code{"YEARLY"}.}
+\code{"DAILY"}, \code{"MONTHLY"}, \code{"YEARLY"} or \code{"ENTIRE"}}
 
 \item{start_date}{Required. Start of date range to search events, in
 YYYY-MM-DD format and including this date.}
@@ -38,7 +39,11 @@ YYYY-MM-DD format and excluding this date.}
 \code{region_source = "USER_SHAPEFILE"}, \code{sf} shapefile with the area of interest.}
 
 \item{group_by}{Optional. Parameter to group by. Can be \code{"VESSEL_ID"}, \code{"FLAG"},
-\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}.}
+\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or
+\code{"MMSI"} is chosen, \code{spatial_aggregation} must be set to \code{TRUE}.}
+
+\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
+if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
 
 \item{filter_by}{Fields to filter SAR vessel detections. See Details for
 possible options.}
@@ -98,6 +103,7 @@ gfw_sar_vessel_detections(spatial_resolution = "LOW",
 gfw_sar_vessel_detections(spatial_resolution = "LOW",
                           temporal_resolution = "YEARLY",
                           group_by = "VESSEL_ID",
+                          spatial_aggregation = FALSE,
                           filter_by = "matched = 'true'",
                           start_date = "2021-01-01",
                           end_date = "2022-01-01",
