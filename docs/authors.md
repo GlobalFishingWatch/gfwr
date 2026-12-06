@@ -21,12 +21,12 @@ Source:
 
 Sánchez-Tapia A, Clavelle T, Joo R, Miller N, Cornejo-Donoso J (2026).
 *gfwr: Access data from Global Fishing Watch APIs*. R package version
-3.0, <https://github.com/GlobalFishingWatch/gfwr>.
+4.0.0, <https://github.com/GlobalFishingWatch/gfwr>.
 
     @Manual{,
       title = {gfwr: Access data from Global Fishing Watch APIs},
       author = {Andrea Sánchez-Tapia and Tyler Clavelle and Rocío Joo and Nate Miller and Jorge Cornejo-Donoso},
       year = {2026},
-      note = {R package version 3.0},
+      note = {R package version 4.0.0},
       url = {https://github.com/GlobalFishingWatch/gfwr},
     }

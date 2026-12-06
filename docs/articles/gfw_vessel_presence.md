@@ -15,18 +15,30 @@ In this vignette we will explore several ways to call this function, and
 the filters that have been implemented in our APIs to support the
 exploration of this layer.
 
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [AIS Vessel Presence Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats),
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
+
 ## Setup
 
 To get started, first load the `gfwr` package and some of the packages
 we will use
 
 ``` r
+
 library(gfwr)
 ```
 
     ## ℹ Loading gfwr
 
 ``` r
+
 library(dplyr)
 library(tidyr)
 library(ggplot2)
@@ -44,6 +56,7 @@ in `gfwr` include the start of the interval and *exclude the last date*
 of the interval**:
 
 ``` r
+
 start_date <- '2024-01-01' # will be included
 end_date <- '2024-04-01'   # will be excluded. search will be up to 2024-03-31
 ```
@@ -59,12 +72,29 @@ Regional Fisheries Management Organization (RFMO).
 > **Note:** The use of a region is mandatory, as the API is not designed
 > to handle global requests
 
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [Region
+> Datasets](https://globalfishingwatch.org/our-apis/documentation#regions),
+> [EEZs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions),
+> [MPAs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition-2),
+> [RFMOs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo)
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
+
 The list of available regions for each type, and their `label` and `id`,
 can be accessed with the
 [`gfw_regions()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_regions.md)
 function.
 
 ``` r
+
 eez_regions <- gfw_regions(region_source = 'EEZ')
 eez_regions
 ## # A tibble: 285 × 5
@@ -96,6 +126,7 @@ To fetch the numeric code of the Senegal EEZ, let’s use
 [`gfw_region_id()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_region_id.md)
 
 ``` r
+
 # Use gfw_region_id function to get EEZ code for Senegal
 senegal_eez_code <- gfw_region_id(region = "Senegal", region_source = "EEZ")
 senegal_eez_code
@@ -123,75 +154,22 @@ for more info about these parameter options.
 
 Spatial resolution can be LOW = 0.1 degree or HIGH = 0.01 degree,
 
-``` r
-vp_senegal <- gfw_ais_presence(spatial_resolution = "LOW",
-                               temporal_resolution = "MONTHLY",
-                               start_date = start_date,
-                               end_date = end_date,
-                               region_source = "EEZ",
-                               region = 8371)
-vp_senegal
-## # A tibble: 4,183 × 5
-##      Lat   Lon `Time Range` `Vessel IDs` `Vessel Presence Hours`
-##    <dbl> <dbl> <chr>               <dbl>                   <dbl>
-##  1  14.5 -18   2024-02                55                     100
-##  2  11.6 -18.1 2024-01                22                      23
-##  3  11.4 -19.3 2024-01                10                      12
-##  4  14.2 -20   2024-01                 1                       1
-##  5  13.8 -20   2024-03                 3                       3
-##  6  13   -17.5 2024-01                28                      60
-##  7  14.6 -18.5 2024-03                36                      43
-##  8  15.4 -18.5 2024-02                33                      37
-##  9  11.9 -17.7 2024-02                56                      63
-## 10  11.8 -18.9 2024-02                10                      13
-## # ℹ 4,173 more rows
-```
-
-Without grouping variables, the function will return a number of
-`vessel ID`s present (for a definition of `Vessel ID` see our [vessel
-identity
-vignette](https://globalfishingwatch.github.io/gfwr/articles/identity))
-and the total vessel presence hours for each cell (lat, lon).
-
 The `Time Range` column will be expressed in the temporal units of the
 temporal resolution selected. In this example, `MONTHLY` will create a
 Time Range expressed in months: `YYYY-MM`
 
 Explore other temporal resolution and how the results vary.
 
-``` r
-vp_senegal <- gfw_ais_presence(spatial_resolution = "LOW",
-                               temporal_resolution = "YEARLY",
-                               start_date = start_date,
-                               end_date = end_date,
-                               region_source = "EEZ",
-                               region = 8371)
-vp_senegal
-## # A tibble: 1,446 × 5
-##      Lat   Lon `Time Range` `Vessel IDs` `Vessel Presence Hours`
-##    <dbl> <dbl>        <dbl>        <dbl>                   <dbl>
-##  1  13.9 -18           2024          154                     179
-##  2  11.4 -19.9         2024           10                      11
-##  3  12   -18.5         2024           50                      58
-##  4  15.8 -19.5         2024            9                      10
-##  5  12.4 -17.7         2024          192                     238
-##  6  12.3 -18.9         2024           22                      27
-##  7  12.2 -19.6         2024            5                       5
-##  8  15.4 -16.8         2024            1                       1
-##  9  14.4 -19.4         2024           20                      23
-## 10  15.6 -17.6         2024           34                      54
-## # ℹ 1,436 more rows
-```
-
 ## Grouping variables
 
 The outputs of
 [`gfw_ais_presence()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_presence.md)
-can be grouped by `FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` or
-`VESSEL_ID`. This will create extra grouping columns, and the number of
-vessel presence hours will be expressed accordingly.
+can be grouped by `FLAG`, `MMSI` or `VESSEL_ID`. This will create extra
+grouping columns, and the number of vessel presence hours will be
+expressed accordingly.
 
 ``` r
+
 vp_senegal_flag <- gfw_ais_presence(spatial_resolution = "LOW",
                                     temporal_resolution = "MONTHLY",
                                     group_by = "FLAG",
@@ -203,127 +181,85 @@ vp_senegal_flag |> count(flag) |> arrange((desc(n)))
 ## # A tibble: 84 × 2
 ##    flag      n
 ##    <chr> <int>
-##  1 LBR    2901
-##  2 MHL    2885
-##  3 PAN    2641
-##  4 MLT    2041
-##  5 SGP    1907
-##  6 BHS    1706
-##  7 HKG    1613
-##  8 ATG    1297
-##  9 NOR    1292
-## 10 PRT    1283
+##  1 MHL    2996
+##  2 LBR    2963
+##  3 PAN    2709
+##  4 MLT    2162
+##  5 SGP    1996
+##  6 BHS    1764
+##  7 HKG    1701
+##  8 NOR    1348
+##  9 ATG    1344
+## 10 PRT    1322
 ## # ℹ 74 more rows
 ```
 
-**Note** that these results are grouped by `Vessel ID`, which is not the
-same as grouping by number of vessels. Check our [vessel identity
-vignette](https://globalfishingwatch.github.io/gfwr/articles/identity)
-for more information.
-
-Grouping by MMSI will group the results at the MMSI scale, which can
-correspond to individual vessels, but this is not always the case.
+> **Note:** To get spatialized data, only `group_by = 'FLAG'` will work.
+> `MMSI` and `VESSEL_ID` can be used only if
+> `spatial_aggregation = TRUE` and will return regional summaries of
+> active vessels in the area.
 
 ``` r
-vp_senegal_MMSI <- gfw_ais_presence(spatial_resolution = "LOW",
+
+vp_senegal_VesselID <- gfw_ais_presence(spatial_resolution = "LOW",
                                     temporal_resolution = "MONTHLY",
-                                    group_by = "MMSI",
+                                    group_by = "VESSEL_ID",
+                                    spatial_aggregation = TRUE,
                                     start_date = start_date,
                                     end_date = end_date,
                                     region_source = "EEZ",
                                     region = 8371)
-vp_senegal_MMSI
-## # A tibble: 79,517 × 7
-##      Lat   Lon `Time Range`      mmsi `Entry Timestamp`   `Exit Timestamp`   
-##    <dbl> <dbl> <chr>            <dbl> <dttm>              <dttm>             
-##  1  12.6 -18   2024-03      636022921 2024-02-23 11:00:00 2024-03-26 06:00:00
-##  2  13.8 -17.9 2024-03      256615000 2024-03-01 17:00:00 2024-03-31 23:00:00
-##  3  12.8 -18.5 2024-02      312599000 2024-01-01 00:00:00 2024-03-19 01:00:00
-##  4  12.7 -19.1 2024-03      636021311 2024-03-15 09:00:00 2024-03-16 09:00:00
-##  5  15.4 -17.9 2024-03      257497000 2024-03-02 23:00:00 2024-03-04 00:00:00
-##  6  15.2 -18.9 2024-03      538009703 2024-02-11 05:00:00 2024-03-23 22:00:00
-##  7  15.2 -18   2024-01      255806252 2024-01-21 03:00:00 2024-01-21 22:00:00
-##  8  12.1 -18.2 2024-03      259081000 2024-03-13 19:00:00 2024-03-16 00:00:00
-##  9  14.1 -19.8 2024-03      310479000 2024-03-04 12:00:00 2024-03-28 09:00:00
-## 10  14.4 -19.3 2024-01      311000810 2024-01-17 00:00:00 2024-01-18 03:00:00
-## # ℹ 79,507 more rows
-## # ℹ 1 more variable: `Vessel Presence Hours` <dbl>
-```
-
-Finally, grouping by `Vessel ID` not only returns the `Vessel ID`s of
-the active vessels in the area, it also returns all the identity details
-about the vessels. Knowing this can help a lot in workflows that need
-detailed information about vessel identity, gears, and characteristics.
-
-``` r
-vp_senegal_vesselID <- gfw_ais_presence(spatial_resolution = "LOW",
-                                        temporal_resolution = "MONTHLY",
-                                        group_by = "VESSEL_ID",
-                                        start_date = start_date,
-                                        end_date = end_date,
-                                        region_source = "EEZ",
-                                        region = 8371)
-vp_senegal_vesselID
-## # A tibble: 79,535 × 16
-##      Lat   Lon `Time Range` `Vessel ID`  Flag  `Vessel Name` `Entry Timestamp`  
-##    <dbl> <dbl> <chr>        <chr>        <chr> <chr>         <dttm>             
-##  1  15.2 -18.3 2024-02      93323f113-3… MHL   GENCO MAGIC   2024-02-12 22:00:00
-##  2  12.7 -17.7 2024-03      ec156ddd3-3… SGP   MAERSK CONGO  2024-01-03 11:00:00
-##  3  14.5 -17.8 2024-02      eb11b5597-7… MHL   STAR CLEO     2024-02-20 13:00:00
-##  4  12.8 -17.2 2024-01      f976133c6-6… PLW   ZAGOR         2024-01-11 04:00:00
-##  5  15.1 -19.1 2024-03      02ab329d1-1… HKG   FRONT SUEZ    2024-02-05 20:00:00
-##  6  15.3 -17.4 2024-03      5cec5686e-e… NOR   STADT KINN    2024-01-28 07:00:00
-##  7  15.6 -18   2024-03      76ecd61f5-5… BRB   IDA           2024-03-26 18:00:00
-##  8  15   -17.7 2024-03      28efc6ece-e… PRT   MSC TALIA F   2024-01-02 14:00:00
-##  9  14.6 -17.8 2024-01      0a981eeba-a… LBR   MH PHOENIX B… 2024-01-14 11:00:00
-## 10  13   -18   2024-03      32a3c474e-e… LBR   MSC MICHELCA… 2024-02-09 21:00:00
-## # ℹ 79,525 more rows
-## # ℹ 9 more variables: `Exit Timestamp` <dttm>, `Gear Type` <chr>,
+vp_senegal_VesselID
+## # A tibble: 4,848 × 15
+##    `Time Range` `Vessel ID`              Flag  `Vessel Name` `Entry Timestamp`  
+##    <chr>        <chr>                    <chr> <chr>         <dttm>             
+##  1 2024-03      ddf812bea-aeb8-f7fb-2d0… HKG   "YM WIND"     2024-03-19 16:00:00
+##  2 2024-03      e706b47c5-5115-52c9-80d… GBR   "SKANDI SKAN… 2024-03-14 21:00:00
+##  3 2024-03      71c4f1024-4d3e-5a4b-a66… PRT   "BG GREEN"    2024-03-21 00:00:00
+##  4 2024-01      0356d0b4c-c2a6-a8a8-d0d… SEN   "M\\V  ADEAN… 2024-01-01 20:00:00
+##  5 2024-03      1d433b97d-d51f-d2b5-f58… MHL   "RIO DULCE"   2024-03-28 13:00:00
+##  6 2024-03      59d12bc92-2e2f-d7f8-ad2… LBR   "JONATHAN P"  2024-01-24 21:00:00
+##  7 2024-03      7c7a339da-a87d-ecf9-1c4… JPN   "GRACE DAHLI… 2024-03-14 02:00:00
+##  8 2024-02      87f437082-27d9-22dd-249… CYP   "ESL AFRICA"  2024-01-13 08:00:00
+##  9 2024-03      d9b062f9d-de93-3a60-dd7… CHN   "HAI FENG 82… 2024-01-09 08:00:00
+## 10 2024-03      6bafda8c1-1f6f-e049-89b… CYP   "ESL AUSTRAL… 2024-01-05 22:00:00
+## # ℹ 4,838 more rows
+## # ℹ 10 more variables: `Exit Timestamp` <dttm>, `Gear Type` <chr>,
 ## #   `Vessel Type` <chr>, MMSI <dbl>, IMO <dbl>, CallSign <chr>,
 ## #   `First Transmission Date` <dttm>, `Last Transmission Date` <dttm>,
-## #   `Vessel Presence Hours` <dbl>
+## #   Speed <dbl>, `Vessel Presence Hours` <dbl>
 ```
 
-The columns include Lat, Lon, Time Range, Vessel ID, Flag, Vessel Name,
-Entry Timestamp, Exit Timestamp, Gear Type, Vessel Type, MMSI, IMO,
-CallSign, First Transmission Date, Last Transmission Date, Vessel
-Presence Hours.
+The columns include Time Range, Vessel ID, Flag, Vessel Name, Entry
+Timestamp, Exit Timestamp, Gear Type, Vessel Type, MMSI, IMO, CallSign,
+First Transmission Date, Last Transmission Date, Speed, Vessel Presence
+Hours and the geartype and vessel type information from GFW’s vessel
+classification model.
 
 ``` r
-vp_senegal_vesselID |> count(`Gear Type`)
-## # A tibble: 17 × 2
+
+vp_senegal_VesselID |> count(`Gear Type`, sort = TRUE)
+## # A tibble: 18 × 2
 ##    `Gear Type`             n
 ##    <chr>               <int>
-##  1 BUNKER                278
-##  2 CARGO               40039
-##  3 CARRIER              2024
-##  4 DRIFTING_LONGLINES    349
-##  5 FISHING               435
-##  6 GEAR                   29
-##  7 INCONCLUSIVE          386
-##  8 OTHER               27771
-##  9 OTHER_PURSE_SEINES     62
-## 10 PASSENGER            1313
-## 11 POLE_AND_LINE          18
-## 12 PURSE_SEINES           56
-## 13 PURSE_SEINE_SUPPORT    25
-## 14 SEISMIC_VESSEL        414
-## 15 SET_LONGLINES          46
-## 16 TRAWLERS             5893
-## 17 TUNA_PURSE_SEINES     397
-vp_senegal_vesselID |> count(`Vessel Type`)
-## # A tibble: 9 × 2
-##   `Vessel Type`      n
-##   <chr>          <int>
-## 1 BUNKER           278
-## 2 CARGO          40052
-## 3 CARRIER         2024
-## 4 FISHING         7643
-## 5 GEAR              33
-## 6 OTHER          27753
-## 7 PASSENGER       1313
-## 8 SEISMIC_VESSEL   414
-## 9 SUPPORT           25
+##  1 CARGO                2615
+##  2 TANKER               1171
+##  3 TRAWLERS              316
+##  4 OTHER_NON_FISHING     221
+##  5 INSUFFICIENT_DATA     194
+##  6 CARRIER               109
+##  7 PASSENGER              93
+##  8 FISHING                37
+##  9 TUNA_PURSE_SEINES      32
+## 10 DRIFTING_LONGLINES     15
+## 11 CARGO_OR_TANKER        12
+## 12 BUNKER                 11
+## 13 SEISMIC_VESSEL          8
+## 14 DREDGE_NON_FISHING      6
+## 15 GEAR                    5
+## 16 FIXED_GEAR              1
+## 17 PURSE_SEINE_SUPPORT     1
+## 18 SET_LONGLINES           1
 ```
 
 ## Mapping vessel presence with ggplot2
@@ -331,6 +267,7 @@ vp_senegal_vesselID |> count(`Vessel Type`)
 Before mapping let’s define a theme using `ggplot2`
 
 ``` r
+
 # Map theme with dark background
 map_theme <- ggplot2::theme_minimal() + 
   ggplot2::theme(
@@ -350,34 +287,31 @@ map_speed_light <- viridis::turbo(3, begin = 0.5)
 ```
 
 And let’s map the original vessel presence dataset for January-March
-2024:
+2024. To get spatialized data, we need to `group_by = 'FLAG'`.
 
 ``` r
-vp_senegal
-## # A tibble: 1,446 × 5
-##      Lat   Lon `Time Range` `Vessel IDs` `Vessel Presence Hours`
-##    <dbl> <dbl>        <dbl>        <dbl>                   <dbl>
-##  1  13.9 -18           2024          154                     179
-##  2  11.4 -19.9         2024           10                      11
-##  3  12   -18.5         2024           50                      58
-##  4  15.8 -19.5         2024            9                      10
-##  5  12.4 -17.7         2024          192                     238
-##  6  12.3 -18.9         2024           22                      27
-##  7  12.2 -19.6         2024            5                       5
-##  8  15.4 -16.8         2024            1                       1
-##  9  14.4 -19.4         2024           20                      23
-## 10  15.6 -17.6         2024           34                      54
-## # ℹ 1,436 more rows
+
+
+vp_senegal <- gfw_ais_presence(spatial_resolution = "LOW",
+                               temporal_resolution = "MONTHLY",
+                               group_by = "FLAG",
+                               start_date = start_date,
+                               end_date = end_date,
+                               region_source = "EEZ",
+                               region = 8371)
 ```
 
 We can use `ggplot2` and `geom_tile` to plot the data.
 
 ``` r
+
 vp_senegal |> 
+  group_by(Lat, Lon) |> 
+  summarize(`Total Presence Hours` = sum(`Vessel Presence Hours`)) |> 
   ggplot() +
   geom_tile(aes(x = Lon,
                 y = Lat,
-                fill = `Vessel Presence Hours`)) +
+                fill = `Total Presence Hours`)) +
   geom_sf(data = ne_countries(returnclass = "sf", scale = "medium")) +
   coord_sf(xlim = c(min(vp_senegal$Lon), max(vp_senegal$Lon)),
            ylim = c(min(vp_senegal$Lat), max(vp_senegal$Lat))) +
@@ -390,6 +324,12 @@ vp_senegal |>
        subtitle = glue("{start_date} to {end_date}"),
        fill = "Vessel presence hours (log)") +
   map_theme
+## `summarise()` has regrouped the output.
+## ℹ Summaries were computed grouped by Lat and Lon.
+## ℹ Output is grouped by Lat.
+## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+## ℹ Use `summarise(.by = c(Lat, Lon))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
 ```
 
 ![A map of Vessel Presence in the Senegalese EEZ. The scale is
@@ -414,6 +354,7 @@ Using the filter will subset the activity raster to the activity that
 happened in the speed range:
 
 ``` r
+
 eez_vessel_presence_speed <- gfw_ais_presence(
   spatial_resolution = "LOW",
   temporal_resolution = "MONTHLY",
@@ -425,20 +366,20 @@ eez_vessel_presence_speed <- gfw_ais_presence(
   region_source = "EEZ"
   )
 eez_vessel_presence_speed
-## # A tibble: 9,402 × 6
+## # A tibble: 10,351 × 6
 ##      Lat   Lon `Time Range` flag  `Vessel IDs` `Vessel Presence Hours`
 ##    <dbl> <dbl> <chr>        <chr>        <dbl>                   <dbl>
-##  1  15.6 -17.8 2024-03      ATG              1                       2
+##  1  15.6 -17.8 2024-03      ATG              1                       1
 ##  2  15   -18.2 2024-03      MHL              1                       1
 ##  3  16.1 -17.1 2024-03      PAN              1                       4
 ##  4  13.6 -17.5 2024-02      BLZ              1                       1
-##  5  15.2 -17.2 2024-01      LBR              1                       1
-##  6  14.2 -17.5 2024-01      ESP              1                       1
-##  7  13.9 -17.9 2024-02      HKG              1                       2
-##  8  15.1 -17.7 2024-01      LBR              2                       2
+##  5  15.1 -17.7 2024-01      LBR              1                       1
+##  6  14.2 -17.5 2024-01      ESP              1                       2
+##  7  13.9 -17.9 2024-02      HKG              1                       1
+##  8  15   -18.5 2024-03      ATG              1                       1
 ##  9  15.6 -18.6 2024-03      LBR              1                       1
 ## 10  15.7 -18.1 2024-03      LBR              1                       1
-## # ℹ 9,392 more rows
+## # ℹ 10,341 more rows
 ```
 
 > *Note:* The output won’t have an indication of the speed filter that
@@ -466,6 +407,7 @@ across the desired speed categories. Let’s make another example in the
 Mexico EEZ.
 
 ``` r
+
 id <- gfw_region_id("Mexico") |> 
   filter(POL_TYPE == "200NM") |> 
   dplyr::pull(id)
@@ -484,7 +426,7 @@ vp_all_speeds <- purrr::map(sp,
                            ~gfw_ais_presence(
                              spatial_resolution = "LOW",
                              temporal_resolution = "MONTHLY",
-                             group_by = "VESSEL_ID",
+                             group_by = "FLAG",
                              filter_by = .x,
                              start_date = start_date,
                              end_date = end_date,
@@ -531,37 +473,6 @@ ggplot() +
 
 ![](gfw_vessel_presence_files/figure-html/advanced_gfw_speed-1.png)
 
-Since the request retrieved the data grouped by `vessel ID`, we have
-gear types, vessel types and other identity markers that can help filter
-and refine the visualization.
-
-``` r
-vp_all_speeds |>   
-  filter(`Vessel Type` %in% c("FISHING", "CARGO"),
-         speed %in% c("6-10", "10-15")) |> 
-  ggplot() +
-  geom_tile(aes(x = Lon,
-                y = Lat,
-                fill = `Vessel Presence Hours`)) +
-  geom_sf(data = ne_countries(returnclass = "sf", scale = "medium")) +
-  coord_sf(xlim = c(min(vp_all_speeds$Lon),
-                    max(vp_all_speeds$Lon)),
-           ylim = c(min(vp_all_speeds$Lat),
-                    max(vp_all_speeds$Lat))) +
-  scale_fill_gradientn(
-    transform = 'log10',
-    colors = map_speed_light, 
-    na.value = NA,
-    labels = scales::comma) +
-  facet_grid(speed~`Vessel Type`) +
-  labs(title = "Vessel Presence hours in Mexico's EEZ",
-       subtitle = paste("For 6-10 knots and 10-15 knots and cargo vs. fishing vessel types"),
-       fill = "Presence hours (log10)")  + 
-  map_theme
-```
-
-![](gfw_vessel_presence_files/figure-html/fishing_cargo-1.png)
-
 ### Bivariate plots of speed and vessel presence hours
 
 Vessel presence and speed may be better visualized using a bivariate
@@ -569,6 +480,7 @@ plot, to distinguish areas with different levels of vessel density from
 areas where vessels transit at high or low speeds.
 
 ``` r
+
 vp_all_speeds <- vp_all_speeds |> 
   mutate(speed_nb = case_when(
     speed == "<2" ~ 2, 

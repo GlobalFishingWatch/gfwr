@@ -13,29 +13,6 @@
 #' @return The result of calling `rhs(lhs)`.
 NULL
 
-#' Null coalescing operator
-#'
-#' Returns the left-hand side if it is not `NULL`; otherwise, returns the
-#' right-hand side.
-#'
-#' This operator is re-exported from \pkg{rlang}. Starting with \pkg{rlang}
-#' 1.1.3, \code{\%||\%} is re-exported from \pkg{base} on newer R versions
-#' to avoid namespace conflicts. On older R versions, \pkg{rlang} provides
-#' the operator.
-#'
-#' See \code{rlang::\link[rlang:op-null-default]{\%||\%}} for details.
-#'
-#' @name %||%
-#' @rdname null-coalesce
-#' @keywords internal
-#' @export
-#' @importFrom rlang %||%
-#' @usage lhs \%||% rhs
-#' @param lhs A value that may be `NULL`.
-#' @param rhs A fallback value returned when `lhs` is `NULL`.
-#' @return `lhs` if it is not `NULL`; otherwise, `rhs`.
-NULL
-
 #' Get the Global Fishing Watch API base URL
 #'
 #' Returns the `GFW_BASE_URL` environment variable if it is set and not empty
@@ -55,8 +32,8 @@ gfw_base_url <- function() {
   return(url) # nolint: return_linter.
 }
 
-#'
 #' Get user API token from .Renviron
+#'
 #' @name gfw_auth
 #' @export
 gfw_auth <- function() {
@@ -71,7 +48,7 @@ gfw_auth <- function() {
 #' @keywords internal
 gfw_user_agent <- function() {
   # Define user agent version
-  return("gfwr/3.0.0 (https://github.com/GlobalFishingWatch/gfwr)")
+  return("gfwr/4.0.0 (https://github.com/GlobalFishingWatch/gfwr)")
 }
 
 #' Basic function to make length 1 lists into characters
@@ -287,7 +264,7 @@ gfw_api_request <- function(endpoint, key) {
       responses[[length(responses) + 1]] <- next_response
 
       # Pull out nextOffset of latest API response
-      next_off <- response$nextOffset
+      next_off <- next_response$nextOffset
       # next_off <- ifelse(is.null(response$nextOffset), total, response$nextOffset)
     # }
   }

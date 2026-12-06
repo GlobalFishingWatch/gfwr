@@ -7,9 +7,11 @@ articles:
   navbar: ~
   contents:
   - articles/identity
+  - articles/insights
   - articles/gfw_vessel_presence
   - articles/fishing_activity_maps
   - articles/sar_vessel_detections
+
 
 reference:
 - title: "Vessel identity"
@@ -26,9 +28,17 @@ reference:
   - gfw_event
   - gfw_event_stats
   - gfw_vessel_insights
-- title: "SAR-based vessel detections"
+- title: "Satellite imagery vessel detections"
   contents:
   - gfw_sar_vessel_detections
+  - gfw_s2_vessel_detections
+- title: "Bulk Downloads API"
+  desc: "Currently available for downloading Fixed Infrastructure data detections based on Sentinel-1 and Sentinel-2"
+  contents:
+  - gfw_bulk_report_create
+  - gfw_bulk_report_by_id
+  - gfw_bulk_report_get_all
+  - gfw_bulk_report_download
 - title: "Auxiliary functions"
   contents:
   - gfw_auth

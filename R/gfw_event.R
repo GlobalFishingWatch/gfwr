@@ -92,7 +92,7 @@
 #'           vessels = c("8c7304226-6c71-edbe-0b63-c246734b3c01"),
 #'           start_date = "2017-01-26",
 #'           end_date = "2017-12-31",
-#'           confidence = c(3, 4), # only for port visits
+#'           confidences = c(3, 4), # only for port visits
 #'           key = gfw_auth())
 #'  #encounters
 #'  gfw_event(event_type = "ENCOUNTER",
@@ -243,7 +243,7 @@ gfw_event <- function(event_type,
     'FISHING' = "public-global-fishing-events:latest",
     'GAP' = "public-global-gaps-events:latest",
     'LOITERING' = "public-global-loitering-events:latest",
-    'PORT_VISIT' = "public-global-port-visits-c2-events:latest"
+    'PORT_VISIT' = "public-global-port-visits-events:latest"
   )
 
   # Modify base URL with query parameters

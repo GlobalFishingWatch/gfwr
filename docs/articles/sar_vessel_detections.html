@@ -12,8 +12,8 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Introduction to SAR vessel detections">
 </head>
@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gfwr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/identity.html">Using `gfw_vessel_info()`: the basics of vessel identity in Global Fishing Watch and `gfwr`</a></li>
+    <li><a class="dropdown-item" href="../articles/insights.html">Using `gfw_vessel_insights()`: vessel-level indicators from the Global Fishing Watch Insights API</a></li>
     <li><a class="dropdown-item" href="../articles/gfw_vessel_presence.html">Exploring the vessel presence layer in `gfwr`</a></li>
     <li><a class="dropdown-item" href="../articles/fishing_activity_maps.html">Making fishing activity maps with `gfwr`</a></li>
     <li><a class="dropdown-item" href="../articles/sar_vessel_detections.html">Introduction to SAR vessel detections</a></li>
@@ -82,6 +83,14 @@ access Global Fishing Watch’s dataset containing vessels detections
 using <strong>Sentinel-1 Synthetic Aperture Radar (SAR)</strong>,
 initially published in <a href="https://doi.org/10.1038/s41586-023-06825-8" class="external-link">Paolo <em>et al.</em>
 2024</a>.</p>
+<blockquote>
+<p><strong>Note:</strong> See the <a href="https://globalfishingwatch.org/our-apis/documentation#api-dataset" class="external-link">Datasets</a>,
+<a href="https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats" class="external-link">SAR
+Vessel Detections Data Caveats</a>, and <a href="https://globalfishingwatch.org/our-apis/documentation#terms-of-use" class="external-link">Terms
+of Use</a> pages in the <a href="https://globalfishingwatch.org/our-apis/documentation#introduction" class="external-link">GFW
+API documentation</a> for details on GFW data, API licenses, and rate
+limits.</p>
+</blockquote>
 <p>This dataset is available publicly in Global Fishing Watch platforms,
 including our map, APIs, and R and python packages.</p>
 <p><code><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections()</a></code> has the same general
@@ -138,6 +147,17 @@ contrary tends to be true.</p></li>
 <code>filter_by</code> options will return a simple <code>tibble</code>
 object with the number of <code>vesselIDs</code> detected and the number
 of detections by pixel, at the requested resolution.</p>
+<blockquote>
+<p><strong>Note:</strong> See the <a href="https://globalfishingwatch.org/our-apis/documentation#api-dataset" class="external-link">Datasets</a>,
+<a href="https://globalfishingwatch.org/our-apis/documentation#regions" class="external-link">Region
+Datasets</a>, <a href="https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions" class="external-link">EEZs
+Data Caveats</a>, <a href="https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition-2" class="external-link">MPAs
+Data Caveats</a>, <a href="https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo" class="external-link">RFMOs
+Data Caveats</a> and <a href="https://globalfishingwatch.org/our-apis/documentation#terms-of-use" class="external-link">Terms
+of Use</a> pages in the <a href="https://globalfishingwatch.org/our-apis/documentation#introduction" class="external-link">GFW
+API documentation</a> for details on GFW data, API licenses, and rate
+limits.</p>
+</blockquote>
 <p>Let’s request the monthly detections in the Brazil EEZ for 2023.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">id</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_region_id.html">gfw_region_id</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"Brazil"</span>, region_source <span class="op">=</span> <span class="st">"EEZ"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
@@ -154,27 +174,26 @@ of detections by pixel, at the requested resolution.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 11,522 × 5</span></span></span>
 <span><span class="co">#&gt;      Lat   Lon `Time Range` `Vessel IDs` Detections</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>   4.2 -<span style="color: #BB0000;">50.9</span> 2023-04                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> -<span style="color: #BB0000;">24.8</span> -<span style="color: #BB0000;">47.5</span> 2023-01                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> -<span style="color: #BB0000;">15.3</span> -<span style="color: #BB0000;">38.5</span> 2023-06                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">34</span>   -<span style="color: #BB0000;">52</span>   2023-03                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>  -<span style="color: #BB0000;">0.7</span> -<span style="color: #BB0000;">37.5</span> 2023-07                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>  -<span style="color: #BB0000;">2.4</span> -<span style="color: #BB0000;">44.2</span> 2023-06                15         25</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  -<span style="color: #BB0000;">9.5</span> -<span style="color: #BB0000;">33.4</span> 2023-05                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> -<span style="color: #BB0000;">27.1</span> -<span style="color: #BB0000;">46.8</span> 2023-01                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>   4.4 -<span style="color: #BB0000;">51</span>   2023-10                 1          1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>  -<span style="color: #BB0000;">2.1</span> -<span style="color: #BB0000;">44.2</span> 2023-07                 2          2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  -<span style="color: #BB0000;">4.2</span> -<span style="color: #BB0000;">36</span>   2023-03                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>  -<span style="color: #BB0000;">9.2</span> -<span style="color: #BB0000;">34.6</span> 2023-01                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> -<span style="color: #BB0000;">25.4</span> -<span style="color: #BB0000;">45.9</span> 2023-08                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">32.5</span> -<span style="color: #BB0000;">51.9</span> 2023-11                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> -<span style="color: #BB0000;">33.5</span> -<span style="color: #BB0000;">52.1</span> 2023-05                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>   1.4 -<span style="color: #BB0000;">48.2</span> 2023-04                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> -<span style="color: #BB0000;">10.1</span> -<span style="color: #BB0000;">35.4</span> 2023-02                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>  -<span style="color: #BB0000;">8.4</span> -<span style="color: #BB0000;">34.8</span> 2023-09                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>  -<span style="color: #BB0000;">6.6</span> -<span style="color: #BB0000;">34.7</span> 2023-10                 1          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> -<span style="color: #BB0000;">20.4</span> -<span style="color: #BB0000;">39.9</span> 2023-04                 1          1</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 11,512 more rows</span></span></span></code></pre></div>
 <div class="section level3">
 <h3 id="group_by">
 <code>group_by</code><a class="anchor" aria-label="anchor" href="#group_by"></a>
 </h3>
 <p><code><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections()</a></code> has the same
-<code>group_by</code> options than
-<code>gfw_ais_vessel_presence()</code> and
+<code>group_by</code> options than <code><a href="../reference/gfw_ais_presence.html">gfw_ais_presence()</a></code> and
 <code><a href="../reference/gfw_ais_fishing_hours.html">gfw_ais_fishing_hours()</a></code>: <code>FLAG</code>,
 <code>GEARTYPE</code>, <code>FLAGANDGEARTYPE</code>, <code>MMSI</code>
-and <code>VESSELID</code>.</p>
+and <code>VESSEL_ID</code>.</p>
 <p>Like in these other functions, <code>group_by = "VESSEL_ID"</code>
 returns all available identity fields.</p>
 <p>However, <code><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections()</a></code> results can contain
@@ -184,25 +203,25 @@ returns all available identity fields.</p>
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">sar_by_mmsi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections</a></span><span class="op">(</span>spatial_resolution <span class="op">=</span> <span class="st">"LOW"</span>,</span>
 <span>                                          temporal_resolution <span class="op">=</span> <span class="st">"MONTHLY"</span>,</span>
 <span>                                          group_by <span class="op">=</span> <span class="st">"MMSI"</span>,</span>
+<span>                                          spatial_aggregation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                                          start_date <span class="op">=</span> <span class="st">"2023-01-01"</span>,</span>
 <span>                                          end_date <span class="op">=</span> <span class="st">"2024-01-01"</span>,</span>
 <span>                                          region_source <span class="op">=</span> <span class="st">"EEZ"</span>,</span>
 <span>                                          region <span class="op">=</span> <span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 20,996 × 7</span></span></span>
-<span><span class="co">#&gt;      Lat   Lon `Time Range`      mmsi `Entry Timestamp`   `Exit Timestamp`   </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  -<span style="color: #BB0000;">1.9</span> -<span style="color: #BB0000;">32.3</span> 2023-10      538<span style="text-decoration: underline;">009</span>746 2023-10-02 <span style="color: #949494;">07:52:54</span> 2023-10-02 <span style="color: #949494;">07:52:54</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> -<span style="color: #BB0000;">13</span>   -<span style="color: #BB0000;">38.6</span> 2023-03      636<span style="text-decoration: underline;">015</span>411 2023-03-10 <span style="color: #949494;">08:11:58</span> 2023-03-10 <span style="color: #949494;">08:11:58</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> -<span style="color: #BB0000;">24.2</span> -<span style="color: #BB0000;">46.4</span> 2023-12      538<span style="text-decoration: underline;">006</span>311 2023-12-21 <span style="color: #949494;">08:31:36</span> 2023-12-21 <span style="color: #949494;">08:31:36</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">24.2</span> -<span style="color: #BB0000;">46.2</span> 2023-01      241<span style="text-decoration: underline;">768</span>000 2023-01-31 <span style="color: #949494;">08:31:30</span> 2023-01-31 <span style="color: #949494;">08:31:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> -<span style="color: #BB0000;">25.5</span> -<span style="color: #BB0000;">48.4</span> 2023-02      412<span style="text-decoration: underline;">289</span>000 2023-01-12 <span style="color: #949494;">08:40:16</span> 2023-10-10 <span style="color: #949494;">08:32:05</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>  -<span style="color: #BB0000;">3.6</span> -<span style="color: #BB0000;">38.4</span> 2023-01      538<span style="text-decoration: underline;">005</span>596 2023-01-12 <span style="color: #949494;">08:33:49</span> 2023-07-20 <span style="color: #949494;">08:09:59</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  -<span style="color: #BB0000;">1.8</span> -<span style="color: #BB0000;">43.9</span> 2023-02      477<span style="text-decoration: underline;">118</span>900 2023-02-20 <span style="color: #949494;">21:17:36</span> 2023-11-17 <span style="color: #949494;">08:14:12</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.2</span> 2023-03      477<span style="text-decoration: underline;">752</span>500 2023-03-08 <span style="color: #949494;">08:31:29</span> 2023-12-30 <span style="color: #949494;">08:03:33</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> -<span style="color: #BB0000;">26.3</span> -<span style="color: #BB0000;">47.6</span> 2023-09      710<span style="text-decoration: underline;">001</span>106 2023-05-07 <span style="color: #949494;">08:31:58</span> 2023-09-16 <span style="color: #949494;">08:32:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>  -<span style="color: #BB0000;">5.6</span> -<span style="color: #BB0000;">34.8</span> 2023-12      311<span style="text-decoration: underline;">001</span>087 2023-12-30 <span style="color: #949494;">08:01:53</span> 2023-12-30 <span style="color: #949494;">08:01:53</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 20,986 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: Detections &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 13,025 × 5</span></span></span>
+<span><span class="co">#&gt;    `Time Range`      mmsi `Entry Timestamp`   `Exit Timestamp`    Detections</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2023-08      563<span style="text-decoration: underline;">150</span>900 2023-02-12 <span style="color: #949494;">08:31:56</span> 2023-11-03 <span style="color: #949494;">08:32:05</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2023-09      477<span style="text-decoration: underline;">528</span>900 2023-08-25 <span style="color: #949494;">08:09:09</span> 2023-09-16 <span style="color: #949494;">08:31:38</span>          2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2023-12      710<span style="text-decoration: underline;">024</span>870 2023-12-09 <span style="color: #949494;">08:32:29</span> 2023-12-09 <span style="color: #949494;">08:32:29</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 2023-03      710<span style="text-decoration: underline;">004</span>633 2023-03-01 <span style="color: #949494;">08:40:15</span> 2023-11-29 <span style="color: #949494;">08:10:01</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 2023-10      636<span style="text-decoration: underline;">093</span>133 2023-10-30 <span style="color: #949494;">08:57:54</span> 2023-10-30 <span style="color: #949494;">08:57:54</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 2023-06      710<span style="text-decoration: underline;">004</span>861 2023-04-27 <span style="color: #949494;">08:14:32</span> 2023-11-29 <span style="color: #949494;">08:14:11</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 2023-11      477<span style="text-decoration: underline;">392</span>400 2023-02-24 <span style="color: #949494;">08:31:29</span> 2023-11-15 <span style="color: #949494;">08:32:05</span>          2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 2023-07      636<span style="text-decoration: underline;">018</span>546 2023-02-08 <span style="color: #949494;">21:17:36</span> 2023-11-11 <span style="color: #949494;">21:17:45</span>          3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2023-08      229<span style="text-decoration: underline;">449</span>000 2023-02-08 <span style="color: #949494;">21:17:36</span> 2023-09-16 <span style="color: #949494;">08:31:38</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 2023-07      992<span style="text-decoration: underline;">631</span>326 2023-07-30 <span style="color: #949494;">08:32:03</span> 2023-09-09 <span style="color: #949494;">08:41:13</span>          1</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 13,015 more rows</span></span></span></code></pre></div>
 <p>In this example in the Brazilian EEZ, roughly a fifth of the
 detections were unmatched to AIS.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -210,8 +229,8 @@ detections were unmatched to AIS.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
 <span><span class="co">#&gt;   `is.na(mmsi)`     n</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> FALSE         <span style="text-decoration: underline;">16</span>566</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> TRUE           <span style="text-decoration: underline;">4</span>430</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> FALSE         <span style="text-decoration: underline;">13</span>013</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> TRUE             12</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="filter_by">
@@ -234,7 +253,6 @@ unmatched detections in the region:</p>
 <code class="sourceCode R"><span><span class="co"># matched ddetections </span></span>
 <span><span class="va">matched_sar</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections</a></span><span class="op">(</span>spatial_resolution <span class="op">=</span> <span class="st">"LOW"</span>, </span>
 <span>                          temporal_resolution <span class="op">=</span> <span class="st">"MONTHLY"</span>,</span>
-<span>                          group_by <span class="op">=</span> <span class="st">"VESSEL_ID"</span>,</span>
 <span>                          start_date <span class="op">=</span> <span class="st">"2023-01-01"</span>,</span>
 <span>                          end_date <span class="op">=</span> <span class="st">"2024-01-01"</span>,</span>
 <span>                          region_source <span class="op">=</span> <span class="st">"EEZ"</span>, </span>
@@ -244,30 +262,25 @@ unmatched detections in the region:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>matched <span class="op">=</span> <span class="st">"Matched"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">matched_sar</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 16,585 × 17</span></span></span>
-<span><span class="co">#&gt;      Lat   Lon `Time Range` `Vessel ID`  Flag  `Vessel Name` `Entry Timestamp`  </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> -<span style="color: #BB0000;">25.7</span> -<span style="color: #BB0000;">48.2</span> 2023-09      99dd5c86f-f… CYP   OCEANIA GRAE… 2023-02-17 <span style="color: #949494;">08:40:15</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> -<span style="color: #BB0000;">10.9</span> -<span style="color: #BB0000;">36.9</span> 2023-02      45513b744-4… MHL   SSI PROVIDEN… 2023-02-21 <span style="color: #949494;">08:03:26</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>  -<span style="color: #BB0000;">2.4</span> -<span style="color: #BB0000;">44.2</span> 2023-07      d0c3dfc4a-a… BHS   INES CORRADO  2023-07-02 <span style="color: #949494;">21:17:41</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">26.2</span> -<span style="color: #BB0000;">47.7</span> 2023-09      29c294d96-6… BRA   WILLIAN SANT… 2023-02-22 <span style="color: #949494;">08:50:49</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.1</span> 2023-04      6a0833667-7… MLT   LBC GREEN     2023-03-20 <span style="color: #949494;">08:31:29</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.1</span> 2023-08      29e949513-3… MHL   HYDRUS        2023-03-08 <span style="color: #949494;">08:31:29</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> -<span style="color: #BB0000;">16.7</span> -<span style="color: #BB0000;">38.2</span> 2023-01      78a168660-0… PRT   MSC CLEA      2023-01-28 <span style="color: #949494;">08:04:42</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>   1.5 -<span style="color: #BB0000;">47.2</span> 2023-03      7797c8d4f-f… PAN   CRIMSON ARK   2023-03-04 <span style="color: #949494;">08:57:20</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.2</span> 2023-01      9b04d4155-5… LBR   FENG MAY      2023-01-19 <span style="color: #949494;">08:31:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> -<span style="color: #BB0000;">24.2</span> -<span style="color: #BB0000;">46.3</span> 2023-09      7b0efbfa5-5… CYM   STOLT SUN     2023-04-13 <span style="color: #949494;">08:31:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 16,575 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Exit Timestamp` &lt;dttm&gt;, `Gear Type` &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `Vessel Type` &lt;chr&gt;, MMSI &lt;dbl&gt;, IMO &lt;dbl&gt;, CallSign &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `First Transmission Date` &lt;dttm&gt;, `Last Transmission Date` &lt;dttm&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Detections &lt;dbl&gt;, matched &lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8,073 × 6</span></span></span>
+<span><span class="co">#&gt;      Lat   Lon `Time Range` `Vessel IDs` Detections matched</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  -<span style="color: #BB0000;">4.2</span> -<span style="color: #BB0000;">36</span>   2023-03                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>  -<span style="color: #BB0000;">9.2</span> -<span style="color: #BB0000;">34.6</span> 2023-01                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> -<span style="color: #BB0000;">25.4</span> -<span style="color: #BB0000;">45.9</span> 2023-08                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">33.5</span> -<span style="color: #BB0000;">52.1</span> 2023-05                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>   1.4 -<span style="color: #BB0000;">48.2</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> -<span style="color: #BB0000;">10.1</span> -<span style="color: #BB0000;">35.4</span> 2023-02                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  -<span style="color: #BB0000;">6.6</span> -<span style="color: #BB0000;">34.7</span> 2023-10                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> -<span style="color: #BB0000;">20.4</span> -<span style="color: #BB0000;">39.9</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> -<span style="color: #BB0000;">15.4</span> -<span style="color: #BB0000;">37</span>   2023-03                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> -<span style="color: #BB0000;">21.8</span> -<span style="color: #BB0000;">40.3</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 8,063 more rows</span></span></span>
 <span></span>
 <span><span class="co"># unmatched ddetections </span></span>
 <span></span>
 <span><span class="va">unmatched_sar</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections</a></span><span class="op">(</span>spatial_resolution <span class="op">=</span> <span class="st">"LOW"</span>,</span>
 <span>                                           temporal_resolution <span class="op">=</span> <span class="st">"MONTHLY"</span>,</span>
-<span>                                           group_by <span class="op">=</span> <span class="st">"VESSEL_ID"</span>,</span>
 <span>                                           start_date <span class="op">=</span> <span class="st">"2023-01-01"</span>,</span>
 <span>                                           end_date <span class="op">=</span> <span class="st">"2024-01-01"</span>,</span>
 <span>                                           region_source <span class="op">=</span> <span class="st">"EEZ"</span>,</span>
@@ -277,24 +290,20 @@ unmatched detections in the region:</p>
 <span></span>
 <span><span class="co"># bind rows: </span></span>
 <span><span class="op">(</span><span class="va">all_sar_detections</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">matched_sar</span>, <span class="va">unmatched_sar</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 21,006 × 17</span></span></span>
-<span><span class="co">#&gt;      Lat   Lon `Time Range` `Vessel ID`  Flag  `Vessel Name` `Entry Timestamp`  </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> -<span style="color: #BB0000;">25.7</span> -<span style="color: #BB0000;">48.2</span> 2023-09      99dd5c86f-f… CYP   OCEANIA GRAE… 2023-02-17 <span style="color: #949494;">08:40:15</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> -<span style="color: #BB0000;">10.9</span> -<span style="color: #BB0000;">36.9</span> 2023-02      45513b744-4… MHL   SSI PROVIDEN… 2023-02-21 <span style="color: #949494;">08:03:26</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>  -<span style="color: #BB0000;">2.4</span> -<span style="color: #BB0000;">44.2</span> 2023-07      d0c3dfc4a-a… BHS   INES CORRADO  2023-07-02 <span style="color: #949494;">21:17:41</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">26.2</span> -<span style="color: #BB0000;">47.7</span> 2023-09      29c294d96-6… BRA   WILLIAN SANT… 2023-02-22 <span style="color: #949494;">08:50:49</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.1</span> 2023-04      6a0833667-7… MLT   LBC GREEN     2023-03-20 <span style="color: #949494;">08:31:29</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.1</span> 2023-08      29e949513-3… MHL   HYDRUS        2023-03-08 <span style="color: #949494;">08:31:29</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> -<span style="color: #BB0000;">16.7</span> -<span style="color: #BB0000;">38.2</span> 2023-01      78a168660-0… PRT   MSC CLEA      2023-01-28 <span style="color: #949494;">08:04:42</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>   1.5 -<span style="color: #BB0000;">47.2</span> 2023-03      7797c8d4f-f… PAN   CRIMSON ARK   2023-03-04 <span style="color: #949494;">08:57:20</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> -<span style="color: #BB0000;">24.1</span> -<span style="color: #BB0000;">46.2</span> 2023-01      9b04d4155-5… LBR   FENG MAY      2023-01-19 <span style="color: #949494;">08:31:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> -<span style="color: #BB0000;">24.2</span> -<span style="color: #BB0000;">46.3</span> 2023-09      7b0efbfa5-5… CYM   STOLT SUN     2023-04-13 <span style="color: #949494;">08:31:30</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 20,996 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: `Exit Timestamp` &lt;dttm&gt;, `Gear Type` &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `Vessel Type` &lt;chr&gt;, MMSI &lt;dbl&gt;, IMO &lt;dbl&gt;, CallSign &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `First Transmission Date` &lt;dttm&gt;, `Last Transmission Date` &lt;dttm&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   Detections &lt;dbl&gt;, matched &lt;chr&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 12,544 × 6</span></span></span>
+<span><span class="co">#&gt;      Lat   Lon `Time Range` `Vessel IDs` Detections matched</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>  -<span style="color: #BB0000;">4.2</span> -<span style="color: #BB0000;">36</span>   2023-03                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>  -<span style="color: #BB0000;">9.2</span> -<span style="color: #BB0000;">34.6</span> 2023-01                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> -<span style="color: #BB0000;">25.4</span> -<span style="color: #BB0000;">45.9</span> 2023-08                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> -<span style="color: #BB0000;">33.5</span> -<span style="color: #BB0000;">52.1</span> 2023-05                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>   1.4 -<span style="color: #BB0000;">48.2</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> -<span style="color: #BB0000;">10.1</span> -<span style="color: #BB0000;">35.4</span> 2023-02                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>  -<span style="color: #BB0000;">6.6</span> -<span style="color: #BB0000;">34.7</span> 2023-10                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> -<span style="color: #BB0000;">20.4</span> -<span style="color: #BB0000;">39.9</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> -<span style="color: #BB0000;">15.4</span> -<span style="color: #BB0000;">37</span>   2023-03                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> -<span style="color: #BB0000;">21.8</span> -<span style="color: #BB0000;">40.3</span> 2023-04                 1          1 Matched</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 12,534 more rows</span></span></span></code></pre></div>
 <p>Let’s plot the resulting dataset:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sar_effort_light</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#ff4573"</span>, <span class="st">"#7b2e8d"</span>, <span class="st">"#093b76"</span>, <span class="st">"lightblue"</span><span class="op">)</span><span class="op">)</span></span>
@@ -351,7 +360,7 @@ Nature 625, 85–91. <a href="https://doi.org/10.1038/s41586-023-06825-8" class=
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

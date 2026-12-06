@@ -26,8 +26,19 @@ finished but resulted in an error or if it's been \>30 minutes since the
 last report was generated using
 [`gfw_ais_fishing_hours()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_fishing_hours.md).
 
-For more information, see the
-https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated.
+For detailed information about the 4Wings last report generated API,
+please refer to the official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated
+
+For more details on the 4Wings last report generated API data caveats,
+please refer to the official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort
+
+- https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
+
+- https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
 
 ## Examples
 

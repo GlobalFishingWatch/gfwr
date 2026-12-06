@@ -1,8 +1,8 @@
 #' Retrieve datasets from the 4 wings API
 #'
 #' This is the basic internal function to retrieve 4wings datasets.
-#' It is used under the hood by `gfw_ais_` and `gfw_sar_` functions, which are
-#' split because the source data (AIS vs SAR) their documentation and parameters
+#' It is used under the hood by `gfw_ais_`, `gfw_sar_` and `gfw_s2_` functions, which are
+#' split because the source data (AIS, SAR and Sentinel-2), their documentation and parameters
 #' differ
 #'
 #' @details
@@ -20,7 +20,7 @@
 #' @param spatial_resolution Raster spatial resolution. Can be `"LOW"` (0.1 degree)
 #'  or `"HIGH"` (0.01 degree).
 #' @param temporal_resolution Raster temporal resolution. Can be `"HOURLY"`,
-#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"`.
+#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"` or `"ENTIRE"`
 #' @param start_date Required. Start of date range to search events, in
 #' YYYY-MM-DD format and including this date.
 #' @param end_date Required. End of date range to search events, in
@@ -31,13 +31,16 @@
 #' `"RFMO"`, GFW region code (see [gfw_region_id()]). If
 #' `region_source = "USER_SHAPEFILE"`, `sf` shapefile with the area of interest.
 #' @param group_by Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
-#' `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
+#' `"GEARTYPE"`, `"FLAGANDGEARTYPE"`, `"MMSI"` or `"DETECT_ID"` (only available
+#' for Sentinel-2 detections).
 #' @param filter_by Fields to filter, variable depending on data source.
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging
 #' purposes. When contacting the GFW team it will be useful to send this string.
+#' @param spatial_aggregation Whether outputs should be aggregated. Must be TRUE
+#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
 #'
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom readr read_csv
 #' @importFrom httr2 resp_body_raw
@@ -62,7 +65,8 @@ gfw_4wings <- function(api_endpoint = "AIS",
                        end_date = "2023-12-31",
                        region_source = NULL,
                        region = NULL,
-                       group_by = NULL,
+                       group_by = "VESSEL_ID",
+                       spatial_aggregation = NULL,
                        filter_by = NULL,
                        key = gfw_auth(),
                        print_request = FALSE) {
@@ -77,6 +81,7 @@ gfw_4wings <- function(api_endpoint = "AIS",
   if (data == "AIS") dataset_type = "raster"
   if (data == "AISpres") dataset_type = "raster-pres"
   if (data == "SAR") dataset_type = "sar-presence"
+  if (data == "SENTINEL2") dataset_type = "sentinel-2"
   if (data == "INFRA") dataset_type = "public-fixed-infrastructure-filtered"
   #if (data == "SARinfra") dataset_type = "sar-infra"
 
@@ -87,6 +92,7 @@ gfw_4wings <- function(api_endpoint = "AIS",
     `temporal-resolution` = temporal_resolution,
     `filters[0]` = filter_by,
     `group-by` = group_by,
+    `spatial-aggregation` = spatial_aggregation,
     `date-range` = date_range,
     format = "CSV"
   )

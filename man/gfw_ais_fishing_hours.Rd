@@ -11,7 +11,8 @@ gfw_ais_fishing_hours(
   end_date = NULL,
   region_source = NULL,
   region = NULL,
-  group_by = NULL,
+  group_by = "VESSEL_ID",
+  spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -38,7 +39,11 @@ YYYY-MM-DD format and excluding this date.}
 \code{region_source = "USER_SHAPEFILE"}, \code{sf} shapefile with the area of interest.}
 
 \item{group_by}{Optional. Parameter to group by. Can be \code{"VESSEL_ID"}, \code{"FLAG"},
-\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}.}
+\code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or
+\code{"MMSI"} is chosen, \code{spatial_aggregation} must be set to \code{TRUE}.}
+
+\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
+if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
 
 \item{filter_by}{Fields to filter AIS-based apparent fishing effort. Possible
 options are \code{flag}, \code{shipname}, \code{geartype} and \code{id} (to filter for vessel ids).
@@ -54,22 +59,16 @@ Retrieve apparent fishing hours derived from AIS data and convert response to ti
 }
 \details{
 For detailed information about the 4Wings AIS apparent fishing hours API,
-please refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#ais-apparent-fishing-effort
-}
+please refer to the official API Apparent Fishing Activity \href{https://globalfishingwatch.org/our-apis/documentation#ais-apparent-fishing-effort}{documentation} and
+\href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#apparent-fishing-activity}{Data Caveats}
 
-For more details on the 4Wings apparent fishing hours API data caveats,
-please refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort
-}
+See also \href{https://globalfishingwatch.org/dataset-and-code-fishing-activity/}{Datasets and Code: Apparent Fishing Activity}
 }
 \examples{
 \dontrun{
 library(gfwr)
 # using region codes
-code_eez <- gfw_region_id(region_name = "CIV", region_source = "EEZ")
+code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "YEARLY",
            group_by = "FLAG",
@@ -78,7 +77,7 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            region = code_eez$id,
            region_source = "EEZ",
            print_request = TRUE)
-code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
+code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
            group_by = "FLAG",
@@ -86,20 +85,21 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            end_date = "2023-01-01",
            region = code_mpa$id[3],
            region_source = "MPA")
-code_rfmo <- gfw_region_id(region_name = "IATTC", region_source = "RFMO")
+code_rfmo <- gfw_region_id(region = "IATTC", region_source = "RFMO")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
+           spatial_aggregation = TRUE,
            start_date = "2022-01-01",
            end_date = "2023-01-01",
            region = code_rfmo$id[1],
            region_source = "RFMO")
 #using a sf from disk /loading a test sf object
-data(test_shape)
+data(gfw_test_shape)
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
             temporal_resolution = "YEARLY",
             start_date = "2021-01-01",
             end_date = "2021-10-01",
-            region = test_shape,
+            region = gfw_test_shape,
             region_source = "USER_SHAPEFILE",
             print_request = TRUE)
 }

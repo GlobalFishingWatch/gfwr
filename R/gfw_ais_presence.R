@@ -10,7 +10,7 @@
 #' @param spatial_resolution Raster spatial resolution. Can be `"LOW"` (0.1 degree)
 #'  or `"HIGH"` (0.01 degree).
 #' @param temporal_resolution Raster temporal resolution. Can be `"HOURLY"`,
-#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"`.
+#' `"DAILY"`, `"MONTHLY"`, `"YEARLY"` or `"ENTIRE"`
 #' @param start_date Required. Start of date range to search events, in
 #' YYYY-MM-DD format and including this date.
 #' @param end_date Required. End of date range to search events, in
@@ -20,8 +20,11 @@
 #' @param region Required. If `region_source` is set to `"EEZ"`, `"MPA"` or
 #' `"RFMO"`, GFW region code (see [gfw_region_id()]). If
 #' `region_source = "USER_SHAPEFILE"`, `sf` shapefile with the area of interest.
-#' @param group_by Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
-#' `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
+#' @param group_by Optional. Parameter to group by. Can be `"FLAG"`,
+#' `"VESSEL_ID"` or `"MMSI"`. If either `"VESSEL_ID"` or `"MMSI"` is chosen,
+#' spatial_aggregation must be set to `TRUE`.
+#' @param spatial_aggregation Whether outputs should be aggregated. Must be `TRUE`
+#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
 #' @param filter_by Fields to filter AIS-based vessel presence. Possible options
 #' are `flag`, `vessel_type`, `speed`. See Details for more information
 #'
@@ -40,12 +43,9 @@
 #'  + `>25` – Greater than 25 knots
 #'
 #' For detailed information about the 4Wings AIS vessel presence API, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence
-#'
-#' For more details on the 4Wings AIS vessel presence API data caveats, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
+#' refer to the official Global Fishing Watch AIS Vessel Presence
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence)
+#' and [Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#ais-vessel-presence-caveats)
 #'
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging
@@ -74,7 +74,7 @@
 #' library(gfwr)
 #' # using region codes
 #'
-#' code_eez <- gfw_region_id(region_name = "CIV", region_source = "EEZ")
+#' code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
 #'            group_by = "FLAG",
@@ -87,7 +87,7 @@
 #'
 #' # Grouping by flag
 #'
-#' code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
+#' code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "MONTHLY",
 #'            group_by = "FLAG",
@@ -96,33 +96,22 @@
 #'            region = code_mpa$id[3],
 #'            region_source = "MPA")
 #'
-#' # Filter by flag but grouping by VESSEL_ID
-#'
-#' code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
-#' gfw_ais_presence(spatial_resolution = "LOW",
-#'            temporal_resolution = "MONTHLY",
-#'            group_by = "VESSEL_ID",
-#'            filter_by = "flag in ('ECU')",
-#'            start_date = "2022-01-01",
-#'            end_date = "2022-02-01",
-#'            region = code_mpa$id[3],
-#'            region_source = "MPA")
-#'
-#' code_rfmo <- gfw_region_id(region_name = "GFCM", region_source = "RFMO")
+#' code_rfmo <- gfw_region_id(region = "GFCM", region_source = "RFMO")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
+#'            group_by = "FLAG",
 #'            start_date = "2022-01-01",
 #'            end_date = "2023-01-01",
 #'            region = code_rfmo$id[1],
 #'            region_source = "RFMO")
 #'
 #' # Using a sf from disk /loading a test sf object
-#' data(test_shape)
+#' data(gfw_test_shape)
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'             temporal_resolution = "YEARLY",
 #'             start_date = "2021-01-01",
 #'             end_date = "2021-02-01",
-#'             region = test_shape,
+#'             region = gfw_test_shape,
 #'             region_source = "USER_SHAPEFILE",
 #'             key = gfw_auth(),
 #'             print_request = TRUE)
@@ -134,6 +123,7 @@ gfw_ais_presence <- function(spatial_resolution = NULL,
                              region_source = NULL,
                              region = NULL,
                              group_by = NULL,
+                             spatial_aggregation = NULL,
                              filter_by = NULL,
                              key = gfw_auth(),
                              print_request = FALSE) {
@@ -146,6 +136,7 @@ gfw_ais_presence <- function(spatial_resolution = NULL,
                              region_source = region_source,
                              region = region,
                              group_by = group_by,
+                             spatial_aggregation = spatial_aggregation,
                              filter_by = filter_by,
                              key = key,
                              print_request = print_request)

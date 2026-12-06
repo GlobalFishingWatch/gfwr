@@ -1,7 +1,8 @@
 # gfwr: Access data from Global Fishing Watch APIs
 
-This package connects to several Global Fishing Watch APIs to get vessel
-and events information in an R-friendly format.
+Connect to the Global Fishing Watch APIs to get vessel and events
+information and activity layers from different satellite sensors in an
+R-friendly format.
 
 ## See also
 
@@ -20,6 +21,9 @@ Useful links:
 ([ORCID](https://orcid.org/0000-0002-3521-4338))
 
 Authors:
+
+- Andrea Sánchez-Tapia <andrea.sanchez-tapia@globalfishingwatch.org>
+  ([ORCID](https://orcid.org/0000-0002-3521-4338))
 
 - Tyler Clavelle <tyler@globalfishingwatch.org>
   ([ORCID](https://orcid.org/0000-0002-2155-2459))

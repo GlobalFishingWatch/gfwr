@@ -1,6 +1,6 @@
 # `gfwr`: Access data from Global Fishing Watch APIs
 
-> **Important**  
+> **Important**\
 > This is a major release of the package, with several breaking changes
 > in function names and two new endpoints: AIS vessel presence and SAR
 > vessel detections. Please take a look at the
@@ -52,6 +52,7 @@ The package currently works with the following APIs:
 You can install the most recent version of `gfwr` using:
 
 ``` r
+
 # Check/install remotes
 if (!require("remotes"))
   install.packages("remotes")
@@ -65,6 +66,7 @@ remotes::install_github("GlobalFishingWatch/gfwr",
 be installed like this:
 
 ``` r
+
 install.packages("gfwr", 
                  repos = c("https://globalfishingwatch.r-universe.dev",
                            "https://cran.r-project.org"))
@@ -75,6 +77,7 @@ scripts with
 [`library(gfwr)`](https://github.com/GlobalFishingWatch/gfwr)
 
 ``` r
+
 library(gfwr)
 ```
 
@@ -104,12 +107,14 @@ In case you need to specify the key you can use
 to save an object
 
 ``` r
+
 key <- gfw_auth()
 ```
 
 or fetch the key directly from the `.Renviron` file
 
 ``` r
+
 key <- Sys.getenv("GFW_TOKEN")
 ```
 
@@ -143,6 +148,7 @@ name, the search can be done directly using the number or the string.
 For example, to look for a vessel with `MMSI = 224224000`:
 
 ``` r
+
 gfw_vessel_info(query = 224224000,
                 search_type = "search")
 #> 1 total vessels
@@ -206,6 +212,7 @@ fuzzy matching (`"shipname LIKE '%GABU REEFE%' OR imo = '8300949'"`),
 use parameter `where` instead of `query`:
 
 ``` r
+
 gfw_vessel_info(where = "shipname LIKE '%GABU REEFE%' OR imo = '8300949'",
                 search_type = "search")
 #> 1 total vessels
@@ -283,6 +290,7 @@ To search by `vesselId`, use parameter `ids` and specify
 #### Single vessel IDs
 
 ``` r
+
 gfw_vessel_info(ids = "8c7304226-6c71-edbe-0b63-c246734b3c01",
                 search_type = "id")
 #> 1 total vessels
@@ -356,6 +364,7 @@ gfw_vessel_info(ids = "8c7304226-6c71-edbe-0b63-c246734b3c01",
 To specify more than one `vesselId`, you can submit a vector:
 
 ``` r
+
 gfw_vessel_info(ids = c("8c7304226-6c71-edbe-0b63-c246734b3c01",
                         "6583c51e3-3626-5638-866a-f47c3bc7ef7c",
                         "71e7da672-2451-17da-b239-857831602eca"),
@@ -469,6 +478,7 @@ You can get events in a given date range. By not specifying `vessels`,
 the response will return results for all vessels.
 
 ``` r
+
 gfw_event(event_type = "ENCOUNTER",
           start_date = "2020-01-01",
           end_date = "2020-01-02")
@@ -505,6 +515,7 @@ EEZ code) to filter the raster. Check the function documentation for
 more information about parameters `region` and `region_source`
 
 ``` r
+
  # fishing events in user shapefile
 test_polygon <- sf::st_bbox(c(xmin = -70,
                               xmax = -40,
@@ -549,6 +560,7 @@ first to extract `vesselId` from `$selfReportedInfo` in the response.
 #### Single vessel events
 
 ``` r
+
 vessel_info <- gfw_vessel_info(query = 224224000)
 #> 1 total vessels
 vessel_info$selfReportedInfo
@@ -567,6 +579,7 @@ To get a list of port visits for that vessel, you can use a single
 `vesselId` of your interest:
 
 ``` r
+
 id <- vessel_info$selfReportedInfo$vesselId
 id
 #> [1] "6632c9eb8-8009-abdb-baf9-b67d65f20510"
@@ -601,6 +614,7 @@ of `vesselId` for that vessel. Notice how the following request provides
 more results than the previous one:
 
 ``` r
+
 gfw_event(event_type = "PORT_VISIT",
           vessels = id, #using the whole vector of vesselIds
           confidences = 4
@@ -636,7 +650,7 @@ end after `end_date`. If just `start_date` or `end_date` are provided,
 results will include all events that end after `start_date` or begin
 prior to `end_date`, respectively.
 
-> **Note**:  
+> **Note**:\
 > Because encounter events are events between two vessels, a single
 > event will be represented twice in the data, once for each vessel. To
 > capture this information and link the related data rows, the `id`
@@ -650,6 +664,7 @@ As another example, let’s combine the Vessels and Events APIs to get
 fishing events for a list of USA-flagged trawlers:
 
 ``` r
+
 # Download the list of USA trawlers
 usa_trawlers <- gfw_vessel_info(
   where = "flag='USA' AND geartypes='TRAWLERS'",
@@ -662,6 +677,7 @@ usa_trawlers <- gfw_vessel_info(
 This list returns 6569 `vesselIds` belonging to 4203 vessels.
 
 ``` r
+
 usa_trawlers$selfReportedInfo
 #> # A tibble: 6,760 × 14
 #>    index vesselId  ssvid shipname nShipname flag  callsign imo   messagesCounter
@@ -703,6 +719,7 @@ For this example, we will send the `vesselIds` corresponding to the
 first twenty vessels in the response:
 
 ``` r
+
 each_USA_trawler <- usa_trawlers$selfReportedInfo[, c("index", "vesselId")] 
 # how many vessels correspond to the first twenty vessels. 
 (twenty_usa_trawlers <- each_USA_trawler %>% filter(index <= 20))
@@ -728,6 +745,7 @@ Let’s pass the vector of `vesselIds` to Events API. Now get the list of
 fishing events for these trawlers in January, 2020:
 
 ``` r
+
 fishing_events <- gfw_event(event_type = "FISHING",
                             vessels = twenty_usa_trawlers$vesselId,
                             start_date = "2020-01-01",
@@ -759,6 +777,7 @@ each event: `vesselId`, `vessel_name`, `ssvid` (MMSI), `flag`,
 `vessel type` and public authorizations.
 
 ``` r
+
 fishing_events %>% 
   dplyr::select(starts_with("vessel"))
 #> # A tibble: 63 × 7
@@ -783,6 +802,7 @@ When no events are available, the
 function returns nothing.
 
 ``` r
+
 gfw_event(event_type = "FISHING",
           vessels = twenty_usa_trawlers$vesselId[2],
           start_date = "2020-01-01",
@@ -820,6 +840,7 @@ apparent the data of interest. for this area using
 a sample shapefile inside `gfwr` to show how `"USER_SHAPEFILE"` works:
 
 ``` r
+
 data("test_shape")
 
 test_shape
@@ -866,6 +887,7 @@ of
 instead of the region shapefile (with `region_source = "EEZ"`):
 
 ``` r
+
 # use EEZ function to get EEZ code of Cote d'Ivoire
 code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 
@@ -896,6 +918,7 @@ You could search for just one word in the name of the EEZ and then
 decide which one you want:
 
 ``` r
+
 (gfw_region_id(region = "France", region_source = "EEZ"))
 #> # A tibble: 3 × 5
 #>   iso3  label                                id GEONAME                 POL_TYPE
@@ -909,6 +932,7 @@ From the results above, let’s say we’re interested in the French
 Exclusive Economic Zone, `5677`
 
 ``` r
+
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
                       temporal_resolution = "YEARLY",
                       group_by = "FLAG",
@@ -938,6 +962,7 @@ A similar approach can be used to search for a specific Marine Protected
 Area, in this case the Phoenix Island Protected Area (PIPA)
 
 ``` r
+
 # use region id function to get MPA code of Phoenix Island Protected Area
 code_mpa <- gfw_region_id(region = "Phoenix",
                           region_source = "MPA")
@@ -977,6 +1002,7 @@ organizations (RFMO) like `"ICCAT"`, `"IATTC"`, `"IOTC"`, `"CCSBT"` and
 `"WCPFC"`.
 
 ``` r
+
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
                temporal_resolution = "DAILY",
                group_by = "FLAG",
@@ -1056,6 +1082,7 @@ Using the same example with twenty trawlers fishing events,
 numeric code in the `"eez"` column.
 
 ``` r
+
 fishing_events <- gfw_event(event_type = "FISHING",
                             vessels = twenty_usa_trawlers$vesselId,
                             start_date = "2020-01-01",
@@ -1089,6 +1116,7 @@ We can apply
 to the numeric vector to extract the labels:
 
 ``` r
+
 fishing_events %>% 
   mutate(eez_name = purrr::map_df(as.numeric(fishing_events$eez),
                                   ~gfw_region_id(region = .x,

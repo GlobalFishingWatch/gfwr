@@ -13,7 +13,8 @@ gfw_ais_fishing_hours(
   end_date = NULL,
   region_source = NULL,
   region = NULL,
-  group_by = NULL,
+  group_by = "VESSEL_ID",
+  spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -58,7 +59,13 @@ gfw_ais_fishing_hours(
 - group_by:
 
   Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
-  `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
+  `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`. If either `"VESSEL_ID"`
+  or `"MMSI"` is chosen, `spatial_aggregation` must be set to `TRUE`.
+
+- spatial_aggregation:
+
+  Whether outputs should be aggregated. Must be `TRUE` if `group_by` is
+  set to `"VESSEL_ID"` or `"MMSI"`
 
 - filter_by:
 
@@ -76,13 +83,24 @@ gfw_ais_fishing_hours(
   Boolean. Whether to print the request, for debugging purposes. When
   contacting the GFW team it will be useful to send this string.
 
+## Details
+
+For detailed information about the 4Wings AIS apparent fishing hours
+API, please refer to the official API Apparent Fishing Activity
+[documentation](https://globalfishingwatch.org/our-apis/documentation#ais-apparent-fishing-effort)
+and [Data
+Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#apparent-fishing-activity)
+
+See also [Datasets and Code: Apparent Fishing
+Activity](https://globalfishingwatch.org/dataset-and-code-fishing-activity/)
+
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
 library(gfwr)
 # using region codes
-code_eez <- gfw_region_id(region_name = "CIV", region_source = "EEZ")
+code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "YEARLY",
            group_by = "FLAG",
@@ -91,7 +109,7 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            region = code_eez$id,
            region_source = "EEZ",
            print_request = TRUE)
-code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
+code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
            group_by = "FLAG",
@@ -99,20 +117,21 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            end_date = "2023-01-01",
            region = code_mpa$id[3],
            region_source = "MPA")
-code_rfmo <- gfw_region_id(region_name = "IATTC", region_source = "RFMO")
+code_rfmo <- gfw_region_id(region = "IATTC", region_source = "RFMO")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
+           spatial_aggregation = TRUE,
            start_date = "2022-01-01",
            end_date = "2023-01-01",
            region = code_rfmo$id[1],
            region_source = "RFMO")
 #using a sf from disk /loading a test sf object
-data(test_shape)
+data(gfw_test_shape)
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
             temporal_resolution = "YEARLY",
             start_date = "2021-01-01",
             end_date = "2021-10-01",
-            region = test_shape,
+            region = gfw_test_shape,
             region_source = "USER_SHAPEFILE",
             print_request = TRUE)
 } # }

@@ -1,5 +1,122 @@
 # Changelog
 
+## gfwr 4.0
+
+This is a major release of the package, with one key breaking change and
+many additions and corrections.
+
+### Breaking change
+
+#### `group-by = MMSI` and `group-by = VESSEL_ID` and new `spatial-aggregation` parameter
+
+- Due to infrastructure constraints and an upstream data dependency
+  issue, we have paused the following specific query parameters:
+  `group-by = MMSI` and `group-by = VESSEL_ID` when
+  `spatial-aggregation=false` in
+  [`gfw_ais_presence()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_presence.md),
+  [`gfw_ais_fishing_hours()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_fishing_hours.md)
+  and `gfw_sar_detections()`.
+
+- The API parameter `spatial-aggregation` was not previously exposed in
+  the package, and its default is `false`, so requests in previous
+  versions of the package will fail.
+
+- This version has been updated to implement `spatial_aggregation` and
+  reflect these changes. The main effect of this change is that **4Wings
+  requests grouped by `MMSI` and `VESSEL_ID` require
+  `spatial_agreggation = TRUE`, and these results will no longer have
+  `lat` and `lon` columns**. Only requests grouped by other parameters
+  (`FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`) will have spatialized results.
+
+### New functions and endpoints
+
+- **[`gfw_s2_vessel_detections()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_s2_vessel_detections.md)**
+  — new function implementing the Sentinel-2 vessel detections dataset.
+  Works similarly to other 4Wings functions, and includes a `filter_by`
+  option to filter by vessel length (in meters):
+
+  - `length = "<20"`
+  - `length = "20-60"`
+  - `length = "60-100"`
+  - `length = ">100"`
+
+  See the [Optical Sentinel 2 Vessel
+  Detections](https://globalfishingwatch.org/our-apis/documentation/docs/v3/4wings#optical-sentinel-2-vessel-detections)
+  documentation for more details
+
+- **[`gfw_vessel_insights()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_insights.md)**
+  — new function implementing the GFW Insights API. Returns analytical
+  indicators for one or more vessels. The `includes` parameter accepts
+  up to six insight types:
+
+  - `"FISHING"` — apparent fishing events
+  - `"GAP"` — AIS-off gap events
+  - `"COVERAGE"` — AIS coverage percentage
+  - `"VESSEL-IDENTITY-IUU-VESSEL-LIST"` — RFMO IUU vessel list status
+  - `"VESSEL-IDENTITY-FLAG-CHANGES"` — flag state changes over time
+  - `"VESSEL-IDENTITY-MOU-LIST"` — Paris/Tokyo MOU black and grey list
+    status
+
+Insights `"VESSEL-IDENTITY-IUU-VESSEL-LIST"`,
+`"VESSEL-IDENTITY-FLAG-CHANGES"` and `"VESSEL-IDENTITY-MOU-LIST"` are
+not publicly available. Please reach out to
+<apis@globalfishingwatch.org> in case you want access to them.
+
+An accompanying vignette has been added to the package website.
+
+See the [Insights
+API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights)
+documentation for more details
+
+### Bug fixes
+
+- **[`gfw_vessel_info()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_info.md)**
+  - `$matchCriteria` was implemented in
+    [`gfw_vessel_info()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_info.md).
+    It was previously missing from the function response this addition
+    could break some workflows that rely on the number of elements of
+    the response. This slot adds key information about the matching
+    between AIS and registry information
+  - the `includes` parameter now behaves correctly depending on
+    `search_type`
+    ([\#231](https://github.com/GlobalFishingWatch/gfwr/issues/231)).
+    When `search_type = "search"`, valid values are `"OWNERSHIP"`,
+    `"AUTHORIZATIONS"`, and `"MATCH_CRITERIA"`. When
+    `search_type = "id"`, the valid value is
+    `"POTENTIAL_RELATED_SELF_REPORTED_INFO"`. Previously, `includes` was
+    not validated against `search_type` and could produce silently
+    incorrect API requests.
+
+### Improvements
+
+- **Documentation** — all endpoint functions (`gfw_4wings()`,
+  [`gfw_ais_fishing_hours()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_fishing_hours.md),
+  [`gfw_ais_presence()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_presence.md),
+  [`gfw_event()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event.md),
+  [`gfw_event_stats()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event_stats.md),
+  [`gfw_last_report()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_last_report.md),
+  [`gfw_region_id()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_region_id.md),
+  [`gfw_regions()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_regions.md),
+  [`gfw_sar_vessel_detections()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_sar_vessel_detections.md),
+  [`gfw_vessel_info()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_info.md))
+  now have a `Details` section linking to the relevant GFW API
+  documentation page and data-caveats reference. Vignettes were
+  similarly updated with `Note` sections pointing to datasets, data
+  caveats, and terms of use. This applies to all four vignettes: fishing
+  activity maps, vessel presence, vessel identity, and SAR vessel
+  detections.
+
+- **[`gfw_vessel_info()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_info.md)**
+  — vessel name searches now explicitly note that fuzzy matching is used
+  to account for spelling variation. `ids` parameter clarified to accept
+  a vector of one or more `vesselId`s.
+
+- **Error handling** —
+  [`parse_response_error()`](https://globalfishingwatch.github.io/gfwr/reference/parse_response_error.md)
+  now handles both structured API error objects (with `title`/`detail`
+  fields) and plain character error messages, and includes the API
+  `transaction-id` in parsed error responses to aid support requests.
+
 ## gfwr 3.0
 
 This is a major release of the package, with several changes and
@@ -53,9 +170,11 @@ additions.
   - It must start in an area with a satellite reception quality greater
     than 10 positions per day
   - The vessel must have at least 14 satellite positions in the 12 hours
-    prior to the gap See the [gap events
-    documentation](https://globalfishingwatch.org/our-apis/documentation#ais-off-event-aka-gap)
-    for more details behind these rules.
+    prior to the gap
+
+See the [gap events
+documentation](https://globalfishingwatch.org/our-apis/documentation#ais-off-event-aka-gap)
+for more details behind these rules.
 
 ### Bug fixes
 

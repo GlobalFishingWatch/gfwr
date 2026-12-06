@@ -91,7 +91,7 @@ test_shape()
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-Several functions were renamed in gwfr v 3.0 for more descriptive names and a common \code{gfw_} suffix
+Several functions were renamed in gfwr v 3.0 for more descriptive names and a common \code{gfw_} prefix
 \itemize{
 \item \code{get_raster()}      -> \code{gfw_ais_fishing_hours()}
 \item \code{get_vessel_info()} -> \code{gfw_vessel_info()}

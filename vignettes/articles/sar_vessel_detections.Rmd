@@ -111,7 +111,7 @@ id <- gfw_region_id(region = "Brazil", region_source = "EEZ") |>
 
 ### `group_by` 
 
-`gfw_sar_vessel_detections()` has the same `group_by` options than `gfw_ais_vessel_presence()` and `gfw_ais_fishing_hours()`: `FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSELID`. 
+`gfw_sar_vessel_detections()` has the same `group_by` options than `gfw_ais_presence()` and `gfw_ais_fishing_hours()`: `FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSEL_ID`. 
 
 Like in these other functions, `group_by = "VESSEL_ID"` returns all available identity fields. 
 
@@ -123,6 +123,7 @@ Let's repeat the request, this time grouping by MMSI:
 (sar_by_mmsi <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
                                           temporal_resolution = "MONTHLY",
                                           group_by = "MMSI",
+                                          spatial_aggregation = TRUE,
                                           start_date = "2023-01-01",
                                           end_date = "2024-01-01",
                                           region_source = "EEZ",
@@ -149,7 +150,6 @@ Let's fetch matched and unmatch detections, create a `matched` column and bind t
 # matched ddetections 
 matched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW", 
                           temporal_resolution = "MONTHLY",
-                          group_by = "VESSEL_ID",
                           start_date = "2023-01-01",
                           end_date = "2024-01-01",
                           region_source = "EEZ", 
@@ -164,7 +164,6 @@ matched_sar
 
 unmatched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
                                            temporal_resolution = "MONTHLY",
-                                           group_by = "VESSEL_ID",
                                            start_date = "2023-01-01",
                                            end_date = "2024-01-01",
                                            region_source = "EEZ",
@@ -209,7 +208,7 @@ all_sar_detections |>
 
 
 
-
 ## References 
+
 Paolo, F., Kroodsma, D., Raynor, J., Hochberg, T., Davis, P., Cleary, J., Marsaglia, L., Orofino, S., Thomas, C., Halpin, P., 2024. _Satellite mapping reveals extensive industrial activity at sea._ Nature 625, 85–91. https://doi.org/10.1038/s41586-023-06825-8
 

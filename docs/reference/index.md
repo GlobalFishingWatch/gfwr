@@ -26,12 +26,32 @@ loitering events
   : Get events from API and convert response to tibble
 - [`gfw_event_stats()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event_stats.md)
   : Get events stats from API and convert response to tibble
+- [`gfw_vessel_insights()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_insights.md)
+  : Retrieve vessel insights for one or several vessel IDs
 
-## SAR-based vessel detections
+## Satellite imagery vessel detections
 
 - [`gfw_sar_vessel_detections()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_sar_vessel_detections.md)
   : Retrieve vessel presence detected using SAR and convert response to
   tibble
+- [`gfw_s2_vessel_detections()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_s2_vessel_detections.md)
+  : Retrieve vessel detections from Sentinel-2 and convert response to
+  tibble
+
+## Bulk Downloads API
+
+Currently available for downloading Fixed Infrastructure data detections
+based on Sentinel-1 and Sentinel-2
+
+- [`gfw_bulk_report_create()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_create.md)
+  : Create a bulk report based on specified filters and spatial
+  parameters
+- [`gfw_bulk_report_by_id()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_by_id.md)
+  : Get a bulk report by ID
+- [`gfw_bulk_report_get_all()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_get_all.md)
+  : Get all bulk reports created by user or application
+- [`gfw_bulk_report_download()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_download.md)
+  : Download files of a previously created bulk report
 
 ## Auxiliary functions
 

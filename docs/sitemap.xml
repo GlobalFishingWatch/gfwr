@@ -7,6 +7,7 @@
 <url><loc>https://globalfishingwatch.github.io/gfwr/articles/gfw_vessel_presence.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/articles/identity.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/articles/index.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/articles/insights.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/articles/sar_vessel_detections.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/authors.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/index.html</loc></url>
@@ -16,6 +17,11 @@
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_presence.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_api_request.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_auth.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_base_url.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_by_id.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_create.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_download.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_get_all.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_endpoint.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_event.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_event_stats.html</loc></url>
@@ -25,10 +31,12 @@
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_region_id.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_regions.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_renamed.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_s2_vessel_detections.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_sar_vessel_detections.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_test_shape.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_user_agent.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_info.html</loc></url>
+<url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfw_vessel_insights.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/gfwr-package.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/index.html</loc></url>
 <url><loc>https://globalfishingwatch.github.io/gfwr/reference/make_char.html</loc></url>
