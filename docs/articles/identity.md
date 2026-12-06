@@ -1,10 +1,12 @@
 # Using \`gfw_vessel_info()\`: the basics of vessel identity in Global Fishing Watch and \`gfwr\`
 
 ``` r
+
 library(gfwr)
 ```
 
 ``` r
+
 library(dplyr)
 library(tidyr)
 ```
@@ -21,6 +23,16 @@ response and how to get **`vesselId`** for use in the functions
 [`gfw_event()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event.md)
 and
 [`gfw_event_stats()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event_stats.md).
+
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [Vessel Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#vessel-api-vessel-identity-information),
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
 
 ### Automatic Identification System (AIS)
 
@@ -100,6 +112,7 @@ these to retrieve the vessel of interest more accurately:
 the default so it can be omitted from the function call)**
 
 ``` r
+
 gfw_vessel_info(query = 224224000, search_type = "search")
 ```
 
@@ -107,6 +120,7 @@ gfw_vessel_info(query = 224224000, search_type = "search")
 `search_type = "search"`**
 
 ``` r
+
 gfw_vessel_info(where = "imo = '8300949'")
 gfw_vessel_info(where = "imo = '8300949' AND ssvid = '214182732'")
 gfw_vessel_info(where = "shipname LIKE '%GABU REEFE%' OR imo = '8300949'")
@@ -135,6 +149,7 @@ using the number or the string. For example, to look for a vessel with
 `MMSI = 224224000`, the number is enough:
 
 ``` r
+
 mmsi_search <- gfw_vessel_info(224224000)
 # 1 total vessels
 ```
@@ -142,23 +157,28 @@ mmsi_search <- gfw_vessel_info(224224000)
 The response from the API is a list with seven elements:
 
 ``` r
+
 names(mmsi_search)
 # [1] "dataset"                      "registryInfoTotalRecords"    
-# [3] "registryInfo"                 "registryOwners"              
-# [5] "registryPublicAuthorizations" "combinedSourcesInfo"         
-# [7] "selfReportedInfo"
+# [3] "selfReportedInfo"             "registryInfo"                
+# [5] "registryOwners"               "registryPublicAuthorizations"
+# [7] "matchCriteria"                "combinedSourcesInfo"
 ```
 
 The content of the original AIS messages transmitted by the vessel
 appears in `$selfReportedInfo`:
 
 ``` r
+
 mmsi_search$selfReportedInfo
-# # A tibble: 2 × 14
+# # A tibble: 5 × 14
 #   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter
 #   <dbl> <chr>      <chr> <chr>    <chr>     <chr> <chr>    <chr>           <int>
-# 1     1 6632c9eb8… 3061… AGURTZA… AGURTZAB… BES   PJBL     8733…          418581
-# 2     1 3c99c326d… 2242… AGURTZA… AGURTZAB… ESP   EBSJ     8733…          135057
+# 1     1 0ea08d6ba… 3128… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…           82666
+# 2     1 d8499ec45… 3125… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…          220119
+# 3     1 0d859c889… 3125… DICHA B… DICHABAL… BLZ   V3ZU7    NA             200157
+# 4     1 6632c9eb8… 3061… AGURTZA… AGURTZAB… BES   PJBL     8733…          418581
+# 5     1 3c99c326d… 2242… AGURTZA… AGURTZAB… ESP   EBSJ     8733…          135057
 # # ℹ 5 more variables: positionsCounter <int>, sourceCode <list>,
 # #   matchFields <chr>, transmissionDateFrom <chr>, transmissionDateTo <chr>
 ```
@@ -180,13 +200,17 @@ Variable `matchFields` reports that the matching was done using
 `"SEVERAL_FIELDS"`.
 
 ``` r
+
 mmsi_search$selfReportedInfo %>% 
   select(vesselId, ssvid, flag, contains("Date"))
-# # A tibble: 2 × 5
+# # A tibble: 5 × 5
 #   vesselId                   ssvid flag  transmissionDateFrom transmissionDateTo
 #   <chr>                      <chr> <chr> <chr>                <chr>             
-# 1 6632c9eb8-8009-abdb-baf9-… 3061… BES   2019-10-15T12:16:54Z 2023-11-30T18:22:…
-# 2 3c99c326d-dd2e-175d-626f-… 2242… ESP   2015-10-13T15:47:16Z 2019-10-15T12:10:…
+# 1 0ea08d6ba-ac3d-11e9-09b4-… 3128… BLZ   2026-06-29T15:51:37Z 2026-12-03T23:56:…
+# 2 d8499ec45-5705-5df2-1095-… 3125… BLZ   2026-05-10T10:33:06Z 2026-06-29T15:52:…
+# 3 0d859c889-9750-10b0-a17c-… 3125… BLZ   2025-11-15T11:18:14Z 2026-05-01T22:05:…
+# 4 6632c9eb8-8009-abdb-baf9-… 3061… BES   2019-10-15T12:16:54Z 2023-11-30T18:22:…
+# 5 3c99c326d-dd2e-175d-626f-… 2242… ESP   2015-10-13T15:47:16Z 2019-10-15T12:10:…
 ```
 
 This is a simple case, in which the successive **`vesselId`** do not
@@ -219,10 +243,14 @@ Let’s find encounter events for all the `vesselIds` from the previous
 search:
 
 ``` r
+
 id <- mmsi_search$selfReportedInfo$vesselId
 id
-# [1] "6632c9eb8-8009-abdb-baf9-b67d65f20510"
-# [2] "3c99c326d-dd2e-175d-626f-a3c488a4342b"
+# [1] "0ea08d6ba-ac3d-11e9-09b4-26b60775cb3d"
+# [2] "d8499ec45-5705-5df2-1095-6b6ec1cb9e6d"
+# [3] "0d859c889-9750-10b0-a17c-42e24e5d6685"
+# [4] "6632c9eb8-8009-abdb-baf9-b67d65f20510"
+# [5] "3c99c326d-dd2e-175d-626f-a3c488a4342b"
 events <- gfw_event(event_type = "ENCOUNTER", vessels = id) 
 # [1] "Downloading 2 events from GFW"
 events
@@ -255,6 +283,7 @@ the element
 - `$registryInfoTotalRecords` (number of records in registries),
 
 ``` r
+
 mmsi_search$registryInfoTotalRecords
 # # A tibble: 1 × 1
 #   registryInfoTotalRecords
@@ -266,13 +295,14 @@ mmsi_search$registryInfoTotalRecords
   identity, vessel characteristics and dates of transmission
 
 ``` r
+
 mmsi_search$registryInfo
 # # A tibble: 1 × 17
 #   index recordId        sourceCode ssvid flag  shipname nShipname callsign imo  
 #   <dbl> <chr>           <list>     <chr> <chr> <chr>    <chr>     <chr>    <chr>
 # 1     1 e0c9823749264a… <chr [7]>  2242… ESP   AGURTZA… AGURTZAB… EBSJ     8733…
 # # ℹ 8 more variables: latestVesselInfo <lgl>, transmissionDateFrom <chr>,
-# #   transmissionDateTo <chr>, geartypes <chr>, lengthM <int>, tonnageGt <dbl>,
+# #   transmissionDateTo <chr>, geartypes <chr>, lengthM <dbl>, tonnageGt <int>,
 # #   vesselInfoReference <chr>, extraFields <list>
 ```
 
@@ -282,6 +312,7 @@ mmsi_search$registryInfo
   changes in identity correspond to changes in ownership.
 
 ``` r
+
 mmsi_search$registryOwners
 # # A tibble: 0 × 2
 # # ℹ 2 variables: index <dbl>, <list> <list>
@@ -291,6 +322,7 @@ mmsi_search$registryOwners
   organizations
 
 ``` r
+
 mmsi_search$registryPublicAuthorizations %>%
   tidyr::unnest(sourceCode)
 # # A tibble: 3 × 5
@@ -310,6 +342,7 @@ with registry and AIS data not overlapping in time.
 This vessel has a single `vesselId` throughout its entire history:
 
 ``` r
+
 one_vesselId <- gfw_vessel_info(where = "ssvid='701024000'")
 # 1 total vessels
 
@@ -318,7 +351,7 @@ one_vesselId$selfReportedInfo
 # # A tibble: 1 × 14
 #   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter
 #   <dbl> <chr>      <chr> <chr>    <chr>     <chr> <chr>    <chr>           <int>
-# 1     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         8381263
+# 1     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         9988608
 # # ℹ 5 more variables: positionsCounter <int>, sourceCode <list>,
 # #   matchFields <chr>, transmissionDateFrom <chr>, transmissionDateTo <chr>
 #check registry info:
@@ -327,7 +360,7 @@ one_vesselId$registryInfo %>%
 # # A tibble: 1 × 17
 #   transmissionDateFrom transmissionDateTo  index recordId sourceCode ssvid flag 
 #   <chr>                <chr>               <dbl> <chr>    <list>     <chr> <chr>
-# 1 2012-01-04T05:00:00Z 2025-12-31T22:04:4…     1 4550252… <chr [2]>  7010… ARG  
+# 1 2012-01-04T05:00:00Z 2026-10-31T18:12:2…     1 4550252… <chr [3]>  7010… ARG  
 # # ℹ 10 more variables: shipname <chr>, nShipname <chr>, callsign <chr>,
 # #   imo <chr>, latestVesselInfo <lgl>, geartypes <chr>, lengthM <dbl>,
 # #   tonnageGt <int>, vesselInfoReference <chr>, extraFields <list>
@@ -337,6 +370,7 @@ This other vessel has had more than one `vesselId` based on AIS, but the
 history is easy to reconstruct:
 
 ``` r
+
 multiple_vesselIds <- gfw_vessel_info(where = "ssvid='412217989'") 
 # 1 total vessels
 # see AIS-based identities:
@@ -356,9 +390,9 @@ multiple_vesselIds$registryInfo
 # # A tibble: 1 × 17
 #   index recordId        sourceCode ssvid flag  shipname nShipname callsign imo  
 #   <dbl> <chr>           <list>     <chr> <chr> <chr>    <chr>     <chr>    <chr>
-# 1     1 bdd48f4144f4fd… <chr [6]>  4122… JPN   HAOYANG… HAOYANG77 BAWB     9038…
+# 1     1 bdd48f4144f4fd… <chr [5]>  4122… CHN   HAOYANG… HAOYANG77 BAWB     9038…
 # # ℹ 8 more variables: latestVesselInfo <lgl>, transmissionDateFrom <chr>,
-# #   transmissionDateTo <chr>, geartypes <chr>, lengthM <dbl>, tonnageGt <dbl>,
+# #   transmissionDateTo <chr>, geartypes <chr>, lengthM <int>, tonnageGt <int>,
 # #   vesselInfoReference <chr>, extraFields <list>
 ```
 

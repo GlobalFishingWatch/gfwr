@@ -1,12 +1,13 @@
-pandoc: 3.6.3
-pkgdown: 2.2.0
+pandoc: '3.10'
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/fishing_activity_maps: fishing_activity_maps.html
   articles/gfw_vessel_presence: gfw_vessel_presence.html
   articles/identity: identity.html
+  articles/insights: insights.html
   articles/sar_vessel_detections: sar_vessel_detections.html
-last_built: 2026-02-13T06:30Z
+last_built: 2026-12-06T08:14Z
 urls:
   reference: https://globalfishingwatch.github.io/gfwr/reference
   article: https://globalfishingwatch.github.io/gfwr/articles

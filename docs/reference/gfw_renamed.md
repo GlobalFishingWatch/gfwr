@@ -2,8 +2,8 @@
 
 **\[deprecated\]**
 
-Several functions were renamed in gwfr v 3.0 for more descriptive names
-and a common `gfw_` suffix
+Several functions were renamed in gfwr v 3.0 for more descriptive names
+and a common `gfw_` prefix
 
 - `get_raster()` -\>
   [`gfw_ais_fishing_hours()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_fishing_hours.md)

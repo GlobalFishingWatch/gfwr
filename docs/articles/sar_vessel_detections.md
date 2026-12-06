@@ -1,10 +1,12 @@
 # Introduction to SAR vessel detections
 
 ``` r
+
 library(gfwr)
 ```
 
 ``` r
+
 library(dplyr)
 library(ggplot2)
 ```
@@ -15,6 +17,16 @@ allows users to access Global Fishing Watch’s dataset containing vessels
 detections using **Sentinel-1 Synthetic Aperture Radar (SAR)**,
 initially published in [Paolo *et al.*
 2024](https://doi.org/10.1038/s41586-023-06825-8).
+
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [SAR Vessel Detections Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats),
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
 
 This dataset is available publicly in Global Fishing Watch platforms,
 including our map, APIs, and R and python packages.
@@ -35,6 +47,7 @@ activity](https://globalfishingwatch.github.io/gfwr/articles/fishing_activity_ma
 vignettes.
 
 ``` r
+
 gfw_sar_vessel_detections(spatial_resolution = NULL,
                           temporal_resolution = NULL,
                           start_date = NULL,
@@ -78,9 +91,26 @@ A simple call, with no `group_by` or `filter_by` options will return a
 simple `tibble` object with the number of `vesselIDs` detected and the
 number of detections by pixel, at the requested resolution.
 
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [Region
+> Datasets](https://globalfishingwatch.org/our-apis/documentation#regions),
+> [EEZs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions),
+> [MPAs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition-2),
+> [RFMOs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo)
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
+
 Let’s request the monthly detections in the Brazil EEZ for 2023.
 
 ``` r
+
 id <- gfw_region_id(region = "Brazil", region_source = "EEZ") |> 
   # to select only the ids corresponding to EEZs
   filter(POL_TYPE == "200NM") |> 
@@ -95,25 +125,27 @@ id <- gfw_region_id(region = "Brazil", region_source = "EEZ") |>
 #> # A tibble: 11,522 × 5
 #>      Lat   Lon `Time Range` `Vessel IDs` Detections
 #>    <dbl> <dbl> <chr>               <dbl>      <dbl>
-#>  1   4.2 -50.9 2023-04                 1          1
-#>  2 -24.8 -47.5 2023-01                 1          1
-#>  3 -15.3 -38.5 2023-06                 1          1
-#>  4 -34   -52   2023-03                 1          1
-#>  5  -0.7 -37.5 2023-07                 1          1
-#>  6  -2.4 -44.2 2023-06                15         25
-#>  7  -9.5 -33.4 2023-05                 1          1
-#>  8 -27.1 -46.8 2023-01                 1          1
-#>  9   4.4 -51   2023-10                 1          1
-#> 10  -2.1 -44.2 2023-07                 2          2
+#>  1  -4.2 -36   2023-03                 1          1
+#>  2  -9.2 -34.6 2023-01                 1          1
+#>  3 -25.4 -45.9 2023-08                 1          1
+#>  4 -32.5 -51.9 2023-11                 1          1
+#>  5 -33.5 -52.1 2023-05                 1          1
+#>  6   1.4 -48.2 2023-04                 1          1
+#>  7 -10.1 -35.4 2023-02                 1          1
+#>  8  -8.4 -34.8 2023-09                 1          1
+#>  9  -6.6 -34.7 2023-10                 1          1
+#> 10 -20.4 -39.9 2023-04                 1          1
 #> # ℹ 11,512 more rows
 ```
 
 ### `group_by`
 
 [`gfw_sar_vessel_detections()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_sar_vessel_detections.md)
-has the same `group_by` options than `gfw_ais_vessel_presence()` and
+has the same `group_by` options than
+[`gfw_ais_presence()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_presence.md)
+and
 [`gfw_ais_fishing_hours()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_ais_fishing_hours.md):
-`FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSELID`.
+`FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSEL_ID`.
 
 Like in these other functions, `group_by = "VESSEL_ID"` returns all
 available identity fields.
@@ -125,40 +157,42 @@ results can contain `NA` values corresponding to unmatched detections.
 Let’s repeat the request, this time grouping by MMSI:
 
 ``` r
+
 (sar_by_mmsi <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
                                           temporal_resolution = "MONTHLY",
                                           group_by = "MMSI",
+                                          spatial_aggregation = TRUE,
                                           start_date = "2023-01-01",
                                           end_date = "2024-01-01",
                                           region_source = "EEZ",
                                           region = id))
-#> # A tibble: 20,996 × 7
-#>      Lat   Lon `Time Range`      mmsi `Entry Timestamp`   `Exit Timestamp`   
-#>    <dbl> <dbl> <chr>            <dbl> <dttm>              <dttm>             
-#>  1  -1.9 -32.3 2023-10      538009746 2023-10-02 07:52:54 2023-10-02 07:52:54
-#>  2 -13   -38.6 2023-03      636015411 2023-03-10 08:11:58 2023-03-10 08:11:58
-#>  3 -24.2 -46.4 2023-12      538006311 2023-12-21 08:31:36 2023-12-21 08:31:36
-#>  4 -24.2 -46.2 2023-01      241768000 2023-01-31 08:31:30 2023-01-31 08:31:30
-#>  5 -25.5 -48.4 2023-02      412289000 2023-01-12 08:40:16 2023-10-10 08:32:05
-#>  6  -3.6 -38.4 2023-01      538005596 2023-01-12 08:33:49 2023-07-20 08:09:59
-#>  7  -1.8 -43.9 2023-02      477118900 2023-02-20 21:17:36 2023-11-17 08:14:12
-#>  8 -24.1 -46.2 2023-03      477752500 2023-03-08 08:31:29 2023-12-30 08:03:33
-#>  9 -26.3 -47.6 2023-09      710001106 2023-05-07 08:31:58 2023-09-16 08:32:30
-#> 10  -5.6 -34.8 2023-12      311001087 2023-12-30 08:01:53 2023-12-30 08:01:53
-#> # ℹ 20,986 more rows
-#> # ℹ 1 more variable: Detections <dbl>
+#> # A tibble: 13,025 × 5
+#>    `Time Range`      mmsi `Entry Timestamp`   `Exit Timestamp`    Detections
+#>    <chr>            <dbl> <dttm>              <dttm>                   <dbl>
+#>  1 2023-08      563150900 2023-02-12 08:31:56 2023-11-03 08:32:05          1
+#>  2 2023-09      477528900 2023-08-25 08:09:09 2023-09-16 08:31:38          2
+#>  3 2023-12      710024870 2023-12-09 08:32:29 2023-12-09 08:32:29          1
+#>  4 2023-03      710004633 2023-03-01 08:40:15 2023-11-29 08:10:01          1
+#>  5 2023-10      636093133 2023-10-30 08:57:54 2023-10-30 08:57:54          1
+#>  6 2023-06      710004861 2023-04-27 08:14:32 2023-11-29 08:14:11          1
+#>  7 2023-11      477392400 2023-02-24 08:31:29 2023-11-15 08:32:05          2
+#>  8 2023-07      636018546 2023-02-08 21:17:36 2023-11-11 21:17:45          3
+#>  9 2023-08      229449000 2023-02-08 21:17:36 2023-09-16 08:31:38          1
+#> 10 2023-07      992631326 2023-07-30 08:32:03 2023-09-09 08:41:13          1
+#> # ℹ 13,015 more rows
 ```
 
 In this example in the Brazilian EEZ, roughly a fifth of the detections
 were unmatched to AIS.
 
 ``` r
+
 sar_by_mmsi |> dplyr::count(is.na(mmsi))
 #> # A tibble: 2 × 2
 #>   `is.na(mmsi)`     n
 #>   <lgl>         <int>
-#> 1 FALSE         16566
-#> 2 TRUE           4430
+#> 1 FALSE         13013
+#> 2 TRUE             12
 ```
 
 ### `filter_by`
@@ -177,10 +211,10 @@ and bind the two tables to map matched and unmatched detections in the
 region:
 
 ``` r
+
 # matched ddetections 
 matched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW", 
                           temporal_resolution = "MONTHLY",
-                          group_by = "VESSEL_ID",
                           start_date = "2023-01-01",
                           end_date = "2024-01-01",
                           region_source = "EEZ", 
@@ -190,30 +224,25 @@ matched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
   mutate(matched = "Matched")
 
 matched_sar
-#> # A tibble: 16,585 × 17
-#>      Lat   Lon `Time Range` `Vessel ID`  Flag  `Vessel Name` `Entry Timestamp`  
-#>    <dbl> <dbl> <chr>        <chr>        <chr> <chr>         <dttm>             
-#>  1 -25.7 -48.2 2023-09      99dd5c86f-f… CYP   OCEANIA GRAE… 2023-02-17 08:40:15
-#>  2 -10.9 -36.9 2023-02      45513b744-4… MHL   SSI PROVIDEN… 2023-02-21 08:03:26
-#>  3  -2.4 -44.2 2023-07      d0c3dfc4a-a… BHS   INES CORRADO  2023-07-02 21:17:41
-#>  4 -26.2 -47.7 2023-09      29c294d96-6… BRA   WILLIAN SANT… 2023-02-22 08:50:49
-#>  5 -24.1 -46.1 2023-04      6a0833667-7… MLT   LBC GREEN     2023-03-20 08:31:29
-#>  6 -24.1 -46.1 2023-08      29e949513-3… MHL   HYDRUS        2023-03-08 08:31:29
-#>  7 -16.7 -38.2 2023-01      78a168660-0… PRT   MSC CLEA      2023-01-28 08:04:42
-#>  8   1.5 -47.2 2023-03      7797c8d4f-f… PAN   CRIMSON ARK   2023-03-04 08:57:20
-#>  9 -24.1 -46.2 2023-01      9b04d4155-5… LBR   FENG MAY      2023-01-19 08:31:30
-#> 10 -24.2 -46.3 2023-09      7b0efbfa5-5… CYM   STOLT SUN     2023-04-13 08:31:30
-#> # ℹ 16,575 more rows
-#> # ℹ 10 more variables: `Exit Timestamp` <dttm>, `Gear Type` <chr>,
-#> #   `Vessel Type` <chr>, MMSI <dbl>, IMO <dbl>, CallSign <chr>,
-#> #   `First Transmission Date` <dttm>, `Last Transmission Date` <dttm>,
-#> #   Detections <dbl>, matched <chr>
+#> # A tibble: 8,073 × 6
+#>      Lat   Lon `Time Range` `Vessel IDs` Detections matched
+#>    <dbl> <dbl> <chr>               <dbl>      <dbl> <chr>  
+#>  1  -4.2 -36   2023-03                 1          1 Matched
+#>  2  -9.2 -34.6 2023-01                 1          1 Matched
+#>  3 -25.4 -45.9 2023-08                 1          1 Matched
+#>  4 -33.5 -52.1 2023-05                 1          1 Matched
+#>  5   1.4 -48.2 2023-04                 1          1 Matched
+#>  6 -10.1 -35.4 2023-02                 1          1 Matched
+#>  7  -6.6 -34.7 2023-10                 1          1 Matched
+#>  8 -20.4 -39.9 2023-04                 1          1 Matched
+#>  9 -15.4 -37   2023-03                 1          1 Matched
+#> 10 -21.8 -40.3 2023-04                 1          1 Matched
+#> # ℹ 8,063 more rows
 
 # unmatched ddetections 
 
 unmatched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
                                            temporal_resolution = "MONTHLY",
-                                           group_by = "VESSEL_ID",
                                            start_date = "2023-01-01",
                                            end_date = "2024-01-01",
                                            region_source = "EEZ",
@@ -223,29 +252,26 @@ unmatched_sar <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
 
 # bind rows: 
 (all_sar_detections <- dplyr::bind_rows(matched_sar, unmatched_sar))
-#> # A tibble: 21,006 × 17
-#>      Lat   Lon `Time Range` `Vessel ID`  Flag  `Vessel Name` `Entry Timestamp`  
-#>    <dbl> <dbl> <chr>        <chr>        <chr> <chr>         <dttm>             
-#>  1 -25.7 -48.2 2023-09      99dd5c86f-f… CYP   OCEANIA GRAE… 2023-02-17 08:40:15
-#>  2 -10.9 -36.9 2023-02      45513b744-4… MHL   SSI PROVIDEN… 2023-02-21 08:03:26
-#>  3  -2.4 -44.2 2023-07      d0c3dfc4a-a… BHS   INES CORRADO  2023-07-02 21:17:41
-#>  4 -26.2 -47.7 2023-09      29c294d96-6… BRA   WILLIAN SANT… 2023-02-22 08:50:49
-#>  5 -24.1 -46.1 2023-04      6a0833667-7… MLT   LBC GREEN     2023-03-20 08:31:29
-#>  6 -24.1 -46.1 2023-08      29e949513-3… MHL   HYDRUS        2023-03-08 08:31:29
-#>  7 -16.7 -38.2 2023-01      78a168660-0… PRT   MSC CLEA      2023-01-28 08:04:42
-#>  8   1.5 -47.2 2023-03      7797c8d4f-f… PAN   CRIMSON ARK   2023-03-04 08:57:20
-#>  9 -24.1 -46.2 2023-01      9b04d4155-5… LBR   FENG MAY      2023-01-19 08:31:30
-#> 10 -24.2 -46.3 2023-09      7b0efbfa5-5… CYM   STOLT SUN     2023-04-13 08:31:30
-#> # ℹ 20,996 more rows
-#> # ℹ 10 more variables: `Exit Timestamp` <dttm>, `Gear Type` <chr>,
-#> #   `Vessel Type` <chr>, MMSI <dbl>, IMO <dbl>, CallSign <chr>,
-#> #   `First Transmission Date` <dttm>, `Last Transmission Date` <dttm>,
-#> #   Detections <dbl>, matched <chr>
+#> # A tibble: 12,544 × 6
+#>      Lat   Lon `Time Range` `Vessel IDs` Detections matched
+#>    <dbl> <dbl> <chr>               <dbl>      <dbl> <chr>  
+#>  1  -4.2 -36   2023-03                 1          1 Matched
+#>  2  -9.2 -34.6 2023-01                 1          1 Matched
+#>  3 -25.4 -45.9 2023-08                 1          1 Matched
+#>  4 -33.5 -52.1 2023-05                 1          1 Matched
+#>  5   1.4 -48.2 2023-04                 1          1 Matched
+#>  6 -10.1 -35.4 2023-02                 1          1 Matched
+#>  7  -6.6 -34.7 2023-10                 1          1 Matched
+#>  8 -20.4 -39.9 2023-04                 1          1 Matched
+#>  9 -15.4 -37   2023-03                 1          1 Matched
+#> 10 -21.8 -40.3 2023-04                 1          1 Matched
+#> # ℹ 12,534 more rows
 ```
 
 Let’s plot the resulting dataset:
 
 ``` r
+
 sar_effort_light <- rev(c("#ff4573", "#7b2e8d", "#093b76", "lightblue"))
 
 all_sar_detections |>

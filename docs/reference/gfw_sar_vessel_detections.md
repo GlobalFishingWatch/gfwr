@@ -14,6 +14,7 @@ gfw_sar_vessel_detections(
   region_source = NULL,
   region = NULL,
   group_by = NULL,
+  spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -30,7 +31,7 @@ gfw_sar_vessel_detections(
 - temporal_resolution:
 
   Raster temporal resolution. Can be `"HOURLY"`, `"DAILY"`, `"MONTHLY"`,
-  `"YEARLY"`.
+  `"YEARLY"` or `"ENTIRE"`
 
 - start_date:
 
@@ -58,7 +59,13 @@ gfw_sar_vessel_detections(
 - group_by:
 
   Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
-  `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
+  `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`. If either `"VESSEL_ID"`
+  or `"MMSI"` is chosen, `spatial_aggregation` must be set to `TRUE`.
+
+- spatial_aggregation:
+
+  Whether outputs should be aggregated. Must be `TRUE` if `group_by` is
+  set to `"VESSEL_ID"` or `"MMSI"`
 
 - filter_by:
 
@@ -101,6 +108,16 @@ Possible filter options are:
   [Vessel
   types](https://globalfishingwatch.org/our-apis/documentation#vessel-types)
 
+For detailed information about the 4Wings SAR vessel detections API,
+please refer to the official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections
+
+For more details on the 4Wings SAR vessel detections API data caveats,
+please refer to the official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
+
 ## Examples
 
 ``` r
@@ -120,6 +137,7 @@ gfw_sar_vessel_detections(spatial_resolution = "LOW",
 gfw_sar_vessel_detections(spatial_resolution = "LOW",
                           temporal_resolution = "YEARLY",
                           group_by = "VESSEL_ID",
+                          spatial_aggregation = TRUE,
                           filter_by = "matched = 'true'",
                           start_date = "2021-01-01",
                           end_date = "2022-01-01",

@@ -27,11 +27,22 @@ for individual vessel events.
 > built-in options, as well as how to use a custom region provided by
 > the user.
 
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [AIS Apparent Fishing Hour Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort),
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
+
 ### Setup
 
 To get started, first load the `gfwr` package.
 
 ``` r
+
 library(gfwr)
 ```
 
@@ -45,6 +56,7 @@ wrangling and plotting, as well as `sf` for creating and manipulating
 spatial data and `rnaturalearth` to add reference data to our maps.
 
 ``` r
+
 library(dplyr)
 library(tidyr)
 library(sf)
@@ -58,6 +70,7 @@ To make our maps a little nicer, let’s define a custom `ggplot2` theme
 and a color palette for our heatmaps of apparent fishing effort.
 
 ``` r
+
 # Map theme with dark background
 map_theme <- ggplot2::theme_minimal() + 
   ggplot2::theme(
@@ -80,6 +93,7 @@ map_effort_light <- c("#ffffff", "#eeff00", "#3b9088","#0c276c")
 We’ll also define a common date range to use for querying data.
 
 ``` r
+
 start_date <- '2021-01-01'
 end_date <- '2021-03-31'
 ```
@@ -94,16 +108,34 @@ offering users the ability to select from multiple built-in region types
 by specifying a specific Exclusive Economic Zone (EEZ), Marine Protected
 Area (MPA), or Regional Fisheries Management Organization (RFMO).
 
+> **Note:** See the
+> [Datasets](https://globalfishingwatch.org/our-apis/documentation#api-dataset),
+> [Region
+> Datasets](https://globalfishingwatch.org/our-apis/documentation#regions),
+> [EEZs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions),
+> [MPAs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition-2),
+> [RFMOs Data
+> Caveats](https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo)
+> and [Terms of
+> Use](https://globalfishingwatch.org/our-apis/documentation#terms-of-use)
+> pages in the [GFW API
+> documentation](https://globalfishingwatch.org/our-apis/documentation#introduction)
+> for details on GFW data, API licenses, and rate limits.
+
 The list of available regions for each type, and their `label` and `id`,
 can be accessed with the
 [`gfw_regions()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_regions.md)
 function.
 
 ``` r
+
 eez_regions <- gfw_regions(region_source = 'EEZ')
 ```
 
 ``` r
+
 eez_regions
 #> # A tibble: 285 × 5
 #>    iso   label                          id GEONAME                      POL_TYPE
@@ -145,6 +177,7 @@ shapefile, but more on that later). We could look up the Italian EEZ
 [`gfw_region_id()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_region_id.md).
 
 ``` r
+
 # Use gfw_region_id function to get EEZ code for Italy
 ita_eez_code <- gfw_region_id(region = "ITA", region_source = "EEZ")
 ```
@@ -168,6 +201,7 @@ In this case, let’s request data during our time range at 100th degree
 resolution and grouped by flag State:
 
 ``` r
+
 # Download data for the Italian EEZ
 eez_fish_df <- gfw_ais_fishing_hours(
   spatial_resolution = "HIGH",
@@ -180,25 +214,26 @@ eez_fish_df <- gfw_ais_fishing_hours(
   )
 ```
 
-    #> # A tibble: 69,557 × 6
+    #> # A tibble: 68,252 × 6
     #>      Lat   Lon `Time Range` flag  `Vessel IDs` `Apparent Fishing Hours`
     #>    <dbl> <dbl>        <dbl> <chr>        <dbl>                    <dbl>
-    #>  1  38.6  15.7         2021 ITA              5                    22.1 
-    #>  2  42.3  15.3         2021 ITA              4                     4.31
-    #>  3  38.1  12.3         2021 ITA              2                     1.34
-    #>  4  37.3  13.4         2021 ITA              3                     3.22
-    #>  5  43.6  13.7         2021 ITA              9                    12.8 
-    #>  6  42.2  16.1         2021 ITA              3                     2.7 
-    #>  7  42.3  10.6         2021 ITA              1                     1.07
-    #>  8  42.2  11.6         2021 ITA              8                    19.1 
-    #>  9  42.8  14.2         2021 ITA              7                    15.0 
-    #> 10  39.2  17.3         2021 ITA              1                     0.55
-    #> # ℹ 69,547 more rows
+    #>  1  42.5 10.7          2021 ITA              1                     0.54
+    #>  2  42.7 10.5          2021 ITA              2                     1.07
+    #>  3  44.3  9.09         2021 ITA              1                     1.01
+    #>  4  43.4 14.4          2021 ITA              2                     8.97
+    #>  5  37.5 16.5          2021 ITA              1                     0.84
+    #>  6  43.8 14.0          2021 ITA              1                     2.33
+    #>  7  38.4 15.7          2021 ITA              1                     4.89
+    #>  8  42.5 15.2          2021 ITA             10                    12.8 
+    #>  9  43.9  9.56         2021 ITA              2                     2.21
+    #> 10  42.3 14.8          2021 ITA              6                    15.5 
+    #> # ℹ 68,242 more rows
 
 Because the data includes fishing by all flag states, to make a map of
 all activity, we first need to summarize activity by grid cell.
 
 ``` r
+
 eez_fish_all_df <- eez_fish_df %>% 
   group_by(Lat, Lon) %>% 
   summarize(fishing_hours = sum(`Apparent Fishing Hours`, na.rm = T))
@@ -213,6 +248,7 @@ eez_fish_all_df <- eez_fish_df %>%
 Now we can use `ggplot2` to plot the data.
 
 ``` r
+
 eez_fish_all_df %>% 
   filter(fishing_hours >= 1) %>%
   ggplot() +
@@ -243,6 +279,7 @@ data within the jurisdiction of the Indian Ocean Tuna Commission (IOTC),
 grouped yearly by gear type:
 
 ``` r
+
 # Download data for the IOTC
 iotc_fish_df <- gfw_ais_fishing_hours(
   spatial_resolution = "LOW",
@@ -255,26 +292,27 @@ iotc_fish_df <- gfw_ais_fishing_hours(
   )
 ```
 
-    #> # A tibble: 106,054 × 6
+    #> # A tibble: 103,329 × 6
     #>      Lat   Lon `Time Range` geartype         `Vessel IDs` Apparent Fishing Hou…¹
     #>    <dbl> <dbl>        <dbl> <chr>                   <dbl>                  <dbl>
-    #>  1   2.3  63.7         2021 drifting_longli…            2                   3.74
-    #>  2  15.8  61.7         2021 fishing                     1                   7.49
-    #>  3 -33.6  99.7         2021 drifting_longli…            3                  28.2 
-    #>  4 -14.6  61           2021 set_longlines               5                 104.  
-    #>  5  -7.3  65.4         2021 drifting_longli…            1                   3.02
-    #>  6 -20.6  55.9         2021 fishing                     1                   3.99
-    #>  7 -21.1  55           2021 tuna_purse_sein…            1                   5.01
-    #>  8   7.6  77.9         2021 fishing                     1                  14.9 
-    #>  9   4.4 100           2021 trawlers                    2                   2.08
-    #> 10 -16.8  79.8         2021 drifting_longli…            1                   1.46
-    #> # ℹ 106,044 more rows
+    #>  1 -19    43.3         2021 drifting_longli…            3                  12.5 
+    #>  2  -5.6  50.1         2021 drifting_longli…            5                   7.76
+    #>  3  18.4  71.6         2021 drifting_longli…            1                  15.6 
+    #>  4  15.9  61.8         2021 squid_jigger                8                  81.1 
+    #>  5  -8.3 101.          2021 drifting_longli…            1                   7.48
+    #>  6 -14.6  60.8         2021 drifting_longli…            1                  28.7 
+    #>  7  -3.1  57.3         2021 drifting_longli…            1                   0.97
+    #>  8  -3.4  99.9         2021 drifting_longli…            1                   1.47
+    #>  9  -8.7  86.5         2021 drifting_longli…            4                  11.2 
+    #> 10 -31.5 104.          2021 drifting_longli…            2                  16.2 
+    #> # ℹ 103,319 more rows
     #> # ℹ abbreviated name: ¹​`Apparent Fishing Hours`
 
 This time, instead of aggregating all activity, let’s plot the activity
 of a specific gear type:
 
 ``` r
+
 iotc_p1 <- iotc_fish_df %>% 
   filter(geartype == 'drifting_longlines') %>% 
   filter(`Apparent Fishing Hours` >= 1) %>% 
@@ -368,6 +406,7 @@ of the Indian Ocean Tuna Commission (IOTC) using the `region` and
 `region_source` arguments like we did in the previous example.
 
 ``` r
+
 # using same example as above
 encounters_df <- gfw_event(event_type = "ENCOUNTER",
                            encounter_types = "CARRIER-FISHING",
@@ -375,7 +414,7 @@ encounters_df <- gfw_event(event_type = "ENCOUNTER",
                            end_date = end_date,
                            region = "IOTC",
                            region_source = "RFMO") 
-#> [1] "Downloading 178 events from GFW"
+#> [1] "Downloading 185 events from GFW"
 ```
 
 Encounters events have two rows per event to represent both vessels.
@@ -385,6 +424,7 @@ positions. We’ll also use the `lon` and `lat` coordinates to create a
 `sf` object for each encounter event.
 
 ``` r
+
 encounters_sf_df <- encounters_df %>% 
   tidyr::separate(eventId, c("eventId","vessel_number")) %>% 
   filter(vessel_number == 1) %>% 
@@ -396,6 +436,7 @@ To assist with plotting, let’s get the bounding box of the encounter
 events.
 
 ``` r
+
 enc_bbox <- st_bbox(encounters_sf_df)
 ```
 
@@ -404,6 +445,7 @@ longline effort in the IOTC and use the bounding box to restrict the
 plot to the area with encounters.
 
 ``` r
+
 iotc_p1 +
   geom_sf(data = encounters_sf_df, 
           aes(color = eventType), 
@@ -437,6 +479,7 @@ To demonstrate this, we’ll first create a tibble of coordinates defining
 an arbitrary polygon and convert to an `sf` object.
 
 ``` r
+
 my_shp <- tibble(
   lon = c(-96,-96,-66,-66,-96),
   lat = c(-24,4,4,-24,-24)
@@ -449,6 +492,7 @@ my_shp <- tibble(
 Plot the `sf` object to confirm it was created successfully.
 
 ``` r
+
 ggplot() +
   geom_sf(data = ne_countries(returnclass = "sf", scale = "small")) +
   geom_sf(
@@ -467,6 +511,7 @@ plotting later. Although our shape is a simple rectangle in this
 example, this is helpful when using more complex regions.
 
 ``` r
+
 my_shp_bbox <- st_bbox(my_shp)
 ```
 
@@ -476,6 +521,7 @@ and
 [`gfw_event()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_event.md).
 
 ``` r
+
 my_raster_df <- gfw_ais_fishing_hours(spatial_resolution = "LOW",
                                       temporal_resolution = "YEARLY",
                                       group_by = "GEARTYPE",
@@ -488,6 +534,7 @@ my_raster_df <- gfw_ais_fishing_hours(spatial_resolution = "LOW",
 For events, we’ll request high-confidence port visits by fishing vessels
 
 ``` r
+
 my_port_events_df <- gfw_event(event_type = "PORT_VISIT",
                                confidences = 4,
                                vessel_types = "FISHING",
@@ -495,25 +542,27 @@ my_port_events_df <- gfw_event(event_type = "PORT_VISIT",
                                end_date = end_date,
                                region = my_shp,
                                region_source = "USER_SHAPEFILE") 
-#> [1] "Downloading 4154 events from GFW"
+#> [1] "Downloading 3420 events from GFW"
 ```
 
 and loitering events by refrigerated cargo vessels
 
 ``` r
+
 my_loitering_events_df <- gfw_event(event_type = "LOITERING",
                                     vessel_types = "CARRIER",
                                     start_date = start_date,
                                     end_date = end_date,
                                     region = my_shp,
                                     region_source = "USER_SHAPEFILE") 
-#> [1] "Downloading 50 events from GFW"
+#> [1] "Downloading 49 events from GFW"
 ```
 
 As before, let’s summarize the raster to plot all fishing activity by
 fishing vessels
 
 ``` r
+
 my_raster_all_df <- my_raster_df %>% 
   group_by(Lat, Lon) %>% 
   summarize(fishing_hours = sum(`Apparent Fishing Hours`, na.rm = T))
@@ -529,6 +578,7 @@ and combine our two event datasets and create `sf` objects for each
 event.
 
 ``` r
+
 my_events_sf <- my_port_events_df %>% 
   select(eventId, lon, lat, eventType) %>% 
   bind_rows(
@@ -543,6 +593,7 @@ Finally, let’s plot the fishing effort raster and overlay the loitering
 events and port visits.
 
 ``` r
+
 my_raster_all_df %>% 
   filter(fishing_hours > 1) %>% 
   ggplot() +

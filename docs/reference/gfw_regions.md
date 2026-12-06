@@ -24,6 +24,26 @@ gfw_regions(region_source = "EEZ", key = gfw_auth())
 
 A dataframe with all region ids and names for specified region type
 
+## Details
+
+For detailed information about the Regions API, please refer to the
+official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#regions
+
+For more details on the Regions API data caveats, please refer to the
+official Global Fishing Watch API documentation:
+
+- https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions
+
+- https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition
+
+- https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo
+
+- https://globalfishingwatch.org/our-apis/documentation#how-does-gfw-calculate-that-an-event-has-a-publicly-listed-authorization
+
+- https://globalfishingwatch.org/our-apis/documentation#insights-api-rfmo-iuu-vessel-list
+
 ## See also
 
 [`gfw_region_id()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_region_id.md)

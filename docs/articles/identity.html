@@ -12,8 +12,8 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Using `gfw_vessel_info()`: the basics of vessel identity in Global Fishing Watch and `gfwr`">
 </head>
@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gfwr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/identity.html">Using `gfw_vessel_info()`: the basics of vessel identity in Global Fishing Watch and `gfwr`</a></li>
+    <li><a class="dropdown-item" href="../articles/insights.html">Using `gfw_vessel_insights()`: vessel-level indicators from the Global Fishing Watch Insights API</a></li>
     <li><a class="dropdown-item" href="../articles/gfw_vessel_presence.html">Exploring the vessel presence layer in `gfwr`</a></li>
     <li><a class="dropdown-item" href="../articles/fishing_activity_maps.html">Making fishing activity maps with `gfwr`</a></li>
     <li><a class="dropdown-item" href="../articles/sar_vessel_detections.html">Introduction to SAR vessel detections</a></li>
@@ -84,6 +85,14 @@ Global Fishing Watch API endpoints.</p>
 structure of the <code><a href="../reference/gfw_vessel_info.html">gfw_vessel_info()</a></code> response and how to get
 <strong><code>vesselId</code></strong> for use in the functions
 <code><a href="../reference/gfw_event.html">gfw_event()</a></code> and <code><a href="../reference/gfw_event_stats.html">gfw_event_stats()</a></code>.</p>
+<blockquote>
+<p><strong>Note:</strong> See the <a href="https://globalfishingwatch.org/our-apis/documentation#api-dataset" class="external-link">Datasets</a>,
+<a href="https://globalfishingwatch.org/our-apis/documentation#vessel-api-vessel-identity-information" class="external-link">Vessel
+Data Caveats</a>, and <a href="https://globalfishingwatch.org/our-apis/documentation#terms-of-use" class="external-link">Terms
+of Use</a> pages in the <a href="https://globalfishingwatch.org/our-apis/documentation#introduction" class="external-link">GFW
+API documentation</a> for details on GFW data, API licenses, and rate
+limits.</p>
+</blockquote>
 <div class="section level3">
 <h3 id="automatic-identification-system-ais">Automatic Identification System (AIS)<a class="anchor" aria-label="anchor" href="#automatic-identification-system-ais"></a>
 </h3>
@@ -195,18 +204,21 @@ vessel with <code>MMSI = 224224000</code>, the number is enough:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">mmsi_search</span><span class="op">)</span></span>
 <span><span class="co"># [1] "dataset"                      "registryInfoTotalRecords"    </span></span>
-<span><span class="co"># [3] "registryInfo"                 "registryOwners"              </span></span>
-<span><span class="co"># [5] "registryPublicAuthorizations" "combinedSourcesInfo"         </span></span>
-<span><span class="co"># [7] "selfReportedInfo"</span></span></code></pre></div>
+<span><span class="co"># [3] "selfReportedInfo"             "registryInfo"                </span></span>
+<span><span class="co"># [5] "registryOwners"               "registryPublicAuthorizations"</span></span>
+<span><span class="co"># [7] "matchCriteria"                "combinedSourcesInfo"</span></span></code></pre></div>
 <p>The content of the original AIS messages transmitted by the vessel
 appears in <code>$selfReportedInfo</code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mmsi_search</span><span class="op">$</span><span class="va">selfReportedInfo</span></span>
-<span><span class="co"># <span style="color: #949494;"># A tibble: 2 × 14</span></span></span>
+<span><span class="co"># <span style="color: #949494;"># A tibble: 5 × 14</span></span></span>
 <span><span class="co">#   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter</span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 6632c9eb8… 3061… AGURTZA… AGURTZAB… BES   PJBL     8733…          <span style="text-decoration: underline;">418</span>581</span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">2</span>     1 3c99c326d… 2242… AGURTZA… AGURTZAB… ESP   EBSJ     8733…          <span style="text-decoration: underline;">135</span>057</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 0ea08d6ba… 3128… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…           <span style="text-decoration: underline;">82</span>666</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">2</span>     1 d8499ec45… 3125… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…          <span style="text-decoration: underline;">220</span>119</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">3</span>     1 0d859c889… 3125… DICHA B… DICHABAL… BLZ   V3ZU7    <span style="color: #BB0000;">NA</span>             <span style="text-decoration: underline;">200</span>157</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">4</span>     1 6632c9eb8… 3061… AGURTZA… AGURTZAB… BES   PJBL     8733…          <span style="text-decoration: underline;">418</span>581</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">5</span>     1 3c99c326d… 2242… AGURTZA… AGURTZAB… ESP   EBSJ     8733…          <span style="text-decoration: underline;">135</span>057</span></span>
 <span><span class="co"># <span style="color: #949494;"># ℹ 5 more variables: positionsCounter &lt;int&gt;, sourceCode &lt;list&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   matchFields &lt;chr&gt;, transmissionDateFrom &lt;chr&gt;, transmissionDateTo &lt;chr&gt;</span></span></span></code></pre></div>
 <p>As you can see, this vessel returns a dataframe with two rows. One
@@ -227,11 +239,14 @@ using <code>"SEVERAL_FIELDS"</code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mmsi_search</span><span class="op">$</span><span class="va">selfReportedInfo</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">vesselId</span>, <span class="va">ssvid</span>, <span class="va">flag</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Date"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
+<span><span class="co"># <span style="color: #949494;"># A tibble: 5 × 5</span></span></span>
 <span><span class="co">#   vesselId                   ssvid flag  transmissionDateFrom transmissionDateTo</span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             </span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span> 6632c9eb8-8009-abdb-baf9-… 3061… BES   2019-10-15T12:16:54Z 2023-11-30T18:22:…</span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">2</span> 3c99c326d-dd2e-175d-626f-… 2242… ESP   2015-10-13T15:47:16Z 2019-10-15T12:10:…</span></span></code></pre></div>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span> 0ea08d6ba-ac3d-11e9-09b4-… 3128… BLZ   2026-06-29T15:51:37Z 2026-12-03T23:56:…</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">2</span> d8499ec45-5705-5df2-1095-… 3125… BLZ   2026-05-10T10:33:06Z 2026-06-29T15:52:…</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">3</span> 0d859c889-9750-10b0-a17c-… 3125… BLZ   2025-11-15T11:18:14Z 2026-05-01T22:05:…</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">4</span> 6632c9eb8-8009-abdb-baf9-… 3061… BES   2019-10-15T12:16:54Z 2023-11-30T18:22:…</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">5</span> 3c99c326d-dd2e-175d-626f-… 2242… ESP   2015-10-13T15:47:16Z 2019-10-15T12:10:…</span></span></code></pre></div>
 <p>This is a simple case, in which the successive
 <strong><code>vesselId</code></strong> do not overlap in time and most
 identifiers match, in spite of some changes.</p>
@@ -265,8 +280,11 @@ the previous search:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">id</span> <span class="op">&lt;-</span> <span class="va">mmsi_search</span><span class="op">$</span><span class="va">selfReportedInfo</span><span class="op">$</span><span class="va">vesselId</span></span>
 <span><span class="va">id</span></span>
-<span><span class="co"># [1] "6632c9eb8-8009-abdb-baf9-b67d65f20510"</span></span>
-<span><span class="co"># [2] "3c99c326d-dd2e-175d-626f-a3c488a4342b"</span></span>
+<span><span class="co"># [1] "0ea08d6ba-ac3d-11e9-09b4-26b60775cb3d"</span></span>
+<span><span class="co"># [2] "d8499ec45-5705-5df2-1095-6b6ec1cb9e6d"</span></span>
+<span><span class="co"># [3] "0d859c889-9750-10b0-a17c-42e24e5d6685"</span></span>
+<span><span class="co"># [4] "6632c9eb8-8009-abdb-baf9-b67d65f20510"</span></span>
+<span><span class="co"># [5] "3c99c326d-dd2e-175d-626f-a3c488a4342b"</span></span>
 <span><span class="va">events</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_event.html">gfw_event</a></span><span class="op">(</span>event_type <span class="op">=</span> <span class="st">"ENCOUNTER"</span>, vessels <span class="op">=</span> <span class="va">id</span><span class="op">)</span> </span>
 <span><span class="co"># [1] "Downloading 2 events from GFW"</span></span>
 <span><span class="va">events</span></span>
@@ -318,7 +336,7 @@ transmission</li>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
 <span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 e0c9823749264a… <span style="color: #949494;">&lt;chr [7]&gt;</span>  2242… ESP   AGURTZA… AGURTZAB… EBSJ     8733…</span></span>
 <span><span class="co"># <span style="color: #949494;"># ℹ 8 more variables: latestVesselInfo &lt;lgl&gt;, transmissionDateFrom &lt;chr&gt;,</span></span></span>
-<span><span class="co"># <span style="color: #949494;">#   transmissionDateTo &lt;chr&gt;, geartypes &lt;chr&gt;, lengthM &lt;int&gt;, tonnageGt &lt;dbl&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   transmissionDateTo &lt;chr&gt;, geartypes &lt;chr&gt;, lengthM &lt;dbl&gt;, tonnageGt &lt;int&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   vesselInfoReference &lt;chr&gt;, extraFields &lt;list&gt;</span></span></span></code></pre></div>
 <ul>
 <li>
@@ -363,7 +381,7 @@ history:</p>
 <span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 14</span></span></span>
 <span><span class="co">#   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter</span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         8<span style="text-decoration: underline;">381</span>263</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         9<span style="text-decoration: underline;">988</span>608</span></span>
 <span><span class="co"># <span style="color: #949494;"># ℹ 5 more variables: positionsCounter &lt;int&gt;, sourceCode &lt;list&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   matchFields &lt;chr&gt;, transmissionDateFrom &lt;chr&gt;, transmissionDateTo &lt;chr&gt;</span></span></span>
 <span><span class="co">#check registry info:</span></span>
@@ -372,7 +390,7 @@ history:</p>
 <span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
 <span><span class="co">#   transmissionDateFrom transmissionDateTo  index recordId sourceCode ssvid flag </span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span> 2012-01-04T05:00:00Z 2025-12-31T22:04:4…     1 4550252… <span style="color: #949494;">&lt;chr [2]&gt;</span>  7010… ARG  </span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span> 2012-01-04T05:00:00Z 2026-10-31T18:12:2…     1 4550252… <span style="color: #949494;">&lt;chr [3]&gt;</span>  7010… ARG  </span></span>
 <span><span class="co"># <span style="color: #949494;"># ℹ 10 more variables: shipname &lt;chr&gt;, nShipname &lt;chr&gt;, callsign &lt;chr&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   imo &lt;chr&gt;, latestVesselInfo &lt;lgl&gt;, geartypes &lt;chr&gt;, lengthM &lt;dbl&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   tonnageGt &lt;int&gt;, vesselInfoReference &lt;chr&gt;, extraFields &lt;list&gt;</span></span></span></code></pre></div>
@@ -398,9 +416,9 @@ on AIS, but the history is easy to reconstruct:</p>
 <span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 17</span></span></span>
 <span><span class="co">#   index recordId        sourceCode ssvid flag  shipname nShipname callsign imo  </span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 bdd48f4144f4fd… <span style="color: #949494;">&lt;chr [6]&gt;</span>  4122… JPN   HAOYANG… HAOYANG77 BAWB     9038…</span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span>     1 bdd48f4144f4fd… <span style="color: #949494;">&lt;chr [5]&gt;</span>  4122… CHN   HAOYANG… HAOYANG77 BAWB     9038…</span></span>
 <span><span class="co"># <span style="color: #949494;"># ℹ 8 more variables: latestVesselInfo &lt;lgl&gt;, transmissionDateFrom &lt;chr&gt;,</span></span></span>
-<span><span class="co"># <span style="color: #949494;">#   transmissionDateTo &lt;chr&gt;, geartypes &lt;chr&gt;, lengthM &lt;dbl&gt;, tonnageGt &lt;dbl&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   transmissionDateTo &lt;chr&gt;, geartypes &lt;chr&gt;, lengthM &lt;int&gt;, tonnageGt &lt;int&gt;,</span></span></span>
 <span><span class="co"># <span style="color: #949494;">#   vesselInfoReference &lt;chr&gt;, extraFields &lt;list&gt;</span></span></span></code></pre></div>
 <p>However, sometimes a vessel found in AIS has no registry information
 and the registry fields come back empty. It is also possible that a
@@ -429,7 +447,7 @@ for a more detailed account of Global Fishing Watch identity work.</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
