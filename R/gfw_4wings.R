@@ -40,7 +40,7 @@
 #' @param spatial_aggregation Whether outputs should be aggregated. Must be TRUE
 #' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
 #'
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom readr read_csv
 #' @importFrom httr2 resp_body_raw

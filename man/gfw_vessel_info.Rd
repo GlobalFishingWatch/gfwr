@@ -42,7 +42,7 @@ supported values for the selected \code{search_type} will be returned. See
 Possible values: \code{"SEVERAL_FIELDS"}, \code{"NO_MATCH"}, \code{"ALL"}. Incompatible with \code{where}}
 
 \item{registries_info_data}{when \code{search_type == "id"}, gets all the registry
-objects, only the delta or the latest.
+objects, only the delta or the latest. Defaults to "ALL".
 \describe{
 \item{\code{"NONE"}}{The API will return the most recent object only}
 \item{\code{"DELTA"}}{The API will return only the objects when the vessel
@@ -52,7 +52,7 @@ changed one or more identity properties}
 
 \item{key}{Character, API token. Defaults to \code{\link[=gfw_auth]{gfw_auth()}}.}
 
-\item{quiet}{Boolean. Whether to print the number of events returned by the
+\item{quiet}{Boolean. Whether to print the number of vessels returned by the
 request and progress. Default is FALSE.}
 
 \item{print_request}{Boolean. Whether to print the request, for debugging

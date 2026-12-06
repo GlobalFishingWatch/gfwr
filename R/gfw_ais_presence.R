@@ -74,7 +74,7 @@
 #' library(gfwr)
 #' # using region codes
 #'
-#' code_eez <- gfw_region_id(region_name = "CIV", region_source = "EEZ")
+#' code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
 #'            group_by = "FLAG",
@@ -87,7 +87,7 @@
 #'
 #' # Grouping by flag
 #'
-#' code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
+#' code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "MONTHLY",
 #'            group_by = "FLAG",
@@ -96,7 +96,7 @@
 #'            region = code_mpa$id[3],
 #'            region_source = "MPA")
 #'
-#' code_rfmo <- gfw_region_id(region_name = "GFCM", region_source = "RFMO")
+#' code_rfmo <- gfw_region_id(region = "GFCM", region_source = "RFMO")
 #' gfw_ais_presence(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
 #'            group_by = "FLAG",

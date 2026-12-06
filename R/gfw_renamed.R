@@ -3,7 +3,7 @@
 #' @description
 #' `r lifecycle::badge("deprecated")`
 #'
-#' Several functions were renamed in gwfr v 3.0 for more descriptive names and a common `gfw_` suffix
+#' Several functions were renamed in gfwr v 3.0 for more descriptive names and a common `gfw_` prefix
 #'
 #' * `get_raster()`      -> `gfw_ais_fishing_hours()`
 #' * `get_vessel_info()` -> `gfw_vessel_info()`
@@ -32,16 +32,17 @@ get_raster <- function(spatial_resolution = NULL,
                        key = gfw_auth(),
                        print_request = FALSE) {
   lifecycle::deprecate_warn("3.0", "get_raster()", "gfw_ais_fishing_hours()")
-  gfw_ais_fishing_hours(spatial_resolution,
-                      temporal_resolution,
-                      start_date,
-                      end_date,
-                      region_source,
-                      region,
-                      group_by,
-                      filter_by,
-                      key,
-                      print_request)
+  gfw_ais_fishing_hours(
+    spatial_resolution = spatial_resolution,
+    temporal_resolution = temporal_resolution,
+    start_date = start_date,
+    end_date =  end_date,
+    region_source = region_source,
+    region = region,
+    group_by = group_by,
+    filter_by = filter_by,
+    key = key,
+    print_request = print_request)
   }
 
 #' @keywords internal

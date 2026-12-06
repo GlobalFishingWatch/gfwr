@@ -111,7 +111,7 @@ id <- gfw_region_id(region = "Brazil", region_source = "EEZ") |>
 
 ### `group_by` 
 
-`gfw_sar_vessel_detections()` has the same `group_by` options than `gfw_ais_vessel_presence()` and `gfw_ais_fishing_hours()`: `FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSELID`. 
+`gfw_sar_vessel_detections()` has the same `group_by` options than `gfw_ais_presence()` and `gfw_ais_fishing_hours()`: `FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`, `MMSI` and `VESSEL_ID`. 
 
 Like in these other functions, `group_by = "VESSEL_ID"` returns all available identity fields. 
 
@@ -123,7 +123,7 @@ Let's repeat the request, this time grouping by MMSI:
 (sar_by_mmsi <- gfw_sar_vessel_detections(spatial_resolution = "LOW",
                                           temporal_resolution = "MONTHLY",
                                           group_by = "MMSI",
-                                          spatial_aggregation = "TRUE",
+                                          spatial_aggregation = TRUE,
                                           start_date = "2023-01-01",
                                           end_date = "2024-01-01",
                                           region_source = "EEZ",

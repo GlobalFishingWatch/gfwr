@@ -32,8 +32,8 @@ gfw_base_url <- function() {
   return(url) # nolint: return_linter.
 }
 
-#'
 #' Get user API token from .Renviron
+#'
 #' @name gfw_auth
 #' @export
 gfw_auth <- function() {
@@ -48,7 +48,7 @@ gfw_auth <- function() {
 #' @keywords internal
 gfw_user_agent <- function() {
   # Define user agent version
-  return("gfwr/3.0.0 (https://github.com/GlobalFishingWatch/gfwr)")
+  return("gfwr/4.0.0 (https://github.com/GlobalFishingWatch/gfwr)")
 }
 
 #' Basic function to make length 1 lists into characters
@@ -264,7 +264,7 @@ gfw_api_request <- function(endpoint, key) {
       responses[[length(responses) + 1]] <- next_response
 
       # Pull out nextOffset of latest API response
-      next_off <- response$nextOffset
+      next_off <- next_response$nextOffset
       # next_off <- ifelse(is.null(response$nextOffset), total, response$nextOffset)
     # }
   }

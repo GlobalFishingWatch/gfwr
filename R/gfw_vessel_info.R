@@ -18,7 +18,7 @@
 #' @param match_fields Optional. Allows to filter by `matchFields` levels.
 #' Possible values: `"SEVERAL_FIELDS"`, `"NO_MATCH"`, `"ALL"`. Incompatible with `where`
 #' @param registries_info_data when `search_type == "id"`, gets all the registry
-#' objects, only the delta or the latest.
+#' objects, only the delta or the latest. Defaults to "ALL".
 #' \describe{
 #'  \item{`"NONE"`}{The API will return the most recent object only}
 #'  \item{`"DELTA"`}{The API will return only the objects when the vessel
@@ -26,7 +26,7 @@
 #'  \item{`"ALL"`}{The `registryInfo` array will return all objects we have in the vessel database}
 #'  }
 #' @param key Character, API token. Defaults to [gfw_auth()].
-#' @param quiet Boolean. Whether to print the number of events returned by the
+#' @param quiet Boolean. Whether to print the number of vessels returned by the
 #' request and progress. Default is FALSE.
 #' @param print_request Boolean. Whether to print the request, for debugging
 #' purposes. When contacting the GFW team it will be useful to send this string.

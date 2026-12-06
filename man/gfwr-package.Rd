@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-This package connects to several Global Fishing Watch APIs to get vessel and events information in an R-friendly format.
+Connect to the Global Fishing Watch APIs to get vessel and events information and activity layers from different satellite sensors in an R-friendly format.
 }
 \seealso{
 Useful links:

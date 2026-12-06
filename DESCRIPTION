@@ -1,6 +1,6 @@
 Package: gfwr
 Title: Access data from Global Fishing Watch APIs
-Version: 4.0
+Version: 4.0.0
 Authors@R: c(
     person("Andrea", "Sánchez-Tapia", , "andrea.sanchez-tapia@globalfishingwatch.org",
           role = c("aut", "cre"),
@@ -16,12 +16,13 @@ Authors@R: c(
           role = c("aut"),
           comment = c(ORCID = "0000-0002-4244-2865"))      
     )
-Description: This package connects to several Global Fishing Watch APIs to get vessel and events information in an R-friendly format.
+Description: Connect to the Global Fishing Watch APIs to get vessel and events information and activity layers from different satellite sensors in an R-friendly format.
 License: Apache License (>= 2)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
     class,
+    cli,
     dplyr,
     geojsonsf,
     glue,
@@ -35,6 +36,7 @@ Imports:
     readr,
     rjson,
     rlang,
+    sf,
     tibble,
     tidyr,
     xml2
@@ -50,7 +52,6 @@ Suggests:
     rnaturalearth,
     rnaturalearthdata,
     scales,
-    sf,
     styler,
     testthat (>= 3.0.0),
     withr

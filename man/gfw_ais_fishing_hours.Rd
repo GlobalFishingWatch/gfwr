@@ -68,7 +68,7 @@ See also \href{https://globalfishingwatch.org/dataset-and-code-fishing-activity/
 \dontrun{
 library(gfwr)
 # using region codes
-code_eez <- gfw_region_id(region_name = "CIV", region_source = "EEZ")
+code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "YEARLY",
            group_by = "FLAG",
@@ -77,7 +77,7 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            region = code_eez$id,
            region_source = "EEZ",
            print_request = TRUE)
-code_mpa <- gfw_region_id(region_name = "Galapagos", region_source = "MPA")
+code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
            group_by = "FLAG",
@@ -85,7 +85,7 @@ gfw_ais_fishing_hours(spatial_resolution = "LOW",
            end_date = "2023-01-01",
            region = code_mpa$id[3],
            region_source = "MPA")
-code_rfmo <- gfw_region_id(region_name = "IATTC", region_source = "RFMO")
+code_rfmo <- gfw_region_id(region = "IATTC", region_source = "RFMO")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
            spatial_aggregation = TRUE,
