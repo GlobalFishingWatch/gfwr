@@ -39,6 +39,7 @@ Imports:
     sf,
     tibble,
     tidyr,
+    tidyselect,
     xml2
 Suggests:
     covr,
