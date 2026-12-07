@@ -57,6 +57,7 @@ you choose which indicators to request with the `includes` argument:
 | `"VESSEL-IDENTITY-IUU-VESSEL-LIST"` | Is the vessel present on an RFMO IUU vessel list? |
 | `"VESSEL-IDENTITY-FLAG-CHANGES"` | Did the vessel change flag? (see [Access to some insights](#access-to-some-insights)) |
 | `"VESSEL-IDENTITY-MOU-LIST"` | Is the vessel’s flag state on a Tokyo or Paris MOU black or grey list? (see [Access to some insights](#access-to-some-insights)) |
+| `"LONGLINE-SETS"` | How many apparent longline set events were detected, and how were they classified by day/night activity? |
 
 You also have to give a period (`start_date` and `end_date`, as
 `"YYYY-MM-DD"` or `Date`) and one or more `vessels`, a character vector
@@ -99,9 +100,9 @@ vessel_ids
 # # A tibble: 4 × 6
 #   vesselId          shipname flag  ssvid transmissionDateFrom transmissionDateTo
 #   <chr>             <chr>    <chr> <chr> <chr>                <chr>             
-# 1 bc4a3e144-4222-1… SHUN SH… TWN   4160… 2022-12-22           2026-10-20        
-# 2 3df6b8616-648d-3… ISRAR2   OMN   4610… 2021-05-20           2022-05-24        
-# 3 785101812-2127-e… ZUMAYA … ESP   2241… 2014-10-09           2026-12-03        
+# 1 3df6b8616-648d-3… ISRAR2   OMN   4610… 2021-05-20           2022-05-24        
+# 2 bc4a3e144-4222-1… SHUN SH… TWN   4160… 2022-12-22           2026-10-20        
+# 3 785101812-2127-e… ZUMAYA … ESP   2241… 2014-10-09           2026-12-04        
 # 4 6b818d8fc-cb0e-1… ZUMAYA … ESP   2241… 2012-02-16           2014-10-05
 ```
 
@@ -163,40 +164,122 @@ insights <- gfw_vessel_insights(
 )
 
 insights
-# # A tibble: 1 × 6
-#   period       vesselIdsWithoutIdent…¹ coverage     gap          apparentFishing
-#   <list>       <list>                  <list>       <list>       <list>         
-# 1 <named list> <list [0]>              <named list> <named list> <named list>   
-# # ℹ abbreviated name: ¹​vesselIdsWithoutIdentity
-# # ℹ 1 more variable: vesselIdentity <list>
+# # A tibble: 1 × 7
+#   period$startDate vesselIdsWithoutIdentity gap$startDate coverage$startDate
+#   <chr>            <list>                   <chr>         <chr>             
+# 1 2020-01-01       <list [0]>               2020-01-01    2020-01-01        
+# # ℹ 13 more variables: period$endDate <chr>, gap$endDate <chr>,
+# #   $datasets <chr>, $periodSelectedCounters_events <int>,
+# #   $periodSelectedCounters_eventsGapOff <int>, $aisOff <list>,
+# #   coverage$endDate <chr>, $blocks <chr>, $blocksWithPositions <chr>,
+# #   $percentage <dbl>, apparentFishing <tibble[,8]>,
+# #   vesselIdentity <tibble[,6]>, apparentLongLineSetEvents <tibble[,10]>
 ```
 
 The result is a one-row tibble. Each column is an insight, and each
-column is a **list-column**, so the content of each insight sits inside
-the cell. The columns are:
+column is a **tibble**, so the content of each insight sits inside the
+cell. The columns are:
 
-- `period`: the dates you requested.
-- `vesselIdsWithoutIdentity`: meant for `vesselId`s without an identity
-  record. It was empty in all our examples, including a request with an
-  ID that does not exist, so do not rely on it to detect wrong IDs (see
-  [Common errors](#common-errors)).
-- `coverage`, `gap`, `apparentFishing` and `vesselIdentity`: one column
-  per insight type requested.
+- `period`: A nested tibble containing the requested start and end
+  dates.
+- `vesselIdsWithoutIdentity`: A list-column meant for `vesselId`s
+  without an identity record. It was empty in all our examples,
+  including a request with an ID that does not exist, so do not rely on
+  it to detect wrong IDs (see [Common errors](#common-errors)).
+- `gap`: A nested tibble containing gap insights.
+- `coverage` A nested tibble containing coverage insights.
+- `apparentFishing`: A nested tibble containing apparent fishing
+  insights.
+- `vesselIdentity`: A nested tibble containing flag changes, IUU, and
+  MOU list insights.
+- `apparentLongLineSetEvents`: A nested tibble containing apparent
+  longline set insights.
 
-To open an insight, take the first element of the list-column:
+You can inspect the returned insights using:
 
 ``` r
 
-insights$gap[[1]]$periodSelectedCounters
-# $events
-# [1] 3
-# 
-# $eventsGapOff
+str(insights)
+# tibble [1 × 7] (S3: tbl_df/tbl/data.frame)
+#  $ period                   : tibble [1 × 2] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate: chr "2020-01-01"
+#   ..$ endDate  : chr "2025-03-03"
+#  $ vesselIdsWithoutIdentity :List of 1
+#   ..$ : list()
+#  $ gap                      : tibble [1 × 6] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate                          : chr "2020-01-01"
+#   ..$ endDate                            : chr "2025-03-03"
+#   ..$ datasets                           : chr "public-global-gaps-events:v5.0"
+#   ..$ periodSelectedCounters_events      : int 3
+#   ..$ periodSelectedCounters_eventsGapOff: int 3
+#   ..$ aisOff                             :List of 1
+#   .. ..$ :List of 3
+#   .. .. ..$ : chr "89856fb4e0a80b3fa6ce4a1f7d856dc0"
+#   .. .. ..$ : chr "55cc3cfe3d69b5e8bb6ad608572078e9"
+#   .. .. ..$ : chr "a9e2164ac50888a12c478d93f874b404"
+#  $ coverage                 : tibble [1 × 5] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate          : chr "2020-01-01"
+#   ..$ endDate            : chr "2025-03-03"
+#   ..$ blocks             : chr "7967"
+#   ..$ blocksWithPositions: chr "5884"
+#   ..$ percentage         : num 73.9
+#  $ apparentFishing          : tibble [1 × 8] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate                                                   : chr "2020-01-01"
+#   ..$ endDate                                                     : chr "2025-03-03"
+#   ..$ datasets                                                    : chr "public-global-fishing-events:v5.0"
+#   ..$ periodSelectedCounters_events                               : int 319
+#   ..$ periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization: int 0
+#   ..$ periodSelectedCounters_eventsInNoTakeMPAs                   : int 0
+#   ..$ eventsInRfmoWithoutKnownAuthorization                       : logi NA
+#   ..$ eventsInNoTakeMpas                                          : logi NA
+#  $ vesselIdentity           : tibble [1 × 6] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate                                : chr "2020-01-01"
+#   ..$ endDate                                  : chr "2025-03-03"
+#   ..$ datasets                                 : chr "public-global-vessel-identity:v5.0"
+#   ..$ iuuVesselList_valuesInThePeriod          :List of 1
+#   .. ..$ :List of 1
+#   .. .. ..$ :List of 2
+#   .. .. .. ..$ from: chr "2022-01-01T00:00:00Z"
+#   .. .. .. ..$ to  : chr "2022-11-01T00:00:00Z"
+#   ..$ iuuVesselList_totalTimesListed           : int 2
+#   ..$ iuuVesselList_totalTimesListedInThePeriod: int 1
+#  $ apparentLongLineSetEvents: tibble [1 × 10] (S3: tbl_df/tbl/data.frame)
+#   ..$ startDate           : chr NA
+#   ..$ endDate             : chr NA
+#   ..$ datasets            : chr NA
+#   ..$ count               : int NA
+#   ..$ entirelyDay_events  : int NA
+#   ..$ mostlyDay_events    : int NA
+#   ..$ dayAndNight_events  : int NA
+#   ..$ mostlyNight_events  : int NA
+#   ..$ entirelyNight_events: int NA
+#   ..$ unclassified_events : int NA
+```
+
+To open an insight, take the column:
+
+``` r
+
+str(insights$gap)
+# tibble [1 × 6] (S3: tbl_df/tbl/data.frame)
+#  $ startDate                          : chr "2020-01-01"
+#  $ endDate                            : chr "2025-03-03"
+#  $ datasets                           : chr "public-global-gaps-events:v5.0"
+#  $ periodSelectedCounters_events      : int 3
+#  $ periodSelectedCounters_eventsGapOff: int 3
+#  $ aisOff                             :List of 1
+#   ..$ :List of 3
+#   .. ..$ : chr "89856fb4e0a80b3fa6ce4a1f7d856dc0"
+#   .. ..$ : chr "55cc3cfe3d69b5e8bb6ad608572078e9"
+#   .. ..$ : chr "a9e2164ac50888a12c478d93f874b404"
+
+insights$gap$periodSelectedCounters_eventsGapOff
 # [1] 3
 ```
 
-`periodSelectedCounters` gives counts for the period you requested. Here
-`eventsGapOff` is the number of AIS disabling events in that period.
+`periodSelectedCounters_` gives counts for the period you requested.
+Here `periodSelectedCounters_eventsGapOff` is the number of AIS
+disabling events in that period.
 
 The other insights follow the same pattern:
 
@@ -204,43 +287,21 @@ The other insights follow the same pattern:
 
 # Counts of apparent fishing events, including events in no-take MPAs and in
 # areas with no known RFMO authorization
-insights$apparentFishing[[1]]$periodSelectedCounters
-# $events
-# [1] 319
-# 
-# $eventsInRFMOWithoutKnownAuthorization
+insights$apparentFishing$periodSelectedCounters_eventsInNoTakeMPAs
 # [1] 0
-# 
-# $eventsInNoTakeMPAs
+
+insights$apparentFishing$periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization
 # [1] 0
 
 # AIS coverage
-insights$coverage[[1]]
-# $blocks
-# [1] "7967"
-# 
-# $blocksWithPositions
-# [1] "5884"
-# 
-# $percentage
-# [1] 73.85465
+insights$coverage
+# # A tibble: 1 × 5
+#   startDate  endDate    blocks blocksWithPositions percentage
+#   <chr>      <chr>      <chr>  <chr>                    <dbl>
+# 1 2020-01-01 2025-03-03 7967   5884                      73.9
 
 # Presence on an RFMO IUU vessel list
-insights$vesselIdentity[[1]]$iuuVesselList
-# $valuesInThePeriod
-# $valuesInThePeriod[[1]]
-# $valuesInThePeriod[[1]]$from
-# [1] "2022-01-01T00:00:00Z"
-# 
-# $valuesInThePeriod[[1]]$to
-# [1] "2022-11-01T00:00:00Z"
-# 
-# 
-# 
-# $totalTimesListed
-# [1] 2
-# 
-# $totalTimesListedInThePeriod
+insights$vesselIdentity$iuuVesselList_totalTimesListedInThePeriod
 # [1] 1
 ```
 
@@ -263,13 +324,14 @@ insights$vesselIdentity[[1]]$iuuVesselList
   documentation for how it is defined before you use it to compare
   vessels.
 - **`iuuVesselList`** reports how many times the vessel has been listed
-  (`totalTimesListed`) and how many of those fall inside your period
-  (`totalTimesListedInThePeriod`). `valuesInThePeriod` gives the `from`
-  and `to` dates of each listing in the period.
+  (`iuuVesselList_totalTimesListed`) and how many of those fall inside
+  your period (`iuuVesselList_totalTimesListedInThePeriod`).
+  `iuuVesselList_valuesInThePeriod` gives the `from` and `to` dates of
+  each listing in the period.
 
-The datasets used for each insight are shown in the `datasets` element
-of each list, which is useful to cite and to detect changes in dataset
-versions.
+The datasets used for each insight are shown in the `datasets` column of
+each insight tibble, which is useful to cite and to detect changes in
+dataset versions.
 
 > **Note: Pipeline 5 (v5.0 datasets)** Since 21 October 2026 the
 > datasets behind the insights are the v5.0 versions
@@ -312,12 +374,12 @@ summarise_insights <- function(vessel_ids) {
   )
 
   tibble(
-    coverage_pct = x$coverage[[1]]$percentage,
-    fishing_events = x$apparentFishing[[1]]$periodSelectedCounters$events,
-    fishing_in_no_take_mpas = x$apparentFishing[[1]]$periodSelectedCounters$eventsInNoTakeMPAs,
-    fishing_without_rfmo_auth = x$apparentFishing[[1]]$periodSelectedCounters$eventsInRFMOWithoutKnownAuthorization,
-    ais_off_events = x$gap[[1]]$periodSelectedCounters$eventsGapOff,
-    iuu_listings_in_period = x$vesselIdentity[[1]]$iuuVesselList$totalTimesListedInThePeriod
+    coverage_pct = x$coverage$percentage,
+    fishing_events = x$apparentFishing$periodSelectedCounters_events,
+    fishing_in_no_take_mpas = x$apparentFishing$periodSelectedCounters_eventsInNoTakeMPAs,
+    fishing_without_rfmo_auth = x$apparentFishing$periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization,
+    ais_off_events = x$gap$periodSelectedCounters_eventsGapOff,
+    iuu_listings_in_period = x$vesselIdentity$iuuVesselList_totalTimesListedInThePeriod
   )
 }
 
@@ -349,16 +411,20 @@ combined <- gfw_vessel_insights(
   vessels = vessel_ids$vesselId
 )
 
-combined$apparentFishing[[1]]$periodSelectedCounters$events
+combined$apparentFishing$periodSelectedCounters_events
 # [1] 1750
-combined$gap[[1]]$periodSelectedCounters$eventsGapOff
+combined$gap$periodSelectedCounters_eventsGapOff
 # [1] 14
+combined$coverage$percentage
+# [1] 89.75731
 
 # Compare with the sum of the per-vessel results
 sum(per_vessel$fishing_events)
 # [1] 1750
 sum(per_vessel$ais_off_events)
 # [1] 14
+sum(per_vessel$coverage_pct)
+# [1] 248.3997
 ```
 
 The counts of the combined request match the sums of the per-vessel
@@ -463,7 +529,11 @@ gfw_vessel_insights(
   vessels = vessel_ids[1]
 )
 # Error in `gfw_vessel_insights()`:
-# ! Invalid `includes` value(s): FOO. Allowed value(s): COVERAGE, FISHING, GAP, VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-IUU-VESSEL-LIST, VESSEL-IDENTITY-MOU-LIST.
+# ! Invalid `includes` value(s).
+# ✖ Unknown value(s): "FOO".
+# ℹ Allowed values: "COVERAGE", "FISHING", "GAP", "LONGLINE-SETS",
+#   "VESSEL-IDENTITY-FLAG-CHANGES", "VESSEL-IDENTITY-IUU-VESSEL-LIST", or
+#   "VESSEL-IDENTITY-MOU-LIST".
 
 # Start date after end date
 gfw_vessel_insights(
@@ -473,7 +543,9 @@ gfw_vessel_insights(
   vessels = vessel_ids[1]
 )
 # Error in `gfw_vessel_insights()`:
-# ! `start_date` must be less than or equal to `end_date`.
+# ! Invalid date range.
+# ✖ `start_date` must be less than or equal to `end_date`.
+# ℹ Supplied range: 2025-03-03 to 2020-01-01.
 ```
 
 **Check your `vesselId`s**. The function only checks that `vessels` is a

@@ -12,7 +12,7 @@ This function retrieves vessel insights for one or more vessel identifiers (IDs)
 over a specified time period. Users may specify which insight types to
 include. The response summarizes detected events and indicators; detailed
 event-level information can be retrieved separately using the
-Events API: https://globalfishingwatch.org/our-apis/documentation#events-api."><meta property="og:description" content="The Global Fishing Watch (GFW) Insights API provides a set of vessel-level
+Events API: https://globalfishingwatch.org/our-apis/documentation/docs/v3/events."><meta property="og:description" content="The Global Fishing Watch (GFW) Insights API provides a set of vessel-level
 analytical indicators (&quot;vessel insights&quot;) that combine information on a
 vessel's observed activity (primarily derived from AIS), vessel identity
 records, and publicly available authorizations.
@@ -25,7 +25,7 @@ This function retrieves vessel insights for one or more vessel identifiers (IDs)
 over a specified time period. Users may specify which insight types to
 include. The response summarizes detected events and indicators; detailed
 event-level information can be retrieved separately using the
-Events API: https://globalfishingwatch.org/our-apis/documentation#events-api."><meta property="og:image" content="https://globalfishingwatch.github.io/gfwr/logo.png"></head><body>
+Events API: https://globalfishingwatch.org/our-apis/documentation/docs/v3/events."><meta property="og:image" content="https://globalfishingwatch.github.io/gfwr/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -80,7 +80,7 @@ fishing.</p>
 over a specified time period. Users may specify which insight types to
 include. The response summarizes detected events and indicators; detailed
 event-level information can be retrieved separately using the
-Events API: https://globalfishingwatch.org/our-apis/documentation#events-api.</p>
+Events API: https://globalfishingwatch.org/our-apis/documentation/docs/v3/events.</p>
     </div>
 
     <div class="section level2">
@@ -101,8 +101,9 @@ Events API: https://globalfishingwatch.org/our-apis/documentation#events-api.</p
 
 <dl><dt id="arg-includes">includes<a class="anchor" aria-label="anchor" href="#arg-includes"></a></dt>
 <dd><p>Required. Character vector of insight types to include in
-the response. Allowed values: <code>"COVERAGE"</code>, <code>"FISHING"</code>, <code>"GAP"</code>, <code>"VESSEL-IDENTITY-FLAG-CHANGES"</code>,
-<code>"VESSEL-IDENTITY-IUU-VESSEL-LIST"</code>, <code>"VESSEL-IDENTITY-MOU-LIST"</code>. Example: <code>c("FISHING", "GAP")</code>.</p></dd>
+the response. Allowed values: <code>"COVERAGE"</code>, <code>"FISHING"</code>, <code>"GAP"</code>, <code>"LONGLINE-SETS"</code>,
+<code>"VESSEL-IDENTITY-FLAG-CHANGES"</code>, <code>"VESSEL-IDENTITY-IUU-VESSEL-LIST"</code>, <code>"VESSEL-IDENTITY-MOU-LIST"</code>.
+Example: <code>c("FISHING", "GAP")</code>.</p></dd>
 
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
@@ -132,8 +133,207 @@ purposes. When contacting the GFW team it will be useful to send this string.</p
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single-row tibble where each column corresponds to a requested insight
-type. Columns are list-columns containing the data returned by the Insights API.</p>
+    <p>A single-row tibble containing the requested vessel insights,
+with the following columns:</p><dl><dt><code>period</code></dt>
+<dd><p>A nested tibble containing the requested insights period. See the <code>period</code> data-frame below.</p></dd>
+
+<dt><code>vesselIdsWithoutIdentity</code></dt>
+<dd><p>A list-column containing vessel IDs returned by the API without identity
+information. If the API field is absent or <code>NULL</code>, the list element is an empty list.</p></dd>
+
+<dt><code>gap</code></dt>
+<dd><p>A nested tibble containing AIS-off insights. See the <code>gap</code> data-frame below.</p></dd>
+
+<dt><code>coverage</code></dt>
+<dd><p>A nested tibble containing coverage insights. See the <code>coverage</code> data-frame below.</p></dd>
+
+<dt><code>apparentFishing</code></dt>
+<dd><p>A nested tibble containing apparent fishing insights. See the <code>apparentFishing</code>
+data-frame below.</p></dd>
+
+<dt><code>vesselIdentity</code></dt>
+<dd><p>A nested tibble containing FLAG CHANGES, IUU, and MOU insights. See the <code>vesselIdentity</code>
+data-frame below.</p></dd>
+
+<dt><code>apparentLongLineSetEvents</code></dt>
+<dd><p>A nested tibble containing apparent longline set insights. See the
+<code>apparentLongLineSetEvents</code> data-frame below.</p></dd>
+
+
+</dl><p>The nested data frames have the following structures:</p>
+<p><strong><code>period</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+
+</dl><p><strong><code>gap</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+<dt><code>datasets</code></dt>
+<dd><p>The datasets used for AIS off insights, as character. Each dataset occupies a separate row.</p></dd>
+
+<dt><code>historicalCounters_events</code></dt>
+<dd><p>The total number of historical events, as integer.</p></dd>
+
+<dt><code>historicalCounters_eventsGapOff</code></dt>
+<dd><p>The number of historical events with AIS gaps, as integer.</p></dd>
+
+<dt><code>historicalCounters_eventsInNoTakeMPAs</code></dt>
+<dd><p>The number of historical events in no-take MPAs, as integer.</p></dd>
+
+<dt><code>historicalCounters_eventsInRFMOWithoutKnownAuthorization</code></dt>
+<dd><p>The number of historical events in RFMOs without
+known authorization, as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_events</code></dt>
+<dd><p>The total number of events in the selected period, as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_eventsGapOff</code></dt>
+<dd><p>The number of events with AIS gaps in the selected period,
+as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_eventsInNoTakeMPAs</code></dt>
+<dd><p>The number of events in no-take MPAs in the selected period,
+as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization</code></dt>
+<dd><p>The number of events in RFMOs without known
+authorization in the selected period, as integer.</p></dd>
+
+
+</dl><p><strong><code>coverage</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+<dt><code>blocks</code></dt>
+<dd><p>The number of blocks covered, as character.</p></dd>
+
+<dt><code>blocksWithPositions</code></dt>
+<dd><p>The number of blocks with positions, as character.</p></dd>
+
+<dt><code>percentage</code></dt>
+<dd><p>The percentage of coverage, as double.</p></dd>
+
+
+</dl><p><strong><code>apparentFishing</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+<dt><code>datasets</code></dt>
+<dd><p>The datasets used for apparent fishing insights, as character. Each dataset occupies a separate
+row.</p></dd>
+
+<dt><code>historicalCounters_events</code></dt>
+<dd><p>The total number of historical events, as integer.</p></dd>
+
+<dt><code>historicalCounters_eventsInRFMOWithoutKnownAuthorization</code></dt>
+<dd><p>The number of historical events in RFMOs without
+known authorization, as integer.</p></dd>
+
+<dt><code>historicalCounters_eventsInNoTakeMPAs</code></dt>
+<dd><p>The number of historical events in no-take MPAs, as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_events</code></dt>
+<dd><p>The total number of events in the selected period, as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_eventsInNoTakeMPAs</code></dt>
+<dd><p>The number of events in no-take MPAs in the selected period,
+as integer.</p></dd>
+
+<dt><code>periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization</code></dt>
+<dd><p>The number of events in RFMOs without known
+authorization in the selected period, as integer.</p></dd>
+
+
+</dl><p><strong><code>vesselIdentity</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+<dt><code>datasets</code></dt>
+<dd><p>Vessel identity dataset identifier used for FLAG CHANGES, IUU, and MOU insights, as character.
+Each dataset occupies a separate row.</p></dd>
+
+<dt><code>flagsChanges_totalTimesListed</code></dt>
+<dd><p>The total times vessel FLAG CHANGES listed, as integer.</p></dd>
+
+<dt><code>flagsChanges_totalTimesListedInThePeriod</code></dt>
+<dd><p>The total times vessel FLAG CHANGES listed in the period,
+as integer.</p></dd>
+
+<dt><code>iuuVesselList_totalTimesListed</code></dt>
+<dd><p>The total times vessel listed in IUU, as integer.</p></dd>
+
+<dt><code>iuuVesselList_totalTimesListedInThePeriod</code></dt>
+<dd><p>The total times vessel listed in IUU in the period,
+as integer.</p></dd>
+
+<dt><code>mouList_paris_totalTimesListed</code></dt>
+<dd><p>The total times vessel listed in Paris MOU, as integer.</p></dd>
+
+<dt><code>mouList_paris_totalTimesListedInThePeriod</code></dt>
+<dd><p>The total times vessel listed in Paris MOU in the period,
+as integer.</p></dd>
+
+<dt><code>mouList_tokyo_totalTimesListed</code></dt>
+<dd><p>The total times vessel listed in Tokyo MOU, as integer.</p></dd>
+
+<dt><code>mouList_tokyo_totalTimesListedInThePeriod</code></dt>
+<dd><p>The total times vessel listed in Tokyo MOU in the period,
+as integer.</p></dd>
+
+
+</dl><p><strong><code>apparentLongLineSetEvents</code> data frame</strong></p><dl><dt><code>startDate</code></dt>
+<dd><p>Start date of the insights period, as character.</p></dd>
+
+<dt><code>endDate</code></dt>
+<dd><p>End date of the insights period, as character.</p></dd>
+
+<dt><code>datasets</code></dt>
+<dd><p>The datasets used for apparent longline set events insights, as character. Each dataset occupies
+a separate row.</p></dd>
+
+<dt><code>count</code></dt>
+<dd><p>The total number of apparent longline set events, as integer.</p></dd>
+
+<dt><code>entirelyDay_events</code></dt>
+<dd><p>Number of longline set events classified as entirely during the day, as integer.</p></dd>
+
+<dt><code>mostlyDay_events</code></dt>
+<dd><p>Number of longline set events classified as mostly during the day, as integer.</p></dd>
+
+<dt><code>dayAndNight_events</code></dt>
+<dd><p>Number of longline set events classified as occurring during both day and night,
+as integer.</p></dd>
+
+<dt><code>mostlyNight_events</code></dt>
+<dd><p>Number of longline set events classified as mostly during the night, as integer.</p></dd>
+
+<dt><code>entirelyNight_events</code></dt>
+<dd><p>Number of longline set events classified as entirely during the night, as integer.</p></dd>
+
+<dt><code>unclassified_events</code></dt>
+<dd><p>Number of longline set events without a day/night classification, as integer.</p></dd>
+
+
+</dl><p>All seven top-level columns are returned regardless of the requested
+insight types. If an insight section is absent or <code>NULL</code> in the API
+response, its corresponding nested tibble is returned as a typed
+one-row tibble with <code>NA</code> values. The <code>vesselIdsWithoutIdentity</code> field
+defaults to an empty list when absent or <code>NULL</code>.</p>
+<p>The <code>datasets</code> column in the <code>gap</code>, <code>apparentFishing</code>, <code>vesselIdentity</code>,
+and <code>apparentLongLineSetEvents</code> data frames may contain multiple rows
+when the API returns multiple dataset identifiers.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -144,16 +344,18 @@ type. Columns are list-columns containing the data returned by the Insights API.
 <li><p>If the vessel is present on an RFMO IUU vessel list (<code>"VESSEL-IDENTITY-IUU-VESSEL-LIST"</code>)</p></li>
 <li><p>The vessel's flag changes (<code>"VESSEL-IDENTITY-FLAG-CHANGES"</code>)</p></li>
 <li><p>The vessel's flag state presence under the Tokyo/Paris MOU black or grey lists (<code>"VESSEL-IDENTITY-MOU-LIST"</code>)</p></li>
-</ul><p>The function returns a single-row tibble with one list-column per insight
-type requested. Each list-column contains the data corresponding to that insight type.</p>
+<li><p>Longline Set events (<code>"LONGLINE-SETS"</code>)</p></li>
+</ul><p>The function returns a single-row tibble containing the requested insights.
+Each insight column contains a nested data frame, while <code>vesselIdsWithoutIdentity</code> is a list-column.</p>
 <p>For detailed information about the Insights API, please refer to the official
-Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfishingwatch.org/our-apis/documentation#insights-api" class="external-link">Vessel Insights API</a></p></li>
+Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights" class="external-link">Vessel Insights API</a></p></li>
 </ul><p>For more details on the Insights API data caveats, please refer to the official
-Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfishingwatch.org/our-apis/documentation#insights-api-fishing-detected-in-no-take-mpas" class="external-link">Fishing detected in no-take mpas</a></p></li>
-<li><p><a href="https://globalfishingwatch.org/our-apis/documentation#insights-api-fishing-event-detected-outside-known-authorized-areas" class="external-link">Fishing event detected outside known authorized areas</a></p></li>
-<li><p><a href="https://globalfishingwatch.org/our-apis/documentation#insights-api-coverage" class="external-link">Coverage</a></p></li>
-<li><p><a href="https://globalfishingwatch.org/our-apis/documentation#insights-api-rfmo-iuu-vessel-list" class="external-link">RFMO IUU vessel list</a></p></li>
-<li><p><a href="https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-that-an-api-dataset-is-in-prototype-stage" class="external-link">What does it mean that an API dataset is in prototype stage?</a></p></li>
+Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-fishing-detected-in-no-take-mpas" class="external-link">Fishing detected in no-take mpas</a> # nolint: line_length_linter.</p></li>
+<li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-fishing-event-detected-outside-known-authorized-areas" class="external-link">Fishing event detected outside known authorized areas</a> # nolint: line_length_linter.</p></li>
+<li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-coverage" class="external-link">Coverage</a> # nolint: line_length_linter.</p></li>
+<li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api---longline-set-events" class="external-link">Longline Set events</a> # nolint: line_length_linter.</p></li>
+<li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api---rfmo-iuu-vessel-list" class="external-link">RFMO IUU vessel list</a> # nolint: line_length_linter.</p></li>
+<li><p><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#what-does-it-mean-that-an-api-dataset-is-in-prototype-stage" class="external-link">What does it mean that an API dataset is in prototype stage?</a> # nolint: line_length_linter.</p></li>
 </ul></div>
 
     <div class="section level2">
@@ -184,6 +386,14 @@ Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfis
 <span class="r-in"><span>  start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  end_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2025-03-03"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  vessels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bc4a3e144-4222-1616-ead0-c80f153c7a8c"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Retrieve longline set insights for a single vessel</span></span></span>
+<span class="r-in"><span><span class="va">longline_set_insights</span> <span class="op">&lt;-</span> <span class="fu">gfw_vessel_insights</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  includes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LONGLINE-SETS"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  end_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2025-03-03"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  vessels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2339c52c3-3a84-1603-f968-d8890f23e1ed"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Retrieve being listed in IUU list insights for a single vessel</span></span></span>
@@ -217,6 +427,7 @@ Global Fishing Watch API documentation:</p><ul><li><p><a href="https://globalfis
 <span class="r-in"><span>    <span class="st">"COVERAGE"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"FISHING"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"GAP"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"LONGLINE-SETS"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"VESSEL-IDENTITY-FLAG-CHANGES"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"VESSEL-IDENTITY-IUU-VESSEL-LIST"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"VESSEL-IDENTITY-MOU-LIST"</span></span></span>

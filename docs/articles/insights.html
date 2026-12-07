@@ -144,6 +144,11 @@ no-take MPAs, or in areas with no known RFMO authorization?</td>
 black or grey list? (see <a href="#access-to-some-insights">Access to
 some insights</a>)</td>
 </tr>
+<tr class="odd">
+<td align="left"><code>"LONGLINE-SETS"</code></td>
+<td align="left">How many apparent longline set events were detected,
+and how were they classified by day/night activity?</td>
+</tr>
 </tbody>
 </table>
 <p>You also have to give a period (<code>start_date</code> and
@@ -185,9 +190,9 @@ vessel that appears on an RFMO IUU vessel list:</p>
 <span><span class="co"># <span style="color: #949494;"># A tibble: 4 × 6</span></span></span>
 <span><span class="co">#   vesselId          shipname flag  ssvid transmissionDateFrom transmissionDateTo</span></span>
 <span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             </span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span> bc4a3e144-4222-1… SHUN SH… TWN   4160… 2022-12-22           2026-10-20        </span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">2</span> 3df6b8616-648d-3… ISRAR2   OMN   4610… 2021-05-20           2022-05-24        </span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">3</span> 785101812-2127-e… ZUMAYA … ESP   2241… 2014-10-09           2026-12-03        </span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span> 3df6b8616-648d-3… ISRAR2   OMN   4610… 2021-05-20           2022-05-24        </span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">2</span> bc4a3e144-4222-1… SHUN SH… TWN   4160… 2022-12-22           2026-10-20        </span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">3</span> 785101812-2127-e… ZUMAYA … ESP   2241… 2014-10-09           2026-12-04        </span></span>
 <span><span class="co"># <span style="color: #BCBCBC;">4</span> 6b818d8fc-cb0e-1… ZUMAYA … ESP   2241… 2012-02-16           2014-10-05</span></span></code></pre></div>
 <p>We asked for three <code>vesselId</code>s and received four. This is
 because of how <code>vesselId</code>s work, which matters a lot for
@@ -247,81 +252,140 @@ RFMO IUU vessel list.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">insights</span></span>
-<span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
-<span><span class="co">#   period       vesselIdsWithoutIdent…¹ coverage     gap          apparentFishing</span></span>
-<span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>         </span></span>
-<span><span class="co"># <span style="color: #BCBCBC;">1</span> <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;list [0]&gt;</span>              <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;named list&gt;</span>   </span></span>
-<span><span class="co"># <span style="color: #949494;"># ℹ abbreviated name: ¹​vesselIdsWithoutIdentity</span></span></span>
-<span><span class="co"># <span style="color: #949494;"># ℹ 1 more variable: vesselIdentity &lt;list&gt;</span></span></span></code></pre></div>
+<span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
+<span><span class="co">#   period$startDate vesselIdsWithoutIdentity gap$startDate coverage$startDate</span></span>
+<span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             </span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span> 2020-01-01       <span style="color: #949494;">&lt;list [0]&gt;</span>               2020-01-01    2020-01-01        </span></span>
+<span><span class="co"># <span style="color: #949494;"># ℹ 13 more variables: period$endDate &lt;chr&gt;, gap$endDate &lt;chr&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   $datasets &lt;chr&gt;, $periodSelectedCounters_events &lt;int&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   $periodSelectedCounters_eventsGapOff &lt;int&gt;, $aisOff &lt;list&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   coverage$endDate &lt;chr&gt;, $blocks &lt;chr&gt;, $blocksWithPositions &lt;chr&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   $percentage &lt;dbl&gt;, apparentFishing &lt;tibble[,8]&gt;,</span></span></span>
+<span><span class="co"># <span style="color: #949494;">#   vesselIdentity &lt;tibble[,6]&gt;, apparentLongLineSetEvents &lt;tibble[,10]&gt;</span></span></span></code></pre></div>
 <p>The result is a one-row tibble. Each column is an insight, and each
-column is a <strong>list-column</strong>, so the content of each insight
-sits inside the cell. The columns are:</p>
+column is a <strong>tibble</strong>, so the content of each insight sits
+inside the cell. The columns are:</p>
 <ul>
 <li>
-<code>period</code>: the dates you requested.</li>
+<code>period</code>: A nested tibble containing the requested start
+and end dates.</li>
 <li>
-<code>vesselIdsWithoutIdentity</code>: meant for
+<code>vesselIdsWithoutIdentity</code>: A list-column meant for
 <code>vesselId</code>s without an identity record. It was empty in all
 our examples, including a request with an ID that does not exist, so do
 not rely on it to detect wrong IDs (see <a href="#common-errors">Common
 errors</a>).</li>
 <li>
-<code>coverage</code>, <code>gap</code>,
-<code>apparentFishing</code> and <code>vesselIdentity</code>: one column
-per insight type requested.</li>
+<code>gap</code>: A nested tibble containing gap insights.</li>
+<li>
+<code>coverage</code> A nested tibble containing coverage
+insights.</li>
+<li>
+<code>apparentFishing</code>: A nested tibble containing apparent
+fishing insights.</li>
+<li>
+<code>vesselIdentity</code>: A nested tibble containing flag
+changes, IUU, and MOU list insights.</li>
+<li>
+<code>apparentLongLineSetEvents</code>: A nested tibble containing
+apparent longline set insights.</li>
 </ul>
-<p>To open an insight, take the first element of the list-column:</p>
+<p>You can inspect the returned insights using:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">insights</span><span class="op">$</span><span class="va">gap</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span></span>
-<span><span class="co"># $events</span></span>
-<span><span class="co"># [1] 3</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $eventsGapOff</span></span>
-<span><span class="co"># [1] 3</span></span></code></pre></div>
-<p><code>periodSelectedCounters</code> gives counts for the period you
-requested. Here <code>eventsGapOff</code> is the number of AIS disabling
-events in that period.</p>
-<p>The other insights follow the same pattern:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">insights</span><span class="op">)</span></span>
+<span><span class="co"># tibble [1 × 7] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#  $ period                   : tibble [1 × 2] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate: chr "2020-01-01"</span></span>
+<span><span class="co">#   ..$ endDate  : chr "2025-03-03"</span></span>
+<span><span class="co">#  $ vesselIdsWithoutIdentity :List of 1</span></span>
+<span><span class="co">#   ..$ : list()</span></span>
+<span><span class="co">#  $ gap                      : tibble [1 × 6] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate                          : chr "2020-01-01"</span></span>
+<span><span class="co">#   ..$ endDate                            : chr "2025-03-03"</span></span>
+<span><span class="co">#   ..$ datasets                           : chr "public-global-gaps-events:v5.0"</span></span>
+<span><span class="co">#   ..$ periodSelectedCounters_events      : int 3</span></span>
+<span><span class="co">#   ..$ periodSelectedCounters_eventsGapOff: int 3</span></span>
+<span><span class="co">#   ..$ aisOff                             :List of 1</span></span>
+<span><span class="co">#   .. ..$ :List of 3</span></span>
+<span><span class="co">#   .. .. ..$ : chr "89856fb4e0a80b3fa6ce4a1f7d856dc0"</span></span>
+<span><span class="co">#   .. .. ..$ : chr "55cc3cfe3d69b5e8bb6ad608572078e9"</span></span>
+<span><span class="co">#   .. .. ..$ : chr "a9e2164ac50888a12c478d93f874b404"</span></span>
+<span><span class="co">#  $ coverage                 : tibble [1 × 5] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate          : chr "2020-01-01"</span></span>
+<span><span class="co">#   ..$ endDate            : chr "2025-03-03"</span></span>
+<span><span class="co">#   ..$ blocks             : chr "7967"</span></span>
+<span><span class="co">#   ..$ blocksWithPositions: chr "5884"</span></span>
+<span><span class="co">#   ..$ percentage         : num 73.9</span></span>
+<span><span class="co">#  $ apparentFishing          : tibble [1 × 8] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate                                                   : chr "2020-01-01"</span></span>
+<span><span class="co">#   ..$ endDate                                                     : chr "2025-03-03"</span></span>
+<span><span class="co">#   ..$ datasets                                                    : chr "public-global-fishing-events:v5.0"</span></span>
+<span><span class="co">#   ..$ periodSelectedCounters_events                               : int 319</span></span>
+<span><span class="co">#   ..$ periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization: int 0</span></span>
+<span><span class="co">#   ..$ periodSelectedCounters_eventsInNoTakeMPAs                   : int 0</span></span>
+<span><span class="co">#   ..$ eventsInRfmoWithoutKnownAuthorization                       : logi NA</span></span>
+<span><span class="co">#   ..$ eventsInNoTakeMpas                                          : logi NA</span></span>
+<span><span class="co">#  $ vesselIdentity           : tibble [1 × 6] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate                                : chr "2020-01-01"</span></span>
+<span><span class="co">#   ..$ endDate                                  : chr "2025-03-03"</span></span>
+<span><span class="co">#   ..$ datasets                                 : chr "public-global-vessel-identity:v5.0"</span></span>
+<span><span class="co">#   ..$ iuuVesselList_valuesInThePeriod          :List of 1</span></span>
+<span><span class="co">#   .. ..$ :List of 1</span></span>
+<span><span class="co">#   .. .. ..$ :List of 2</span></span>
+<span><span class="co">#   .. .. .. ..$ from: chr "2022-01-01T00:00:00Z"</span></span>
+<span><span class="co">#   .. .. .. ..$ to  : chr "2022-11-01T00:00:00Z"</span></span>
+<span><span class="co">#   ..$ iuuVesselList_totalTimesListed           : int 2</span></span>
+<span><span class="co">#   ..$ iuuVesselList_totalTimesListedInThePeriod: int 1</span></span>
+<span><span class="co">#  $ apparentLongLineSetEvents: tibble [1 × 10] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#   ..$ startDate           : chr NA</span></span>
+<span><span class="co">#   ..$ endDate             : chr NA</span></span>
+<span><span class="co">#   ..$ datasets            : chr NA</span></span>
+<span><span class="co">#   ..$ count               : int NA</span></span>
+<span><span class="co">#   ..$ entirelyDay_events  : int NA</span></span>
+<span><span class="co">#   ..$ mostlyDay_events    : int NA</span></span>
+<span><span class="co">#   ..$ dayAndNight_events  : int NA</span></span>
+<span><span class="co">#   ..$ mostlyNight_events  : int NA</span></span>
+<span><span class="co">#   ..$ entirelyNight_events: int NA</span></span>
+<span><span class="co">#   ..$ unclassified_events : int NA</span></span></code></pre></div>
+<p>To open an insight, take the column:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">insights</span><span class="op">$</span><span class="va">gap</span><span class="op">)</span></span>
+<span><span class="co"># tibble [1 × 6] (S3: tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#  $ startDate                          : chr "2020-01-01"</span></span>
+<span><span class="co">#  $ endDate                            : chr "2025-03-03"</span></span>
+<span><span class="co">#  $ datasets                           : chr "public-global-gaps-events:v5.0"</span></span>
+<span><span class="co">#  $ periodSelectedCounters_events      : int 3</span></span>
+<span><span class="co">#  $ periodSelectedCounters_eventsGapOff: int 3</span></span>
+<span><span class="co">#  $ aisOff                             :List of 1</span></span>
+<span><span class="co">#   ..$ :List of 3</span></span>
+<span><span class="co">#   .. ..$ : chr "89856fb4e0a80b3fa6ce4a1f7d856dc0"</span></span>
+<span><span class="co">#   .. ..$ : chr "55cc3cfe3d69b5e8bb6ad608572078e9"</span></span>
+<span><span class="co">#   .. ..$ : chr "a9e2164ac50888a12c478d93f874b404"</span></span>
+<span></span>
+<span><span class="va">insights</span><span class="op">$</span><span class="va">gap</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsGapOff</span></span>
+<span><span class="co"># [1] 3</span></span></code></pre></div>
+<p><code>periodSelectedCounters_</code> gives counts for the period you
+requested. Here <code>periodSelectedCounters_eventsGapOff</code> is the
+number of AIS disabling events in that period.</p>
+<p>The other insights follow the same pattern:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Counts of apparent fishing events, including events in no-take MPAs and in</span></span>
 <span><span class="co"># areas with no known RFMO authorization</span></span>
-<span><span class="va">insights</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span></span>
-<span><span class="co"># $events</span></span>
-<span><span class="co"># [1] 319</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $eventsInRFMOWithoutKnownAuthorization</span></span>
+<span><span class="va">insights</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsInNoTakeMPAs</span></span>
 <span><span class="co"># [1] 0</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $eventsInNoTakeMPAs</span></span>
+<span></span>
+<span><span class="va">insights</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization</span></span>
 <span><span class="co"># [1] 0</span></span>
 <span></span>
 <span><span class="co"># AIS coverage</span></span>
-<span><span class="va">insights</span><span class="op">$</span><span class="va">coverage</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="co"># $blocks</span></span>
-<span><span class="co"># [1] "7967"</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $blocksWithPositions</span></span>
-<span><span class="co"># [1] "5884"</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $percentage</span></span>
-<span><span class="co"># [1] 73.85465</span></span>
+<span><span class="va">insights</span><span class="op">$</span><span class="va">coverage</span></span>
+<span><span class="co"># <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
+<span><span class="co">#   startDate  endDate    blocks blocksWithPositions percentage</span></span>
+<span><span class="co">#   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co"># <span style="color: #BCBCBC;">1</span> 2020-01-01 2025-03-03 7967   5884                      73.9</span></span>
 <span></span>
 <span><span class="co"># Presence on an RFMO IUU vessel list</span></span>
-<span><span class="va">insights</span><span class="op">$</span><span class="va">vesselIdentity</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">iuuVesselList</span></span>
-<span><span class="co"># $valuesInThePeriod</span></span>
-<span><span class="co"># $valuesInThePeriod[[1]]</span></span>
-<span><span class="co"># $valuesInThePeriod[[1]]$from</span></span>
-<span><span class="co"># [1] "2022-01-01T00:00:00Z"</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $valuesInThePeriod[[1]]$to</span></span>
-<span><span class="co"># [1] "2022-11-01T00:00:00Z"</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $totalTimesListed</span></span>
-<span><span class="co"># [1] 2</span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># $totalTimesListedInThePeriod</span></span>
+<span><span class="va">insights</span><span class="op">$</span><span class="va">vesselIdentity</span><span class="op">$</span><span class="va">iuuVesselList_totalTimesListedInThePeriod</span></span>
 <span><span class="co"># [1] 1</span></span></code></pre></div>
 <p><strong>How to read each one</strong></p>
 <ul>
@@ -348,15 +412,15 @@ documentation for how it is defined before you use it to compare
 vessels.</li>
 <li>
 <strong><code>iuuVesselList</code></strong> reports how many times
-the vessel has been listed (<code>totalTimesListed</code>) and how many
-of those fall inside your period
-(<code>totalTimesListedInThePeriod</code>).
-<code>valuesInThePeriod</code> gives the <code>from</code> and
-<code>to</code> dates of each listing in the period.</li>
+the vessel has been listed (<code>iuuVesselList_totalTimesListed</code>)
+and how many of those fall inside your period
+(<code>iuuVesselList_totalTimesListedInThePeriod</code>).
+<code>iuuVesselList_valuesInThePeriod</code> gives the <code>from</code>
+and <code>to</code> dates of each listing in the period.</li>
 </ul>
 <p>The datasets used for each insight are shown in the
-<code>datasets</code> element of each list, which is useful to cite and
-to detect changes in dataset versions.</p>
+<code>datasets</code> column of each insight tibble, which is useful to
+cite and to detect changes in dataset versions.</p>
 <blockquote>
 <p><strong>Note: Pipeline 5 (v5.0 datasets)</strong> Since 21 October
 2026 the datasets behind the insights are the v5.0 versions
@@ -387,7 +451,7 @@ vessels.</p>
 <p>To compare vessels, send one request per vessel, with
 <strong>all</strong> the <code>vesselId</code>s of that vessel (see <a href="#a-vesselid-is-not-a-vessel">A <code>vesselId</code> is not a
 vessel</a>), and bind the results into a table:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">requested_insights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"COVERAGE"</span>, <span class="st">"FISHING"</span>, <span class="st">"GAP"</span>, <span class="st">"VESSEL-IDENTITY-IUU-VESSEL-LIST"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">summarise_insights</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">vessel_ids</span><span class="op">)</span> <span class="op">{</span></span>
@@ -399,12 +463,12 @@ vessel</a>), and bind the results into a table:</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>    coverage_pct <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">coverage</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">percentage</span>,</span>
-<span>    fishing_events <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">events</span>,</span>
-<span>    fishing_in_no_take_mpas <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">eventsInNoTakeMPAs</span>,</span>
-<span>    fishing_without_rfmo_auth <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">eventsInRFMOWithoutKnownAuthorization</span>,</span>
-<span>    ais_off_events <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">gap</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">eventsGapOff</span>,</span>
-<span>    iuu_listings_in_period <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">vesselIdentity</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">iuuVesselList</span><span class="op">$</span><span class="va">totalTimesListedInThePeriod</span></span>
+<span>    coverage_pct <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">coverage</span><span class="op">$</span><span class="va">percentage</span>,</span>
+<span>    fishing_events <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_events</span>,</span>
+<span>    fishing_in_no_take_mpas <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsInNoTakeMPAs</span>,</span>
+<span>    fishing_without_rfmo_auth <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization</span>,</span>
+<span>    ais_off_events <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">gap</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsGapOff</span>,</span>
+<span>    iuu_listings_in_period <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">vesselIdentity</span><span class="op">$</span><span class="va">iuuVesselList_totalTimesListedInThePeriod</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
@@ -424,7 +488,7 @@ vessel</a>), and bind the results into a table:</p>
 <span><span class="co"># <span style="color: #949494;"># ℹ 1 more variable: iuu_listings_in_period &lt;int&gt;</span></span></span></code></pre></div>
 <p>If instead we send the <code>vesselId</code>s of all the vessels in a
 single request, we get one result for the vessels together:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">combined</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gfw_vessel_insights.html">gfw_vessel_insights</a></span><span class="op">(</span></span>
 <span>  includes <span class="op">=</span> <span class="va">requested_insights</span>,</span>
 <span>  start_date <span class="op">=</span> <span class="st">"2020-01-01"</span>,</span>
@@ -432,16 +496,20 @@ single request, we get one result for the vessels together:</p>
 <span>  vessels <span class="op">=</span> <span class="va">vessel_ids</span><span class="op">$</span><span class="va">vesselId</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">combined</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">events</span></span>
+<span><span class="va">combined</span><span class="op">$</span><span class="va">apparentFishing</span><span class="op">$</span><span class="va">periodSelectedCounters_events</span></span>
 <span><span class="co"># [1] 1750</span></span>
-<span><span class="va">combined</span><span class="op">$</span><span class="va">gap</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">periodSelectedCounters</span><span class="op">$</span><span class="va">eventsGapOff</span></span>
+<span><span class="va">combined</span><span class="op">$</span><span class="va">gap</span><span class="op">$</span><span class="va">periodSelectedCounters_eventsGapOff</span></span>
 <span><span class="co"># [1] 14</span></span>
+<span><span class="va">combined</span><span class="op">$</span><span class="va">coverage</span><span class="op">$</span><span class="va">percentage</span></span>
+<span><span class="co"># [1] 89.75731</span></span>
 <span></span>
 <span><span class="co"># Compare with the sum of the per-vessel results</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">per_vessel</span><span class="op">$</span><span class="va">fishing_events</span><span class="op">)</span></span>
 <span><span class="co"># [1] 1750</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">per_vessel</span><span class="op">$</span><span class="va">ais_off_events</span><span class="op">)</span></span>
-<span><span class="co"># [1] 14</span></span></code></pre></div>
+<span><span class="co"># [1] 14</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">per_vessel</span><span class="op">$</span><span class="va">coverage_pct</span><span class="op">)</span></span>
+<span><span class="co"># [1] 248.3997</span></span></code></pre></div>
 <p>The counts of the combined request match the sums of the per-vessel
 results. Percentages such as <code>coverage</code> are not summed: the
 combined value is a single figure for the request, not the sum of the
@@ -471,7 +539,7 @@ details of each event. To find out when and where something happened,
 use <code><a href="../reference/gfw_event.html">gfw_event()</a></code> with the same vessel and period. As with
 insights, send all the <code>vesselId</code>s of the vessel. For
 example, ZUMAYA DOUS has 4 AIS disabling events in the period:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">zumaya_ids</span> <span class="op">&lt;-</span> <span class="va">vessels</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">shipname</span> <span class="op">==</span> <span class="st">"ZUMAYA DOUS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html" class="external-link">pull</a></span><span class="op">(</span><span class="va">vesselIds</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -510,7 +578,7 @@ users. With a standard API token the API can answer with a
 to request those insights. If this happens, remove them from
 <code>includes</code> and request the other insights. If you need them,
 contact the GFW API team.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gfw_vessel_insights.html">gfw_vessel_insights</a></span><span class="op">(</span></span>
 <span>  includes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"VESSEL-IDENTITY-FLAG-CHANGES"</span>, <span class="st">"VESSEL-IDENTITY-MOU-LIST"</span><span class="op">)</span>,</span>
 <span>  start_date <span class="op">=</span> <span class="st">"2020-01-01"</span>,</span>
@@ -523,7 +591,7 @@ contact the GFW API team.</p>
 </h2>
 <p><code><a href="../reference/gfw_vessel_insights.html">gfw_vessel_insights()</a></code> checks your input before it
 contacts the API, so most mistakes return a clear message:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># An insight type that does not exist</span></span>
 <span><span class="fu"><a href="../reference/gfw_vessel_insights.html">gfw_vessel_insights</a></span><span class="op">(</span></span>
 <span>  includes <span class="op">=</span> <span class="st">"FOO"</span>,</span>
@@ -532,7 +600,11 @@ contacts the API, so most mistakes return a clear message:</p>
 <span>  vessels <span class="op">=</span> <span class="va">vessel_ids</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co"># <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `gfw_vessel_insights()`:</span></span></span>
-<span><span class="co"># <span style="color: #BBBB00;">!</span> Invalid `includes` value(s): FOO. Allowed value(s): COVERAGE, FISHING, GAP, VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-IUU-VESSEL-LIST, VESSEL-IDENTITY-MOU-LIST.</span></span>
+<span><span class="co"># <span style="color: #BBBB00;">!</span> Invalid `includes` value(s).</span></span>
+<span><span class="co"># <span style="color: #BB0000;">✖</span> Unknown value(s): <span style="color: #0000BB;">"FOO"</span>.</span></span>
+<span><span class="co"># <span style="color: #00BBBB;">ℹ</span> Allowed values: <span style="color: #0000BB;">"COVERAGE"</span>, <span style="color: #0000BB;">"FISHING"</span>, <span style="color: #0000BB;">"GAP"</span>, <span style="color: #0000BB;">"LONGLINE-SETS"</span>,</span></span>
+<span><span class="co">#   <span style="color: #0000BB;">"VESSEL-IDENTITY-FLAG-CHANGES"</span>, <span style="color: #0000BB;">"VESSEL-IDENTITY-IUU-VESSEL-LIST"</span>, or</span></span>
+<span><span class="co">#   <span style="color: #0000BB;">"VESSEL-IDENTITY-MOU-LIST"</span>.</span></span>
 <span></span>
 <span><span class="co"># Start date after end date</span></span>
 <span><span class="fu"><a href="../reference/gfw_vessel_insights.html">gfw_vessel_insights</a></span><span class="op">(</span></span>
@@ -542,7 +614,9 @@ contacts the API, so most mistakes return a clear message:</p>
 <span>  vessels <span class="op">=</span> <span class="va">vessel_ids</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co"># <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `gfw_vessel_insights()`:</span></span></span>
-<span><span class="co"># <span style="color: #BBBB00;">!</span> `start_date` must be less than or equal to `end_date`.</span></span></code></pre></div>
+<span><span class="co"># <span style="color: #BBBB00;">!</span> Invalid date range.</span></span>
+<span><span class="co"># <span style="color: #BB0000;">✖</span> `start_date` must be less than or equal to `end_date`.</span></span>
+<span><span class="co"># <span style="color: #00BBBB;">ℹ</span> Supplied range: <span style="color: #0000BB;">2025-03-03</span> to <span style="color: #0000BB;">2020-01-01</span>.</span></span></code></pre></div>
 <p><strong>Check your <code>vesselId</code>s</strong>. The function only
 checks that <code>vessels</code> is a non-empty character vector, not
 that the IDs exist. With some combinations of insights, an ID that does

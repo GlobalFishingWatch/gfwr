@@ -15,8 +15,9 @@ gfw_vessel_insights(
 }
 \arguments{
 \item{includes}{Required. Character vector of insight types to include in
-the response. Allowed values: \code{"COVERAGE"}, \code{"FISHING"}, \code{"GAP"}, \code{"VESSEL-IDENTITY-FLAG-CHANGES"},
-\code{"VESSEL-IDENTITY-IUU-VESSEL-LIST"}, \code{"VESSEL-IDENTITY-MOU-LIST"}. Example: \code{c("FISHING", "GAP")}.}
+the response. Allowed values: \code{"COVERAGE"}, \code{"FISHING"}, \code{"GAP"}, \code{"LONGLINE-SETS"},
+\code{"VESSEL-IDENTITY-FLAG-CHANGES"}, \code{"VESSEL-IDENTITY-IUU-VESSEL-LIST"}, \code{"VESSEL-IDENTITY-MOU-LIST"}.
+Example: \code{c("FISHING", "GAP")}.}
 
 \item{start_date}{Required. The start date for the insights period in
 \code{"YYYY-MM-DD"} format or Date. Example: \code{"2020-01-01"}.}
@@ -34,8 +35,120 @@ Example: \code{c("785101812-2127-e5d2-e8bf-7152c5259f5f", "3df6b8616-648d-385a-e
 purposes. When contacting the GFW team it will be useful to send this string.}
 }
 \value{
-A single-row tibble where each column corresponds to a requested insight
-type. Columns are list-columns containing the data returned by the Insights API.
+A single-row tibble containing the requested vessel insights,
+with the following columns:
+\describe{
+\item{\code{period}}{A nested tibble containing the requested insights period. See the \code{period} data-frame below.}
+\item{\code{vesselIdsWithoutIdentity}}{A list-column containing vessel IDs returned by the API without identity
+information. If the API field is absent or \code{NULL}, the list element is an empty list.}
+\item{\code{gap}}{A nested tibble containing AIS-off insights. See the \code{gap} data-frame below.}
+\item{\code{coverage}}{A nested tibble containing coverage insights. See the \code{coverage} data-frame below.}
+\item{\code{apparentFishing}}{A nested tibble containing apparent fishing insights. See the \code{apparentFishing}
+data-frame below.}
+\item{\code{vesselIdentity}}{A nested tibble containing FLAG CHANGES, IUU, and MOU insights. See the \code{vesselIdentity}
+data-frame below.}
+\item{\code{apparentLongLineSetEvents}}{A nested tibble containing apparent longline set insights. See the
+\code{apparentLongLineSetEvents} data-frame below.}
+}
+
+The nested data frames have the following structures:
+
+\strong{\code{period} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+}
+
+\strong{\code{gap} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+\item{\code{datasets}}{The datasets used for AIS off insights, as character. Each dataset occupies a separate row.}
+\item{\code{historicalCounters_events}}{The total number of historical events, as integer.}
+\item{\code{historicalCounters_eventsGapOff}}{The number of historical events with AIS gaps, as integer.}
+\item{\code{historicalCounters_eventsInNoTakeMPAs}}{The number of historical events in no-take MPAs, as integer.}
+\item{\code{historicalCounters_eventsInRFMOWithoutKnownAuthorization}}{The number of historical events in RFMOs without
+known authorization, as integer.}
+\item{\code{periodSelectedCounters_events}}{The total number of events in the selected period, as integer.}
+\item{\code{periodSelectedCounters_eventsGapOff}}{The number of events with AIS gaps in the selected period,
+as integer.}
+\item{\code{periodSelectedCounters_eventsInNoTakeMPAs}}{The number of events in no-take MPAs in the selected period,
+as integer.}
+\item{\code{periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization}}{The number of events in RFMOs without known
+authorization in the selected period, as integer.}
+}
+
+\strong{\code{coverage} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+\item{\code{blocks}}{The number of blocks covered, as character.}
+\item{\code{blocksWithPositions}}{The number of blocks with positions, as character.}
+\item{\code{percentage}}{The percentage of coverage, as double.}
+}
+
+\strong{\code{apparentFishing} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+\item{\code{datasets}}{The datasets used for apparent fishing insights, as character. Each dataset occupies a separate
+row.}
+\item{\code{historicalCounters_events}}{The total number of historical events, as integer.}
+\item{\code{historicalCounters_eventsInRFMOWithoutKnownAuthorization}}{The number of historical events in RFMOs without
+known authorization, as integer.}
+\item{\code{historicalCounters_eventsInNoTakeMPAs}}{The number of historical events in no-take MPAs, as integer.}
+\item{\code{periodSelectedCounters_events}}{The total number of events in the selected period, as integer.}
+\item{\code{periodSelectedCounters_eventsInNoTakeMPAs}}{The number of events in no-take MPAs in the selected period,
+as integer.}
+\item{\code{periodSelectedCounters_eventsInRFMOWithoutKnownAuthorization}}{The number of events in RFMOs without known
+authorization in the selected period, as integer.}
+}
+
+\strong{\code{vesselIdentity} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+\item{\code{datasets}}{Vessel identity dataset identifier used for FLAG CHANGES, IUU, and MOU insights, as character.
+Each dataset occupies a separate row.}
+\item{\code{flagsChanges_totalTimesListed}}{The total times vessel FLAG CHANGES listed, as integer.}
+\item{\code{flagsChanges_totalTimesListedInThePeriod}}{The total times vessel FLAG CHANGES listed in the period,
+as integer.}
+\item{\code{iuuVesselList_totalTimesListed}}{The total times vessel listed in IUU, as integer.}
+\item{\code{iuuVesselList_totalTimesListedInThePeriod}}{The total times vessel listed in IUU in the period,
+as integer.}
+\item{\code{mouList_paris_totalTimesListed}}{The total times vessel listed in Paris MOU, as integer.}
+\item{\code{mouList_paris_totalTimesListedInThePeriod}}{The total times vessel listed in Paris MOU in the period,
+as integer.}
+\item{\code{mouList_tokyo_totalTimesListed}}{The total times vessel listed in Tokyo MOU, as integer.}
+\item{\code{mouList_tokyo_totalTimesListedInThePeriod}}{The total times vessel listed in Tokyo MOU in the period,
+as integer.}
+}
+
+\strong{\code{apparentLongLineSetEvents} data frame}
+\describe{
+\item{\code{startDate}}{Start date of the insights period, as character.}
+\item{\code{endDate}}{End date of the insights period, as character.}
+\item{\code{datasets}}{The datasets used for apparent longline set events insights, as character. Each dataset occupies
+a separate row.}
+\item{\code{count}}{The total number of apparent longline set events, as integer.}
+\item{\code{entirelyDay_events}}{Number of longline set events classified as entirely during the day, as integer.}
+\item{\code{mostlyDay_events}}{Number of longline set events classified as mostly during the day, as integer.}
+\item{\code{dayAndNight_events}}{Number of longline set events classified as occurring during both day and night,
+as integer.}
+\item{\code{mostlyNight_events}}{Number of longline set events classified as mostly during the night, as integer.}
+\item{\code{entirelyNight_events}}{Number of longline set events classified as entirely during the night, as integer.}
+\item{\code{unclassified_events}}{Number of longline set events without a day/night classification, as integer.}
+}
+
+All seven top-level columns are returned regardless of the requested
+insight types. If an insight section is absent or \code{NULL} in the API
+response, its corresponding nested tibble is returned as a typed
+one-row tibble with \code{NA} values. The \code{vesselIdsWithoutIdentity} field
+defaults to an empty list when absent or \code{NULL}.
+
+The \code{datasets} column in the \code{gap}, \code{apparentFishing}, \code{vesselIdentity},
+and \code{apparentLongLineSetEvents} data frames may contain multiple rows
+when the API returns multiple dataset identifiers.
 }
 \description{
 The Global Fishing Watch (GFW) Insights API provides a set of vessel-level
@@ -53,7 +166,7 @@ This function retrieves vessel insights for one or more vessel identifiers (IDs)
 over a specified time period. Users may specify which insight types to
 include. The response summarizes detected events and indicators; detailed
 event-level information can be retrieved separately using the
-Events API: https://globalfishingwatch.org/our-apis/documentation#events-api.
+Events API: https://globalfishingwatch.org/our-apis/documentation/docs/v3/events.
 }
 \details{
 The following insight types are supported via the \code{includes} argument:
@@ -65,25 +178,27 @@ The following insight types are supported via the \code{includes} argument:
 \item If the vessel is present on an RFMO IUU vessel list (\code{"VESSEL-IDENTITY-IUU-VESSEL-LIST"})
 \item The vessel's flag changes (\code{"VESSEL-IDENTITY-FLAG-CHANGES"})
 \item The vessel's flag state presence under the Tokyo/Paris MOU black or grey lists (\code{"VESSEL-IDENTITY-MOU-LIST"})
+\item Longline Set events (\code{"LONGLINE-SETS"})
 }
 
-The function returns a single-row tibble with one list-column per insight
-type requested. Each list-column contains the data corresponding to that insight type.
+The function returns a single-row tibble containing the requested insights.
+Each insight column contains a nested data frame, while \code{vesselIdsWithoutIdentity} is a list-column.
 
 For detailed information about the Insights API, please refer to the official
 Global Fishing Watch API documentation:
 \itemize{
-\item \href{https://globalfishingwatch.org/our-apis/documentation#insights-api}{Vessel Insights API}
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights}{Vessel Insights API}
 }
 
 For more details on the Insights API data caveats, please refer to the official
 Global Fishing Watch API documentation:
 \itemize{
-\item \href{https://globalfishingwatch.org/our-apis/documentation#insights-api-fishing-detected-in-no-take-mpas}{Fishing detected in no-take mpas}
-\item \href{https://globalfishingwatch.org/our-apis/documentation#insights-api-fishing-event-detected-outside-known-authorized-areas}{Fishing event detected outside known authorized areas}
-\item \href{https://globalfishingwatch.org/our-apis/documentation#insights-api-coverage}{Coverage}
-\item \href{https://globalfishingwatch.org/our-apis/documentation#insights-api-rfmo-iuu-vessel-list}{RFMO IUU vessel list}
-\item \href{https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-that-an-api-dataset-is-in-prototype-stage}{What does it mean that an API dataset is in prototype stage?}
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-fishing-detected-in-no-take-mpas}{Fishing detected in no-take mpas} # nolint: line_length_linter.
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-fishing-event-detected-outside-known-authorized-areas}{Fishing event detected outside known authorized areas} # nolint: line_length_linter.
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api-coverage}{Coverage} # nolint: line_length_linter.
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api---longline-set-events}{Longline Set events} # nolint: line_length_linter.
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#insights-api---rfmo-iuu-vessel-list}{RFMO IUU vessel list} # nolint: line_length_linter.
+\item \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#what-does-it-mean-that-an-api-dataset-is-in-prototype-stage}{What does it mean that an API dataset is in prototype stage?} # nolint: line_length_linter.
 }
 }
 \examples{
@@ -113,6 +228,14 @@ coverage_insights <- gfw_vessel_insights(
   start_date = as.Date("2020-01-01"),
   end_date = as.Date("2025-03-03"),
   vessels = c("bc4a3e144-4222-1616-ead0-c80f153c7a8c")
+)
+
+# Retrieve longline set insights for a single vessel
+longline_set_insights <- gfw_vessel_insights(
+  includes = c("LONGLINE-SETS"),
+  start_date = as.Date("2020-01-01"),
+  end_date = as.Date("2025-03-03"),
+  vessels = c("2339c52c3-3a84-1603-f968-d8890f23e1ed")
 )
 
 # Retrieve being listed in IUU list insights for a single vessel
@@ -146,6 +269,7 @@ all_insights <- gfw_vessel_insights(
     "COVERAGE",
     "FISHING",
     "GAP",
+    "LONGLINE-SETS",
     "VESSEL-IDENTITY-FLAG-CHANGES",
     "VESSEL-IDENTITY-IUU-VESSEL-LIST",
     "VESSEL-IDENTITY-MOU-LIST"

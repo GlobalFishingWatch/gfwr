@@ -33,7 +33,7 @@ reference:
   - gfw_sar_vessel_detections
   - gfw_s2_vessel_detections
 - title: "Bulk Downloads API"
-  desc: "Currently available for downloading Fixed Infrastructure data detections based on Sentinel-1 and Sentinel-2"
+  desc: "Currently available for downloading Fixed Infrastructure detections based on Sentinel-1 and Sentinel-2"
   contents:
   - gfw_bulk_report_create
   - gfw_bulk_report_by_id

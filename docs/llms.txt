@@ -1181,7 +1181,7 @@ loitering events
 
 ## Bulk Downloads API
 
-Currently available for downloading Fixed Infrastructure data detections
+Currently available for downloading Fixed Infrastructure detections
 based on Sentinel-1 and Sentinel-2
 
 - [`gfw_bulk_report_create()`](https://globalfishingwatch.github.io/gfwr/reference/gfw_bulk_report_create.md)

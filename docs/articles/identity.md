@@ -174,7 +174,7 @@ mmsi_search$selfReportedInfo
 # # A tibble: 5 × 14
 #   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter
 #   <dbl> <chr>      <chr> <chr>    <chr>     <chr> <chr>    <chr>           <int>
-# 1     1 0ea08d6ba… 3128… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…           82666
+# 1     1 0ea08d6ba… 3128… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…           84681
 # 2     1 d8499ec45… 3125… DICHA B… DICHABAL… BLZ   V3ZZ7    8733…          220119
 # 3     1 0d859c889… 3125… DICHA B… DICHABAL… BLZ   V3ZU7    NA             200157
 # 4     1 6632c9eb8… 3061… AGURTZA… AGURTZAB… BES   PJBL     8733…          418581
@@ -206,7 +206,7 @@ mmsi_search$selfReportedInfo %>%
 # # A tibble: 5 × 5
 #   vesselId                   ssvid flag  transmissionDateFrom transmissionDateTo
 #   <chr>                      <chr> <chr> <chr>                <chr>             
-# 1 0ea08d6ba-ac3d-11e9-09b4-… 3128… BLZ   2026-06-29T15:51:37Z 2026-12-03T23:56:…
+# 1 0ea08d6ba-ac3d-11e9-09b4-… 3128… BLZ   2026-06-29T15:51:37Z 2026-12-04T23:59:…
 # 2 d8499ec45-5705-5df2-1095-… 3125… BLZ   2026-05-10T10:33:06Z 2026-06-29T15:52:…
 # 3 0d859c889-9750-10b0-a17c-… 3125… BLZ   2025-11-15T11:18:14Z 2026-05-01T22:05:…
 # 4 6632c9eb8-8009-abdb-baf9-… 3061… BES   2019-10-15T12:16:54Z 2023-11-30T18:22:…
@@ -351,7 +351,7 @@ one_vesselId$selfReportedInfo
 # # A tibble: 1 × 14
 #   index vesselId   ssvid shipname nShipname flag  callsign imo   messagesCounter
 #   <dbl> <chr>      <chr> <chr>    <chr>     <chr> <chr>    <chr>           <int>
-# 1     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         9988608
+# 1     1 8e930bac5… 7010… ATLANTI… ATLANTIC… ARG   LW3233   8615…         9989173
 # # ℹ 5 more variables: positionsCounter <int>, sourceCode <list>,
 # #   matchFields <chr>, transmissionDateFrom <chr>, transmissionDateTo <chr>
 #check registry info:

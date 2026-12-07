@@ -217,16 +217,16 @@ eez_fish_df <- gfw_ais_fishing_hours(
     #> # A tibble: 68,252 × 6
     #>      Lat   Lon `Time Range` flag  `Vessel IDs` `Apparent Fishing Hours`
     #>    <dbl> <dbl>        <dbl> <chr>        <dbl>                    <dbl>
-    #>  1  42.5 10.7          2021 ITA              1                     0.54
-    #>  2  42.7 10.5          2021 ITA              2                     1.07
-    #>  3  44.3  9.09         2021 ITA              1                     1.01
-    #>  4  43.4 14.4          2021 ITA              2                     8.97
-    #>  5  37.5 16.5          2021 ITA              1                     0.84
-    #>  6  43.8 14.0          2021 ITA              1                     2.33
-    #>  7  38.4 15.7          2021 ITA              1                     4.89
-    #>  8  42.5 15.2          2021 ITA             10                    12.8 
-    #>  9  43.9  9.56         2021 ITA              2                     2.21
-    #> 10  42.3 14.8          2021 ITA              6                    15.5 
+    #>  1  38.6 15.7          2021 ITA              6                    25.7 
+    #>  2  37.3 13.4          2021 ITA              3                     2.92
+    #>  3  42.3 15.3          2021 ITA              3                     2.95
+    #>  4  38.1 12.3          2021 ITA              1                     0.53
+    #>  5  43.6 13.7          2021 ITA             10                    17.4 
+    #>  6  44.4  8.89         2021 ITA              1                     0.2 
+    #>  7  41.2 12.4          2021 ITA              1                     2.34
+    #>  8  42.2 16.1          2021 ITA              4                     4.94
+    #>  9  42.3 10.6          2021 ITA              1                     1.07
+    #> 10  42.2 11.6          2021 ITA              8                    11.8 
     #> # ℹ 68,242 more rows
 
 Because the data includes fishing by all flag states, to make a map of
@@ -295,16 +295,16 @@ iotc_fish_df <- gfw_ais_fishing_hours(
     #> # A tibble: 103,329 × 6
     #>      Lat   Lon `Time Range` geartype         `Vessel IDs` Apparent Fishing Hou…¹
     #>    <dbl> <dbl>        <dbl> <chr>                   <dbl>                  <dbl>
-    #>  1 -19    43.3         2021 drifting_longli…            3                  12.5 
-    #>  2  -5.6  50.1         2021 drifting_longli…            5                   7.76
-    #>  3  18.4  71.6         2021 drifting_longli…            1                  15.6 
-    #>  4  15.9  61.8         2021 squid_jigger                8                  81.1 
-    #>  5  -8.3 101.          2021 drifting_longli…            1                   7.48
-    #>  6 -14.6  60.8         2021 drifting_longli…            1                  28.7 
-    #>  7  -3.1  57.3         2021 drifting_longli…            1                   0.97
-    #>  8  -3.4  99.9         2021 drifting_longli…            1                   1.47
-    #>  9  -8.7  86.5         2021 drifting_longli…            4                  11.2 
-    #> 10 -31.5 104.          2021 drifting_longli…            2                  16.2 
+    #>  1  15.8  61.7         2021 fishing                     1                   3.91
+    #>  2 -33.6  99.7         2021 drifting_longli…            4                  27.3 
+    #>  3  -7.3  65.4         2021 drifting_longli…            2                   6.4 
+    #>  4   4.4 100           2021 trawlers                    2                   2.09
+    #>  5 -16.8  79.8         2021 drifting_longli…            1                   4.44
+    #>  6  -9.7  49.1         2021 drifting_longli…            1                   1.15
+    #>  7  -2.3  41.5         2021 trawlers                    1                  14.7 
+    #>  8 -20.2 110.          2021 drifting_longli…            1                   1.22
+    #>  9 -10.4  88.2         2021 drifting_longli…            2                   4.29
+    #> 10 -13    65.1         2021 drifting_longli…            3                   9.18
     #> # ℹ 103,319 more rows
     #> # ℹ abbreviated name: ¹​`Apparent Fishing Hours`
 
@@ -542,7 +542,7 @@ my_port_events_df <- gfw_event(event_type = "PORT_VISIT",
                                end_date = end_date,
                                region = my_shp,
                                region_source = "USER_SHAPEFILE") 
-#> [1] "Downloading 3420 events from GFW"
+#> [1] "Downloading 3421 events from GFW"
 ```
 
 and loitering events by refrigerated cargo vessels

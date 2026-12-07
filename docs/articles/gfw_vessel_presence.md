@@ -213,16 +213,16 @@ vp_senegal_VesselID
 ## # A tibble: 4,848 × 15
 ##    `Time Range` `Vessel ID`              Flag  `Vessel Name` `Entry Timestamp`  
 ##    <chr>        <chr>                    <chr> <chr>         <dttm>             
-##  1 2024-03      ddf812bea-aeb8-f7fb-2d0… HKG   "YM WIND"     2024-03-19 16:00:00
-##  2 2024-03      e706b47c5-5115-52c9-80d… GBR   "SKANDI SKAN… 2024-03-14 21:00:00
-##  3 2024-03      71c4f1024-4d3e-5a4b-a66… PRT   "BG GREEN"    2024-03-21 00:00:00
-##  4 2024-01      0356d0b4c-c2a6-a8a8-d0d… SEN   "M\\V  ADEAN… 2024-01-01 20:00:00
-##  5 2024-03      1d433b97d-d51f-d2b5-f58… MHL   "RIO DULCE"   2024-03-28 13:00:00
-##  6 2024-03      59d12bc92-2e2f-d7f8-ad2… LBR   "JONATHAN P"  2024-01-24 21:00:00
-##  7 2024-03      7c7a339da-a87d-ecf9-1c4… JPN   "GRACE DAHLI… 2024-03-14 02:00:00
-##  8 2024-02      87f437082-27d9-22dd-249… CYP   "ESL AFRICA"  2024-01-13 08:00:00
-##  9 2024-03      d9b062f9d-de93-3a60-dd7… CHN   "HAI FENG 82… 2024-01-09 08:00:00
-## 10 2024-03      6bafda8c1-1f6f-e049-89b… CYP   "ESL AUSTRAL… 2024-01-05 22:00:00
+##  1 2024-01      f8e3ef30f-f93b-949f-547… PAN   DREAM ORCHID  2024-01-23 11:00:00
+##  2 2024-03      224f33edc-c936-e335-f3b… PRT   ANHOLT        2024-03-06 17:00:00
+##  3 2024-03      0dbb6efd0-0490-1f24-dcc… MHL   DANK SILVER   2024-03-30 15:00:00
+##  4 2024-01      3f733bbff-f3cc-abc9-65a… SEN   CASTLE TOWN   2024-01-01 08:00:00
+##  5 2024-03      66304e17e-e06f-1d47-eca… LUX   BOURBON EVOL… 2024-02-29 00:00:00
+##  6 2024-01      b4b6f1356-6786-a0f6-12d… PAN   7-WAVES       2024-01-03 08:00:00
+##  7 2024-02      957142103-336a-ebe3-be4… HKG   MAPLE WISDOM  2024-02-13 08:00:00
+##  8 2024-02      ad2360f10-0f0e-f66d-84e… CHN   FU YUAN YU 1… 2024-02-02 09:00:00
+##  9 2024-02      f74d19f47-792b-ad7b-cd9… NLD   NUNALIK       2024-02-04 13:00:00
+## 10 2024-02      b96155f8c-c2ce-bcc6-5ae… LBR   LEA I         2024-01-17 20:00:00
 ## # ℹ 4,838 more rows
 ## # ℹ 10 more variables: `Exit Timestamp` <dttm>, `Gear Type` <chr>,
 ## #   `Vessel Type` <chr>, MMSI <dbl>, IMO <dbl>, CallSign <chr>,
@@ -369,16 +369,16 @@ eez_vessel_presence_speed
 ## # A tibble: 10,351 × 6
 ##      Lat   Lon `Time Range` flag  `Vessel IDs` `Vessel Presence Hours`
 ##    <dbl> <dbl> <chr>        <chr>        <dbl>                   <dbl>
-##  1  15.6 -17.8 2024-03      ATG              1                       1
-##  2  15   -18.2 2024-03      MHL              1                       1
-##  3  16.1 -17.1 2024-03      PAN              1                       4
-##  4  13.6 -17.5 2024-02      BLZ              1                       1
-##  5  15.1 -17.7 2024-01      LBR              1                       1
-##  6  14.2 -17.5 2024-01      ESP              1                       2
-##  7  13.9 -17.9 2024-02      HKG              1                       1
-##  8  15   -18.5 2024-03      ATG              1                       1
-##  9  15.6 -18.6 2024-03      LBR              1                       1
-## 10  15.7 -18.1 2024-03      LBR              1                       1
+##  1  15   -17.8 2024-03      PRT              1                       1
+##  2  12.4 -18.2 2024-01      MHL              1                       1
+##  3  15.9 -17.8 2024-03      NOR              1                       1
+##  4  12.1 -17.5 2024-02      GIB              1                       1
+##  5  15.8 -17.8 2024-02      HKG              1                       2
+##  6  12.3 -18.1 2024-02      CHN              1                       1
+##  7  14.1 -19.5 2024-02      LBR              2                       2
+##  8  15.2 -17.4 2024-03      NOR              2                       3
+##  9  15.1 -17.9 2024-03      NOR              1                       1
+## 10  15.6 -17   2024-02      SGP              2                       3
 ## # ℹ 10,341 more rows
 ```
 
