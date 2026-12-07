@@ -32,6 +32,7 @@ Global Fishing Watch API documentation:
 \itemize{
 \item https://globalfishingwatch.org/our-apis/documentation#exclusive-economic-zone-boundaries-definitions
 \item https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition
+\item https://globalfishingwatch.org/our-apis/documentation#marine-protected-area-boundaries-definition-2
 \item https://globalfishingwatch.org/our-apis/documentation#what-does-it-mean-if-an-event-is-within-a-specific-geographic-area-such-as-an-eez-mpa-or-rfmo
 \item https://globalfishingwatch.org/our-apis/documentation#how-does-gfw-calculate-that-an-event-has-a-publicly-listed-authorization
 \item https://globalfishingwatch.org/our-apis/documentation#insights-api-rfmo-iuu-vessel-list

@@ -69,11 +69,11 @@
 #' }
 #'
 gfw_bulk_report_get_all <- function(limit = 99999L,
-                                     offset = 0L,
-                                     sort = "-createdAt",
-                                     status = NULL,
-                                     key = gfw_auth(),
-                                     print_request = FALSE) {
+                                    offset = 0L,
+                                    sort = "-createdAt",
+                                    status = NULL,
+                                    key = gfw_auth(),
+                                    print_request = FALSE) {
   ## Validate limit -----------------------------------------------------------
   if (!rlang::is_integerish(limit, n = 1, finite = TRUE) || limit < 0) {
     cli::cli_abort("`limit` must be a non-negative integer value.")

@@ -114,12 +114,6 @@ gfw_bulk_report_url <- function(id = NULL,
     }) |>
     tibble::as_tibble_row()
 
-  cli::cli_inform(c(
-    "v" = "Bulk report {.val {resp_df$id[[1]]}} created (status: {.val {resp_df$status[[1]]}}).",
-    "i" = "Generation can take minutes to hours. Check progress with {.run gfwr::gfw_get_bulk_report_by_id(\"{resp_df$id[[1]]}\")}.",
-    "i" = "When status is {.val done}, download with {.run gfwr::gfw_download_bulk_report(\"{resp_df$id[[1]]}\")}."
-  ))
-
   return(resp_df)
 }
 

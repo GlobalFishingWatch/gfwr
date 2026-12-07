@@ -185,8 +185,10 @@ gfw_bulk_report_create <- function(name = NULL,
   if (!is.null(geojson)) {
     geojson_sf_obj <- tryCatch(
       {
+
         if (inherits(geojson, "sf")) {
           geojson
+        } else if (inherits(geojson, "sfc")) {
           sf::st_sf(geometry = geojson)
         } else if (inherits(geojson, "sfg")) {
           sf::st_sf(geometry = sf::st_sfc(geojson, crs = 4326))
@@ -210,7 +212,7 @@ gfw_bulk_report_create <- function(name = NULL,
       }
     )
 
-    if (sf::st_is_empty(geojson_sf_obj) || !all(sf::st_is_valid(geojson_sf_obj))) {
+    if (any(sf::st_is_empty(geojson_sf_obj)) || !all(sf::st_is_valid(geojson_sf_obj))) {
       cli::cli_abort(
         message = "`geojson` is not a valid spatial object.
           Ensure it is a valid sf/sfc/sfg object, character string (JSON) or a nested list representing GeoJSON.",
@@ -266,6 +268,12 @@ gfw_bulk_report_create <- function(name = NULL,
       if (is.null(val)) NA else if (is.list(val) || length(val) > 1) list(val) else val
     }) |>
     tibble::as_tibble_row()
+
+  cli::cli_inform(c(
+    "v" = "Bulk report {.val {resp_df$id[[1]]}} created (status: {.val {resp_df$status[[1]]}}).",
+    "i" = "Generation can take minutes to hours. Check progress with {.run gfwr::gfw_bulk_report_by_id(\"{resp_df$id[[1]]}\")}.",
+    "i" = "When status is {.val done}, download with {.run gfwr::gfw_bulk_report_download(\"{resp_df$id[[1]]}\")}."
+  ))
 
   return(resp_df)
 }

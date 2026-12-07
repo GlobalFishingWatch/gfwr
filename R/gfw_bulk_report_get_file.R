@@ -12,7 +12,8 @@
 #' @param data_dir Optional. Character. Directory where downloaded files should be stored.
 #' Defaults to `GFW_DATA_DIR` or a package-specific cache directory.
 #'
-#' @param overwrite Logical. If `TRUE`, existing downloaded file will be replaced.
+#' @param overwrite Logical. If `TRUE`, an existing downloaded file is replaced.
+#' If FALSE, an existing file is reused. Defaults to FALSE.
 #'
 #' @param print_request Boolean. Whether to print the request, for debugging
 #' purposes. When contacting the GFW team it will be useful to send this string.

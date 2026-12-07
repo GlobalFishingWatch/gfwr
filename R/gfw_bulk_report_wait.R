@@ -92,11 +92,23 @@
 #'
 #' @noRd
 gfw_bulk_report_wait <- function(id = NULL,
-                                     max_runtime = 3600L,
-                                     initial_delay = 5L,
-                                     max_delay = 300L,
-                                     key = gfw_auth(),
-                                     print_request = FALSE) {
+                                 max_runtime = 3600L,
+                                 initial_delay = 5L,
+                                 max_delay = 300L,
+                                 key = gfw_auth(),
+                                 print_request = FALSE) {
+  ## Validate report id -------------------------------------------------------
+  if (!rlang::is_string(id) || !nzchar(id)) {
+    cli::cli_abort("`id` is required and must be a non-empty character string.")
+  }
+  ## Validate timing arguments ------------------------------------------------
+  for (arg in c("max_runtime", "initial_delay", "max_delay")) {
+    val <- get(arg)
+    if (!rlang::is_integerish(val, n = 1, finite = TRUE) || val <= 0) {
+      cli::cli_abort("{.arg {arg}} must be a positive integer value (seconds).")
+    }
+  }
+
   start_time <- Sys.time()
   delay <- initial_delay
 
@@ -108,8 +120,14 @@ gfw_bulk_report_wait <- function(id = NULL,
     }
 
     # Retrieve previously created bulk report metadata and status
-    bulk_report <- gfw_bulk_report_by_id(id = id, key = key, print_request = print_request)
+    bulk_report <- gfw_bulk_report_by_id(id = id,
+                                         key = key,
+                                         print_request = print_request)
     status <- bulk_report$status[[1]]
+
+    if (!rlang::is_string(status)) {
+      cli::cli_abort("Bulk report {.val {id}} returned no valid status.")
+    }
 
     if (status %in% c("done", "failed")) {
       return(bulk_report)

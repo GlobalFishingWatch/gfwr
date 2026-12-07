@@ -46,14 +46,27 @@ accepts up to six insight types:
   - `"VESSEL-IDENTITY-IUU-VESSEL-LIST"` — RFMO IUU vessel list status
   - `"VESSEL-IDENTITY-FLAG-CHANGES"` — flag state changes over time
   - `"VESSEL-IDENTITY-MOU-LIST"` — Paris/Tokyo MOU black and grey list status
+  - `"LONGLINE-SETS"` - Longline set events, to check nightsetting as a bycatch
+  mitigation measure
 
-Insights `"VESSEL-IDENTITY-IUU-VESSEL-LIST"`, `"VESSEL-IDENTITY-FLAG-CHANGES"` 
+  Insights `"VESSEL-IDENTITY-IUU-VESSEL-LIST"`, `"VESSEL-IDENTITY-FLAG-CHANGES"` 
 and `"VESSEL-IDENTITY-MOU-LIST"` are not publicly available. Please reach out to
 apis@globalfishingwatch.org in case you want access to them.
 
-An accompanying vignette has been added to the package website.
+  An accompanying vignette has been added to the package website.
+ See the [Insights API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights) documentation for more details
 
-See the [Insights API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights) documentation for more details
+- __[Bulk Download API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#create-a-bulk-report)__ Implements downloading reports from the Bulk Donwload API endpoint,
+giving access to the fixed infrastructure data derived from Sentinel-1 and Sentinel-2.
+
+  - `gfw_bulk_report_create()`: create a report based on specified filters 
+      and spatial parameters, and returns its ID
+  - `gfw_bulk_report_get_all()`: fetch all reports created previously
+  - `gfw_bulk_report_by_id()`: fetch a specific report by its ID
+  - `gfw_bulk_report_download()`: Asynchronously download the requested report. 
+  This frees the session until the report is ready, but the `"wait"` parameter 
+  allows the user to run the function and wait until the report is done. 
+
 
 
 ## Bug fixes

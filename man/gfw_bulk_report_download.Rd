@@ -7,7 +7,7 @@
 gfw_bulk_report_download(
   id,
   files = c("DATA", "README", "GEOM"),
-  data_dir = NULL,
+  data_dir = ".",
   overwrite = FALSE,
   wait = FALSE,
   max_runtime = 3600L,
@@ -97,7 +97,8 @@ official Global Fishing Watch API documentation:
 \dontrun{
 library(gfwr)
 
-# Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
+# Create a bulk report for SAR fixed infrastructure with oil structure
+filters in Argentina EEZ
 report_created <- gfw_bulk_report_create(
   name = "sar-fixed-infrastructure-gfwr-package-example-download-1",
   dataset = "public-fixed-infrastructure-data:latest",

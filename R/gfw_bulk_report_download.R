@@ -75,7 +75,8 @@
 #' \dontrun{
 #' library(gfwr)
 #'
-#' # Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
+#' # Create a bulk report for SAR fixed infrastructure with oil structure
+#' filters in Argentina EEZ
 #' report_created <- gfw_bulk_report_create(
 #'   name = "sar-fixed-infrastructure-gfwr-package-example-download-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",
@@ -117,13 +118,13 @@
 #' @export
 gfw_bulk_report_download <- function(id,
                                      files = c("DATA", "README", "GEOM"),
-                                     data_dir = NULL,
+                                     data_dir = ".",
                                      overwrite = FALSE,
                                      wait = FALSE,
                                      max_runtime = 3600L,
                                      key = gfw_auth(),
                                      print_request = FALSE) {
-  files <- rlang::arg_match(toupper(files), c("DATA", "README", "GEOM"), multiple = TRUE)
+  files <- rlang::arg_match(files, c("DATA", "README", "GEOM"), multiple = TRUE)
 
   report <- if (isTRUE(wait)) {
     gfw_bulk_report_wait(id, max_runtime = max_runtime, key = key, print_request = print_request)
@@ -144,8 +145,9 @@ gfw_bulk_report_download <- function(id,
   }
 
   paths <- purrr::map_chr(files, \(f) {
-    url <- gfw_bulk_report_url(id, file = f, key = key,
-                                                 print_request = print_request)$url[[1]]
+    url <- gfw_bulk_report_url(id, file = f,
+                               key = key,
+                               print_request = print_request)$url[[1]]
     gfw_bulk_report_get_file(url,
                              data_dir = data_dir,
                              overwrite = overwrite,

@@ -7,8 +7,9 @@
 gfw_bulk_report_by_id(id = NULL, key = gfw_auth(), print_request = FALSE)
 }
 \arguments{
-\item{id}{Required. Character. Unique identifier (ID) of the bulk report. Example:
-\code{"adbb9b62-5c08-4142-82e0-b2b575f3e058"}.}
+\item{id}{Required. Character. Unique identifier (ID) of the bulk report. Can
+be retrieved either in the output of \code{\link[=gfw_bulk_report_create]{gfw_bulk_report_create()}} or by
+executing \code{\link[=gfw_bulk_report_get_all]{gfw_bulk_report_get_all()}}.}
 
 \item{key}{Character. API token. Defaults to \code{\link[=gfw_auth]{gfw_auth()}}.}
 

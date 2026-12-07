@@ -19,8 +19,9 @@
 #' official Global Fishing Watch API documentation:
 #' - https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
 #'
-#' @param id Required. Character. Unique identifier (ID) of the bulk report. Example:
-#' `"adbb9b62-5c08-4142-82e0-b2b575f3e058"`.
+#' @param id Required. Character. Unique identifier (ID) of the bulk report. Can
+#' be retrieved either in the output of [gfw_bulk_report_create()] or by
+#' executing [gfw_bulk_report_get_all()].
 #'
 #' @param key Character. API token. Defaults to [gfw_auth()].
 #'
@@ -71,8 +72,8 @@
 #'
 #' @export
 gfw_bulk_report_by_id <- function(id = NULL,
-                                      key = gfw_auth(),
-                                      print_request = FALSE) {
+                                  key = gfw_auth(),
+                                  print_request = FALSE) {
   ## Validate report id -------------------------------------------------------
   if (!rlang::is_string(id) || !nzchar(id)) {
     cli::cli_abort("`id` is required and must be a non-empty character string.")
