@@ -53,30 +53,37 @@
 #' library(gfwr)
 #' # using region codes
 #' code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
+#' # With grouping and `spatial_aggregation = NULL` or `FALSE`: Lat and Lon
 #' gfw_ais_fishing_hours(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
-#'            group_by = "FLAG",
+#'            #group_by = "FLAG",
+#'            spatial_aggregation = TRUE,
 #'            start_date = "2021-01-01",
 #'            end_date = "2022-01-01",
 #'            region = code_eez$id,
 #'            region_source = "EEZ",
 #'            print_request = TRUE)
+#' # With spatial_aggregation = TRUE, no lat lon columns:
+#' gfw_ais_fishing_hours(spatial_resolution = "LOW",
+#'            temporal_resolution = "YEARLY",
+#'            group_by = "FLAG",
+#'            spatial_aggregation = TRUE,
+#'            start_date = "2021-01-01",
+#'            end_date = "2022-01-01",
+#'            region = code_eez$id,
+#'            region_source = "EEZ",
+#'            print_request = TRUE)
+#'  # If group_by = 'SSVID' or 'MMSI', spatial_aggregation needs to be TRUE,
+#'  # otherwise will fail with error 404 Not Found.
 #' code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 #' gfw_ais_fishing_hours(spatial_resolution = "LOW",
 #'            temporal_resolution = "MONTHLY",
-#'            group_by = "FLAG",
+#'            group_by = "MMSI",
+#'            spatial_aggregation = TRUE,
 #'            start_date = "2022-01-01",
 #'            end_date = "2023-01-01",
 #'            region = code_mpa$id[3],
 #'            region_source = "MPA")
-#' code_rfmo <- gfw_region_id(region = "IATTC", region_source = "RFMO")
-#' gfw_ais_fishing_hours(spatial_resolution = "LOW",
-#'            temporal_resolution = "MONTHLY",
-#'            spatial_aggregation = TRUE,
-#'            start_date = "2022-01-01",
-#'            end_date = "2023-01-01",
-#'            region = code_rfmo$id[1],
-#'            region_source = "RFMO")
 #' #using a sf from disk /loading a test sf object
 #' data(gfw_test_shape)
 #' gfw_ais_fishing_hours(spatial_resolution = "LOW",
@@ -93,7 +100,7 @@ gfw_ais_fishing_hours <- function(spatial_resolution = NULL,
                                   end_date = NULL,
                                   region_source = NULL,
                                   region = NULL,
-                                  group_by = "VESSEL_ID",
+                                  group_by = NULL,
                                   spatial_aggregation = NULL,
                                   filter_by = NULL,
                                   key = gfw_auth(),

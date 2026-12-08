@@ -114,7 +114,7 @@
         {
           "type": "integer",
           "attributes": {},
-          "value": [285]
+          "value": [286]
         },
         {
           "type": "integer",
@@ -149,22 +149,22 @@
             {
               "type": "character",
               "attributes": {},
-              "value": ["ASM", "SHN", "COK"]
+              "value": ["ABW", "AGO", "AIA"]
             },
             {
               "type": "character",
               "attributes": {},
-              "value": ["American Samoa", "Ascension", "Cook Islands"]
+              "value": ["Aruba", "Angola", "Anguilla"]
             },
             {
               "type": "double",
               "attributes": {},
-              "value": [8444, 8379, 8446]
+              "value": [26519, 8478, 8412]
             },
             {
               "type": "character",
               "attributes": {},
-              "value": ["United States Exclusive Economic Zone (American Samoa)", "British Exclusive Economic Zone (Ascension)", "New Zealand Exclusive Economic Zone (Cook Islands)"]
+              "value": ["Dutch Exclusive Economic Zone (Aruba)", "Angolan Exclusive Economic Zone", "British Exclusive Economic Zone (Anguilla)"]
             },
             {
               "type": "character",

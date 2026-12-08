@@ -47,7 +47,7 @@
 <div class="section level4">
 <h4 id="group-by--mmsi-and-group-by--vessel_id-and-new-spatial-aggregation-parameter-4-0">
 <code>group-by = MMSI</code> and <code>group-by = VESSEL_ID</code> and new <code>spatial-aggregation</code> parameter<a class="anchor" aria-label="anchor" href="#group-by--mmsi-and-group-by--vessel_id-and-new-spatial-aggregation-parameter-4-0"></a></h4>
-<ul><li><p>Due to infrastructure constraints and an upstream data dependency issue, we have paused the following specific query parameters: <code>group-by = MMSI</code> and <code>group-by = VESSEL_ID</code> when <code>spatial-aggregation=false</code> in <code><a href="../reference/gfw_ais_presence.html">gfw_ais_presence()</a></code>, <code><a href="../reference/gfw_ais_fishing_hours.html">gfw_ais_fishing_hours()</a></code> and <code>gfw_sar_detections()</code>.</p></li>
+<ul><li><p>Due to infrastructure constraints and an upstream data dependency issue, we have paused the following specific query parameters: <code>group-by = MMSI</code> and <code>group-by = VESSEL_ID</code> when <code>spatial-aggregation=false</code> in <code><a href="../reference/gfw_ais_presence.html">gfw_ais_presence()</a></code>, <code><a href="../reference/gfw_ais_fishing_hours.html">gfw_ais_fishing_hours()</a></code> and <code><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections()</a></code>.</p></li>
 <li><p>The API parameter <code>spatial-aggregation</code> was not previously exposed in the package, and its default is <code>false</code>, so requests in previous versions of the package will fail.</p></li>
 <li><p>This version has been updated to implement <code>spatial_aggregation</code> and reflect these changes. The main effect of this change is that <strong>4Wings requests grouped by <code>MMSI</code> and <code>VESSEL_ID</code> require <code>spatial_agreggation = TRUE</code>, and these results will no longer have <code>lat</code> and <code>lon</code> columns</strong>. Only requests grouped by other parameters (<code>FLAG</code>, <code>GEARTYPE</code>, <code>FLAGANDGEARTYPE</code>) will have spatialized results.</p></li>
 </ul></div>
@@ -76,11 +76,23 @@
 <code>"VESSEL-IDENTITY-FLAG-CHANGES"</code> — flag state changes over time</li>
 <li>
 <code>"VESSEL-IDENTITY-MOU-LIST"</code> — Paris/Tokyo MOU black and grey list status</li>
-</ul></li>
+<li>
+<code>"LONGLINE-SETS"</code> - Longline set events, to check nightsetting as a bycatch mitigation measure</li>
 </ul><p>Insights <code>"VESSEL-IDENTITY-IUU-VESSEL-LIST"</code>, <code>"VESSEL-IDENTITY-FLAG-CHANGES"</code> and <code>"VESSEL-IDENTITY-MOU-LIST"</code> are not publicly available. Please reach out to <a href="mailto:apis@globalfishingwatch.org" class="email">apis@globalfishingwatch.org</a> in case you want access to them.</p>
-<p>An accompanying vignette has been added to the package website.</p>
-<p>See the <a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights" class="external-link">Insights API</a> documentation for more details</p>
-</div>
+<p>An accompanying vignette has been added to the package website. See the <a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights" class="external-link">Insights API</a> documentation for more details</p>
+</li>
+<li>
+<p><strong><a href="https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#create-a-bulk-report" class="external-link">Bulk Download API</a></strong> Implements downloading reports from the Bulk Donwload API endpoint, giving access to the fixed infrastructure data derived from Sentinel-1 and Sentinel-2.</p>
+<ul><li>
+<code><a href="../reference/gfw_bulk_report_create.html">gfw_bulk_report_create()</a></code>: create a report based on specified filters and spatial parameters, and returns its ID</li>
+<li>
+<code><a href="../reference/gfw_bulk_report_get_all.html">gfw_bulk_report_get_all()</a></code>: fetch all reports created previously</li>
+<li>
+<code><a href="../reference/gfw_bulk_report_by_id.html">gfw_bulk_report_by_id()</a></code>: fetch a specific report by its ID</li>
+<li>
+<code><a href="../reference/gfw_bulk_report_download.html">gfw_bulk_report_download()</a></code>: Asynchronously download the requested report. This frees the session until the report is ready, but the <code>"wait"</code> parameter allows the user to run the function and wait until the report is done.</li>
+</ul></li>
+</ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-4-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-4-0"></a></h3>
 <ul><li>
@@ -92,7 +104,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="improvements-4-0">Improvements<a class="anchor" aria-label="anchor" href="#improvements-4-0"></a></h3>
-<ul><li><p><strong>Documentation</strong> — all endpoint functions (<code>gfw_4wings()</code>, <code><a href="../reference/gfw_ais_fishing_hours.html">gfw_ais_fishing_hours()</a></code>, <code><a href="../reference/gfw_ais_presence.html">gfw_ais_presence()</a></code>, <code><a href="../reference/gfw_event.html">gfw_event()</a></code>, <code><a href="../reference/gfw_event_stats.html">gfw_event_stats()</a></code>, <code><a href="../reference/gfw_last_report.html">gfw_last_report()</a></code>, <code><a href="../reference/gfw_region_id.html">gfw_region_id()</a></code>, <code><a href="../reference/gfw_regions.html">gfw_regions()</a></code>, <code><a href="../reference/gfw_sar_vessel_detections.html">gfw_sar_vessel_detections()</a></code>, <code><a href="../reference/gfw_vessel_info.html">gfw_vessel_info()</a></code>) now have a <code>Details</code> section linking to the relevant GFW API documentation page and data-caveats reference. Vignettes were similarly updated with <code>Note</code> sections pointing to datasets, data caveats, and terms of use. This applies to all four vignettes: fishing activity maps, vessel presence, vessel identity, and SAR vessel detections.</p></li>
+<ul><li><p><strong>Update to raw data from Marine Regions</strong> - Information about the <a href="Antarctic%20200%20NM%20zone%20beyond%20the%20coastline%20https://www.marineregions.org/gazetteer.php?p=details&amp;id=8489" class="external-link">Antarctic 200 NM zone beyond the coastline</a> (iso code: ATA, Marine Regions id: 8489 and Polygon Type: 200NM beyond the coastline) was included in <code>gfw_marine_regions</code> and is now available when using <code><a href="../reference/gfw_regions.html">gfw_regions()</a></code> and <code><a href="../reference/gfw_region_id.html">gfw_region_id()</a></code>. This polygon was present in Marine Regions v11, but is no longer present in Marine Regions v12, but users have requested its inclusion due to the importance of this region. This is the only added polygon from Marine Regions v12 and the addition was done using package <a href="https://docs.ropensci.org/mregions2/" class="external-link"><code>mregions2</code></a></p></li>
+<li><p><strong>Documentation</strong> — all endpoint functions now have a <code>Details</code> section linking to the relevant GFW API documentation page and data-caveats reference. Vignettes were similarly updated with <code>Note</code> sections pointing to datasets, data caveats, and terms of use.</p></li>
 <li><p><strong><code><a href="../reference/gfw_vessel_info.html">gfw_vessel_info()</a></code></strong> — vessel name searches now explicitly note that fuzzy matching is used to account for spelling variation. <code>ids</code> parameter clarified to accept a vector of one or more <code>vesselId</code>s.</p></li>
 <li><p><strong>Error handling</strong> — <code><a href="../reference/parse_response_error.html">parse_response_error()</a></code> now handles both structured API error objects (with <code>title</code>/<code>detail</code> fields) and plain character error messages, and includes the API <code>transaction-id</code> in parsed error responses to aid support requests.</p></li>
 </ul></div>

@@ -10,7 +10,7 @@ additions and corrections.
 - Due to infrastructure constraints and an upstream data dependency issue, we 
 have paused the following specific query parameters: `group-by = MMSI` and 
 `group-by = VESSEL_ID` when `spatial-aggregation=false` in `gfw_ais_presence()`,
- `gfw_ais_fishing_hours()` and `gfw_sar_detections()`.
+ `gfw_ais_fishing_hours()` and `gfw_sar_vessel_detections()`.
 
 - The API parameter `spatial-aggregation` was not previously exposed in the 
 package, and its default is `false`, so requests in previous versions of the 
@@ -67,8 +67,6 @@ giving access to the fixed infrastructure data derived from Sentinel-1 and Senti
   This frees the session until the report is ready, but the `"wait"` parameter 
   allows the user to run the function and wait until the report is done. 
 
-
-
 ## Bug fixes
 
 - **`gfw_vessel_info()`** 
@@ -85,14 +83,20 @@ giving access to the fixed infrastructure data derived from Sentinel-1 and Senti
 
 ## Improvements
 
-- **Documentation** — all endpoint functions (`gfw_4wings()`, 
-`gfw_ais_fishing_hours()`, `gfw_ais_presence()`, `gfw_event()`, 
-`gfw_event_stats()`, `gfw_last_report()`, `gfw_region_id()`, `gfw_regions()`,
-`gfw_sar_vessel_detections()`, `gfw_vessel_info()`) now have a `Details` section
+- **Update to raw data from Marine Regions** - Information about the [Antarctic
+200 NM zone beyond the coastline](Antarctic
+200 NM zone beyond the coastline https://www.marineregions.org/gazetteer.php?p=details&id=8489)
+(iso code: ATA, Marine Regions id: 8489 and Polygon Type: 200NM beyond the coastline) was included in 
+`gfw_marine_regions` and is now available when using `gfw_regions()` and 
+`gfw_region_id()`. This polygon was present in Marine Regions v11, but is no 
+longer present in Marine Regions v12, but users have requested its inclusion due
+to the importance of this region. This is the only added polygon from Marine 
+Regions v12 and the addition was done using package [`mregions2`](https://docs.ropensci.org/mregions2/)
+
+- **Documentation** — all endpoint functions now have a `Details` section
 linking to the relevant GFW API documentation page and data-caveats reference. 
 Vignettes were similarly updated with `Note` sections pointing to datasets, data
-caveats, and terms of use. This applies to all four vignettes: fishing activity 
-maps, vessel presence, vessel identity, and SAR vessel detections.
+caveats, and terms of use.
 
 - **`gfw_vessel_info()`** — vessel name searches now explicitly note that fuzzy 
 matching is used to account for spelling variation. `ids` parameter clarified to

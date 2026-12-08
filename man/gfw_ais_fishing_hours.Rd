@@ -11,7 +11,7 @@ gfw_ais_fishing_hours(
   end_date = NULL,
   region_source = NULL,
   region = NULL,
-  group_by = "VESSEL_ID",
+  group_by = NULL,
   spatial_aggregation = NULL,
   filter_by = NULL,
   key = gfw_auth(),

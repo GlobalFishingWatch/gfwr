@@ -5,14 +5,14 @@
 \alias{gfw_marine_regions}
 \title{Simplified Marine Regions v12 dataset (previously \code{marine_regions})}
 \format{
-A tibble with 285 rows and 5 columns
+A tibble with 286 rows and 5 columns
 \describe{
 \item{\code{iso}}{ISO Code derived from the different ISO code columns in the Maritime Boundaries Geodatabase v12}
 \item{\code{name}}{Territory name derived from the different Name and Geoname columns in the Maritime Boundaries Geodatabase v12}
 \item{\code{MRGID}}{Original numeric id for EEZs from the Marine Boundaries Geodatabase v12. This numeric code should be used in the \code{region} argument when using functions
 \code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}}, \code{\link[=gfw_ais_presence]{gfw_ais_presence()}}, and \code{\link[=gfw_sar_vessel_detections]{gfw_sar_vessel_detections()}} and \code{\link[=gfw_event]{gfw_event()}}, when \code{region_source = "EEZ"}.}
 \item{\code{GEONAME}}{Original GEONAME field from the Maritime Boundaries Geodatabase v12}
-\item{\code{POL_TYPE}}{Original POLygon TYPE from the Maritime Boundaries Geodatabase v12. Possible value are "200NM", "Overlapping claim" and "Joint regime"}
+\item{\code{POL_TYPE}}{Original POLygon TYPE from the Maritime Boundaries Geodatabase v12. Possible values are "200NM", "Overlapping claim" and "Joint regime"}
 }
 }
 \source{
@@ -28,7 +28,8 @@ extract numeric EEZ codes (\code{MRGID})
 }
 \details{
 The main source data for EEZ shapefiles and information across Global Fishing
-Watch's data and platforms is Marine Regions v12.
+Watch's data and platforms is Marine Regions v12, with a single exception,
+the Antartica (MRGID) whic has been added from Marine Regions v11.
 
 The main variable of interest of this dataset is \code{MRGID}, the unique
 identifier for each one of the polygons comprising Marine Regions. \code{MRGID}
@@ -44,8 +45,8 @@ sovereignty over the territory (\code{ISO_SOV1}) or the territories that operate
 Joint regime areas, or claim Overlapping claims areas (\code{ISO_SOV1}, \code{ISO_SOV2},
 \code{ISO_SOV3}).
 
-The table \code{gfw_marine_regions} unifies all these ISO markers into a single column without
-modifying the original data, in a reproducible way.
+The table \code{gfw_marine_regions} unifies all these ISO markers into a single
+column without modifying the original data, in a reproducible way.
 \itemize{
 \item Joint regime and overlapping claims with no ISO receive an \code{NA}: \code{iso = NA}
 \item Territories within the 200NM with an ISO receive it: \code{iso = ISO_TER1}
@@ -62,8 +63,15 @@ names and \code{GEONAME} columns present in the original dataset.
 }
 
 The code implementing this synthesis can be found in the \code{data-raw/marine_regions.R} file.
+
+An update for \verb{gfwr v4.0.0} is that the polygon corresponding to Antarctica
+has been added,  \code{iso: 8489},  \code{MRGID: 8489}, \code{GEONAME: "Antarctic 200 NM zone beyond the coastline"} and \verb{POL_TYPE: 200NM}.
+This polygon is present in MarineRegions v11 but is no longer present in
+MarineRegions v12.
 }
 \references{
 Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Available online at https://www.marineregions.org/. https://doi.org/10.14284/632
+
+About the Antarctica 200NM polygon: https://www.marineregions.org/gazetteer.php?p=details&id=8489
 }
 \keyword{datasets}

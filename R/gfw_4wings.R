@@ -65,7 +65,7 @@ gfw_4wings <- function(api_endpoint = "AIS",
                        end_date = "2023-12-31",
                        region_source = NULL,
                        region = NULL,
-                       group_by = "VESSEL_ID",
+                       group_by = NULL,
                        spatial_aggregation = NULL,
                        filter_by = NULL,
                        key = gfw_auth(),
@@ -82,8 +82,6 @@ gfw_4wings <- function(api_endpoint = "AIS",
   if (data == "AISpres") dataset_type = "raster-pres"
   if (data == "SAR") dataset_type = "sar-presence"
   if (data == "SENTINEL2") dataset_type = "sentinel-2"
-  if (data == "INFRA") dataset_type = "public-fixed-infrastructure-filtered"
-  #if (data == "SARinfra") dataset_type = "sar-infra"
 
   # Endpoint
   endpoint <- gfw_endpoint(

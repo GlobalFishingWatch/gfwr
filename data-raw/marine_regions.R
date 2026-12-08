@@ -7,6 +7,27 @@
 
 library(dplyr)
 library(sf)
+
+##########
+##### update in gfwr 4.0: fetch Antarctica, no longer in v12 MRGID 8489 but
+# present in MR v 11 https://www.marineregions.org/gazetteer.php?p=details&id=8489
+# using the official MR package developed by VLIZ in collaboration with rOpenSci.
+#More information: https://docs.ropensci.org/mregions2/
+#####
+
+library(mregions2)
+ata <- gaz_search(8489) |>
+  mutate(iso = "ATA",
+         name = "Antarctica",
+         POL_TYPE = '200NM') |>
+  rename(GEONAME = preferredGazetteerName) |>
+  select(iso,
+         name,
+         MRGID,
+         GEONAME,
+         POL_TYPE)
+###########
+
 # raw marine regions data
 eeza <- sf::read_sf("./data-raw/World_EEZ_v12_20231025_gpkg/eez_v12.gpkg")
 mr <- eeza %>% sf::st_drop_geometry()
@@ -37,5 +58,8 @@ mr_name_iso <- mr_name %>% mutate(iso = case_when(
 
 gfw_marine_regions <- mr_name_iso %>%
   select(iso, name, MRGID, GEONAME, POL_TYPE)
+
+#bind_rows w ATA----
+gfw_marine_regions <- gfw_marine_regions |> bind_rows(ata) |> arrange(iso)
 
 usethis::use_data(gfw_marine_regions, overwrite = TRUE)
