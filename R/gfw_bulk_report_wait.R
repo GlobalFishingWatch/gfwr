@@ -63,10 +63,8 @@
 #'   name = "sar-vessel-detection-gfwr-package-example-poll-wait-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
-#'   region = list(
-#'     dataset = "public-eez-areas",
-#'     id = "8466"
-#'   ),
+#'   region_source = "EEZ",
+#'   region = 8466,
 #'   filters = c(
 #'     "label = 'oil'",
 #'     "structure_start_date between '2020-01-01' and '2025-01-01'"

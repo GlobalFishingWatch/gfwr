@@ -93,287 +93,100 @@ test_that("gfw_bulk_report_create: invalid format triggers error", {
   })
 })
 
-## Validate region ------------------------------------------------------------
+## Validate region_source and region ----------------------------------------
 
-test_that("gfw_bulk_report_create: invalid region type triggers error", {
+test_that("gfw_bulk_report_create: region_source and region must go together", {
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = "INVALID-REGION"
-      ),
-      regexp = "`region` must be a list"
-    )
+    expect_snapshot(error = TRUE, {
+      gfw_bulk_report_create(name = "test", region_source = "EEZ")
+      gfw_bulk_report_create(name = "test", region = 8466)
+    })
   })
 })
 
-test_that("gfw_bulk_report_create: invalid region$dataset triggers error", {
+test_that("gfw_bulk_report_create: invalid region_source triggers error", {
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = NULL,
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = NA,
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = NA_character_,
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = " ",
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "INVALID-REGION-DATASET",
-          id = "8466"
-        )
-      ),
-      regexp = "`region\\$dataset` must be one of"
-    )
+    expect_snapshot(error = TRUE, {
+      gfw_bulk_report_create(name = "test", region_source = "OCEAN", region = 1)
+      gfw_bulk_report_create(name = "test", region_source = c("EEZ", "MPA"), region = 1)
+    })
   })
 })
 
-test_that("gfw_bulk_report_create: invalid region$id triggers error", {
+test_that("gfw_bulk_report_create: invalid region id triggers error", {
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "public-eez-areas"
-        )
-      ),
-      regexp = "`region\\$id` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "public-eez-areas",
-          id = NULL
-        )
-      ),
-      regexp = "`region\\$id` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "public-eez-areas",
-          id = NA
-        )
-      ),
-      regexp = "`region\\$id` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "public-eez-areas",
-          id = NA_character_
-        )
-      ),
-      regexp = "`region\\$id` is required"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        region = list(
-          dataset = "public-eez-areas",
-          id = " "
-        )
-      ),
-      regexp = "`region\\$id` is required"
-    )
+    expect_snapshot(error = TRUE, {
+      gfw_bulk_report_create(name = "test", region_source = "EEZ", region = c(1, 2))
+      gfw_bulk_report_create(name = "test", region_source = "MPA", region = NA)
+      gfw_bulk_report_create(name = "test", region_source = "RFMO", region = "")
+      gfw_bulk_report_create(name = "test", region_source = "EEZ", region = list(id = 1))
+    })
   })
 })
 
-## Validate geojson -----------------------------------------------------------
-
-test_that("gfw_bulk_report_create: invalid gejson type triggers error", {
+test_that("gfw_bulk_report_create: sf region needs USER_SHAPEFILE", {
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = 12345
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
+    expect_snapshot(error = TRUE, {
+      gfw_bulk_report_create(name = "test", region_source = "EEZ", region = gfw_test_shape)
+    })
   })
 })
 
-test_that("gfw_bulk_report_create: invalid geojson string triggers error", {
+test_that("gfw_bulk_report_create: invalid USER_SHAPEFILE region triggers error", {
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = "INVALID-GEOJSON-JSON-STRING"
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = "{'type': 'Polygon'}"
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = "{'type': 'Polygon', 'coordinates': null}"
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
+    expect_snapshot(error = TRUE, {
+      gfw_bulk_report_create(name = "test", region_source = "USER_SHAPEFILE", region = 12345)
+      gfw_bulk_report_create(name = "test", region_source = "USER_SHAPEFILE", region = "not-json")
+      gfw_bulk_report_create(name = "test", region_source = "USER_SHAPEFILE", region = list(type = "Polygon"))
+      gfw_bulk_report_create(name = "test", region_source = "USER_SHAPEFILE", region = sf::st_polygon())
+      gfw_bulk_report_create(name = "test", region_source = "USER_SHAPEFILE", region = sf::st_point(c(0, 0)))
+    })
   })
 })
 
-test_that("gfw_bulk_report_create: invalid geojson list triggers error", {
+## Request body ---------------------------------------------------------------
+
+capture_bulk_body <- function(...) {
+  body <- NULL
+  mocked_resp <- function(req) {
+    body <<- req$body$data
+    httr2::response_json(
+      body = with_gfw_json_fixture("bulk_downloads/bulk_report_item.json")
+    )
+  }
   with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = list()
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = list(type = "Polygon")
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = list(type = "Polygon", coordinates = NULL)
-      ),
-      regexp = "`geojson` could not be parsed"
-    )
+    httr2::with_mocked_responses(mocked_resp, {
+      suppressMessages(gfw_bulk_report_create(name = "test", ...))
+    })
   })
+  body
+}
+
+test_that("gfw_bulk_report_create: EEZ, MPA and RFMO map to region datasets", {
+  expect_equal(
+    capture_bulk_body(region_source = "EEZ", region = 8466)$region,
+    list(dataset = "public-eez-areas", id = "8466")
+  )
+  expect_equal(
+    capture_bulk_body(region_source = "mpa", region = "555635930")$region,
+    list(dataset = "public-mpa-all", id = "555635930")
+  )
+  expect_equal(
+    capture_bulk_body(region_source = "RFMO", region = "ICCAT")$region,
+    list(dataset = "public-rfmo", id = "ICCAT")
+  )
+  expect_null(capture_bulk_body(region_source = "EEZ", region = 8466)$geojson)
 })
 
-test_that("gfw_bulk_report_create: invalid sf/sfc/sfg object triggers error", {
-  with_gfw_mocked_envvar({
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = sf::st_polygon()
-      ),
-      regexp = "`geojson` is not a valid"
-    )
+test_that("gfw_bulk_report_create: USER_SHAPEFILE sends geojson", {
+  body <- capture_bulk_body(region_source = "USER_SHAPEFILE", region = gfw_test_shape)
+  expect_null(body$region)
+  expect_in(body$geojson$type, c("Polygon", "MultiPolygon"))
+})
 
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = sf::st_sfc(sf::st_polygon(), crs = 4326)
-      ),
-      regexp = "`geojson` is not a valid"
-    )
-
-    expect_error(
-      gfw_bulk_report_create(
-        name = "test",
-        dataset = "public-fixed-infrastructure-data:latest",
-        format = "JSON",
-        geojson = sf::st_sf(geometry = sf::st_sfc(sf::st_polygon(), crs = 4326))
-      ),
-      regexp = "`geojson` is not a valid"
-    )
-  })
+test_that("gfw_bulk_report_create: no region sends no spatial filter", {
+  body <- capture_bulk_body()
+  expect_named(body, c("name", "dataset", "format"))
 })
 
 ## Validate filters -----------------------------------------------------------

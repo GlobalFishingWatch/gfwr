@@ -88,16 +88,14 @@ and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-
 \dontrun{
 library(gfwr)
 
-# Create a bulk report for SAR fixed infrastructure with oil structure
-# filters in Argentina EEZ
+# Create a bulk report for fixed infrastructure with oil structure
+# filters in the Argentinian EEZ
 report_created <- gfw_bulk_report_create(
   name = "sar-fixed-infrastructure-gfwr-package-example-download-1",
   dataset = "public-fixed-infrastructure-data:latest",
   format = "CSV",
-  region = list(
-    dataset = "public-eez-areas",
-    id = "8466"
-  ),
+  region_source = "EEZ",
+  region = 8466,
   filters = c(
     "label = 'oil'",
     "structure_start_date between '2020-01-01' and '2025-01-01'"
