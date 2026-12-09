@@ -21,15 +21,10 @@
 #' - A file download fails.
 #'
 #' @details
-#' For detailed information about the Bulk Download API endpoints, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id
-#' - https://globalfishingwatch.org/our-apis/documentation#download-bulk-report-url-file
-#' - https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-#'
-#' For more details on the bulk report data caveats, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
+#' For detailed information about the Bulk Download API, please
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)#'
 #'
 #' @param id Required. Character. Unique identifier (ID) of the bulk report, as
 #' returned by [gfw_bulk_report_create()]. Example:
@@ -76,7 +71,7 @@
 #' library(gfwr)
 #'
 #' # Create a bulk report for SAR fixed infrastructure with oil structure
-#' filters in Argentina EEZ
+#' # filters in Argentina EEZ
 #' report_created <- gfw_bulk_report_create(
 #'   name = "sar-fixed-infrastructure-gfwr-package-example-download-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",

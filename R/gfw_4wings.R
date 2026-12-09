@@ -37,8 +37,10 @@
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging
 #' purposes. When contacting the GFW team it will be useful to send this string.
-#' @param spatial_aggregation Whether outputs should be aggregated. Must be TRUE
-#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
+#' @param spatial_aggregation Whether outputs should be aggregated in space.
+#' Must be `TRUE` if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`. When
+#' `spatial_aggregation = FALSE`, results will return with a `Lat` and `Lon`
+#' column and when `spatial_aggregation = TRUE` results will not contain these columns.
 #'
 #' @noRd
 #'

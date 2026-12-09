@@ -42,8 +42,10 @@ YYYY-MM-DD format and excluding this date.}
 \code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or
 \code{"MMSI"} is chosen, \code{spatial_aggregation} must be set to \code{TRUE}.}
 
-\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
-if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
+\item{spatial_aggregation}{Whether outputs should be aggregated in space.
+Must be \code{TRUE} if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}. When
+\code{spatial_aggregation = FALSE}, results will return with a \code{Lat} and \code{Lon}
+column and when \code{spatial_aggregation = TRUE} results will not contain these columns.}
 
 \item{filter_by}{Fields to filter SAR vessel detections. See Details for
 possible options.}
@@ -75,16 +77,9 @@ Values: <= 0.1: "Likely non-fishing", >= 0.9: "Likely fishing", 0.1 - 0.9: "Othe
 }
 
 For detailed information about the 4Wings SAR vessel detections API, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections
-}
-
-For more details on the 4Wings SAR vessel detections API data caveats, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
-}
+refer to the official
+\href{https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections}{documentation}
+and \href{https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats}{Data Caveats}
 }
 \examples{
 \dontrun{

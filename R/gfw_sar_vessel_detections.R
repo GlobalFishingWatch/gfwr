@@ -16,8 +16,10 @@
 #' @param group_by Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
 #' `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`. If either `"VESSEL_ID"` or
 #' `"MMSI"` is chosen, `spatial_aggregation` must be set to `TRUE`.
-#' @param spatial_aggregation Whether outputs should be aggregated. Must be `TRUE`
-#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
+#' @param spatial_aggregation Whether outputs should be aggregated in space.
+#' Must be `TRUE` if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`. When
+#' `spatial_aggregation = FALSE`, results will return with a `Lat` and `Lon`
+#' column and when `spatial_aggregation = TRUE` results will not contain these columns.
 #' @param filter_by Fields to filter SAR vessel detections. See Details for
 #' possible options.
 #' @param key Character, API token. Defaults to [gfw_auth()].
@@ -55,12 +57,9 @@
 #' [Vessel types](https://globalfishingwatch.org/our-apis/documentation#vessel-types)
 #'
 #' For detailed information about the 4Wings SAR vessel detections API, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections
-#'
-#' For more details on the 4Wings SAR vessel detections API data caveats, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections)
+#' and [Data Caveats](https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats)
 #'
 #' @examples
 #' \dontrun{

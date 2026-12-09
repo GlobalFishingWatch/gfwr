@@ -1,7 +1,9 @@
 #' A sample shapefile (previously `test_shape`)
 #'
-#' An sf shapefile to show as an example of user-defined GeoJSON in [gfw_event()],
-#' [gfw_ais_fishing_hours()], [gfw_ais_presence()], and [gfw_sar_vessel_detections()]
+#' An sf shapefile to show as an example of user-defined GeoJSON in all functions
+#' accepting a region argument: [gfw_event()], [gfw_ais_fishing_hours()],
+#' [gfw_ais_presence()], [gfw_sar_vessel_detections()], [gfw_s2_vessel_detections()]
+#' and [gfw_bulk_report_create()]
 #'
 #' @format A shapefile with a single polygon.
 "gfw_test_shape"

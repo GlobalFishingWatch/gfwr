@@ -79,26 +79,17 @@ The function will throw an error if:
 }
 }
 \details{
-For detailed information about the Bulk Download API endpoints, please refer to the
-official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id
-\item https://globalfishingwatch.org/our-apis/documentation#download-bulk-report-url-file
-\item https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-}
-
-For more details on the bulk report data caveats, please refer to the
-official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
-}
+For detailed information about the Bulk Download API, please
+refer to the official
+\href{https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id}{documentation}
+and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats}{Fixed Infrastructure Data Caveats}#'
 }
 \examples{
 \dontrun{
 library(gfwr)
 
 # Create a bulk report for SAR fixed infrastructure with oil structure
-filters in Argentina EEZ
+# filters in Argentina EEZ
 report_created <- gfw_bulk_report_create(
   name = "sar-fixed-infrastructure-gfwr-package-example-download-1",
   dataset = "public-fixed-infrastructure-data:latest",

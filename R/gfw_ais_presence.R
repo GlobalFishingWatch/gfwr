@@ -23,8 +23,10 @@
 #' @param group_by Optional. Parameter to group by. Can be `"FLAG"`,
 #' `"VESSEL_ID"` or `"MMSI"`. If either `"VESSEL_ID"` or `"MMSI"` is chosen,
 #' spatial_aggregation must be set to `TRUE`.
-#' @param spatial_aggregation Whether outputs should be aggregated. Must be `TRUE`
-#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
+#' @param spatial_aggregation Whether outputs should be aggregated in space.
+#' Must be `TRUE` if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`. When
+#' `spatial_aggregation = FALSE`, results will return with a `Lat` and `Lon`
+#' column and when `spatial_aggregation = TRUE` results will not contain these columns.
 #' @param filter_by Fields to filter AIS-based vessel presence. Possible options
 #' are `flag`, `vessel_type`, `speed`. See Details for more information
 #'

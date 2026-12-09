@@ -1,8 +1,8 @@
 #'
-#' Base function to get status of last report generated
+#' Get status of last report generated
 #'
 #' @name gfw_last_report
-#' @param key Authorization token. Can be obtained with `gfw_auth()` function
+#' @param key Character, API token. Defaults to [gfw_auth()].
 #' @importFrom httr2 request
 #' @importFrom httr2 req_headers
 #' @importFrom httr2 req_error
@@ -16,24 +16,20 @@
 #' @export
 #'
 #' @description
-#' Function to check the status of the last API request sent with [gfw_ais_fishing_hours()].
+#' Function to check the status of the last API request sent by 4Wings API
+#' functions, [gfw_ais_fishing_hours()], [gfw_ais_presence()],
+#' [gfw_sar_vessel_detections()] and [gfw_s2_vessel_detections()]
 #'
 #' @details
 #' The [gfw_last_report()] function will tell you if the APIs are still
 #' processing your request and will download the results if the request has
 #' finished successfully. You will receive an error message if the request
 #' finished but resulted in an error or if it's been >30 minutes since the last
-#' report was generated using [gfw_ais_fishing_hours()].
+#' report was generated.
 #'
 #' For detailed information about the 4Wings last report generated API, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated
-#'
-#' For more details on the 4Wings last report generated API data caveats, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
-#' - https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
+#' refer to the official Global Fishing Watch API
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated)
 #'
 #' @examples
 #' \dontrun{

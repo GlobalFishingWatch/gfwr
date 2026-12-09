@@ -6,14 +6,10 @@
 #' (i.e., `"DATA"`, `"README"`, or `"GEOM"`) of the previously created bulk report.
 #'
 #' @details
-#' For detailed information about the Download bulk Report (URL File) API
-#' endpoint, please refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#download-bulk-report-url-file
-#' - https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-#'
-#' For more details on the Download bulk Report (URL File) data caveats, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
+#' For detailed information about the Bulk Download API, please
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)#'
 #'
 #' @param id Required. Character. Unique identifier (ID) of the bulk report. Example:
 #' `"adbb9b62-5c08-4142-82e0-b2b575f3e058"`.

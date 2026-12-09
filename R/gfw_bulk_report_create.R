@@ -3,6 +3,8 @@
 #' @description
 #' Generates a bulk report based on specified filters and spatial parameters
 #' (GeoJSON or predefined regions).
+#' This endpoint is currently available for [Fixed infrastructure detections from
+#' Sentinel-1 and Sentinel-2](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2),
 #'
 #' The function returns immediately after the bulk report is created, without
 #' waiting for it to be generated. Use the returned `id` to check its status
@@ -16,7 +18,7 @@
 #'
 #'
 #' @param name Required. Character. Human-readable name of the bulk report.
-#' @param dataset Required. Character. Dataset that will be used to create the bulk report.
+#' @param dataset Character. Dataset that will be used to create the bulk report.
 #' Defaults to `"public-fixed-infrastructure-data:latest"`.
 #' Allowed values: `"public-fixed-infrastructure-data:latest"`.
 #'
@@ -24,7 +26,7 @@
 #' Custom GeoJSON geometry to filter the bulk report. Defaults to `NULL`.
 #' Example: `list(type = "Polygon", coordinates = [...])`.
 #'
-#' @param format Required. Character. Bulk report result format. Defaults to `"CSV"`.
+#' @param format Character. Bulk report result format. Defaults to `"CSV"`.
 #' Allowed values: `"JSON"`, `"CSV"`.
 #'
 #' @param region Optional. List. Predefined region information to filter the bulk report.
@@ -57,14 +59,10 @@
 #'   \item{`fileSize`}{Size of the bulk report output file in bytes.}
 #' }
 #' @details
-#' For detailed information about the Create a Bulk Report API endpoint, please refer to the
-#' official
-#' Bulk Download API [documentation](https://globalfishingwatch.org/our-apis/documentation#create-a-bulk-report)
-#' and [Data Caveats](https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats)
-#' This endpoint is currently available for Fixed infrastructure detections from Sentinel-1 and
-#' Sentinel-2 [link](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2),
-#' the Bulk Download API will allow users to perform the download of data
-#' currently stored in our [Data Download Portal](https://globalfishingwatch.org/datasets-and-code/).
+#' For detailed information about the Bulk Download API, please
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)
 #'
 #' @export
 #' @examples
@@ -73,7 +71,7 @@
 #'
 #' # Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
 #' report_region <- gfw_bulk_report_create(
-#'   name = "sar-vessel-detection-gfwr-package-example-1",
+#'   name = "fixed_infrastructure-gfwr-package-example-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
 #'   region = list(
@@ -102,7 +100,7 @@
 #' )
 #'
 #' report_geojson <- gfw_bulk_report_create(
-#'   name = "sar-vessel-detection-gfwr-package-example-2",
+#'   name = "fixed_infrastructure-gfwr-package-example-2",
 #'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
 #'   geojson = geojson,

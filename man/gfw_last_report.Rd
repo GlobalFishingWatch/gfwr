@@ -2,36 +2,28 @@
 % Please edit documentation in R/gfw_last_report.R
 \name{gfw_last_report}
 \alias{gfw_last_report}
-\title{Base function to get status of last report generated}
+\title{Get status of last report generated}
 \usage{
 gfw_last_report(key = gfw_auth())
 }
 \arguments{
-\item{key}{Authorization token. Can be obtained with \code{gfw_auth()} function}
+\item{key}{Character, API token. Defaults to \code{\link[=gfw_auth]{gfw_auth()}}.}
 }
 \description{
-Function to check the status of the last API request sent with \code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}}.
+Function to check the status of the last API request sent by 4Wings API
+functions, \code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}}, \code{\link[=gfw_ais_presence]{gfw_ais_presence()}},
+\code{\link[=gfw_sar_vessel_detections]{gfw_sar_vessel_detections()}} and \code{\link[=gfw_s2_vessel_detections]{gfw_s2_vessel_detections()}}
 }
 \details{
 The \code{\link[=gfw_last_report]{gfw_last_report()}} function will tell you if the APIs are still
 processing your request and will download the results if the request has
 finished successfully. You will receive an error message if the request
 finished but resulted in an error or if it's been >30 minutes since the last
-report was generated using \code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}}.
+report was generated.
 
 For detailed information about the 4Wings last report generated API, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated
-}
-
-For more details on the 4Wings last report generated API data caveats, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#apparent-fishing-effort
-\item https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
-\item https://globalfishingwatch.org/our-apis/documentation#ais-vessel-presence-caveats
-}
+refer to the official Global Fishing Watch API
+\href{https://globalfishingwatch.org/our-apis/documentation#get-last-report-generated}{documentation}
 }
 \examples{
 \dontrun{

@@ -2,7 +2,7 @@
 % Please edit documentation in R/gfw_vessel_info.R
 \name{gfw_vessel_info}
 \alias{gfw_vessel_info}
-\title{Base function to get vessel information from API and convert response to tibble}
+\title{Get vessel information from API and convert response to tibble}
 \usage{
 gfw_vessel_info(
   query = NULL,
@@ -61,7 +61,7 @@ purposes. When contacting the GFW team it will be useful to send this string.}
 \item{...}{Other parameters, see API documentation.}
 }
 \description{
-Base function to get vessel information from API and convert response to tibble
+Get vessel information from API and convert response to tibble
 }
 \details{
 \itemize{

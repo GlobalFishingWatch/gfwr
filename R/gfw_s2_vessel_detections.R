@@ -1,11 +1,14 @@
-#' Retrieve vessel detections from Sentinel-2 and convert response to tibble
+#' Retrieve optical Sentinel-2 vessel detections and convert response to tibble
+#'
+#'
 #'
 #' @param spatial_resolution Raster spatial resolution. Can be `"LOW"` (0.1 degree)
 #'  or `"HIGH"` (0.01 degree).
 #' @param temporal_resolution Raster temporal resolution. Can be `"HOURLY"`,
 #' `"DAILY"`, `"MONTHLY"`, `"YEARLY"` or `"ENTIRE"`.
 #' @param start_date Required. Start of date range to search events, in
-#' YYYY-MM-DD format and including this date.
+#' YYYY-MM-DD format and including this date. Importantly, Sentinel-2 vessel
+#' detections are available since 2019-01-01.
 #' @param end_date Required. End of date range to search events, in
 #' YYYY-MM-DD format and excluding this date.
 #' @param region_source Required. Source of the region: `"EEZ"`, `"MPA"`,
@@ -17,10 +20,13 @@
 #' `"VESSEL_ID"`, `"FLAG"`, `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`.
 #' If either `"VESSEL_ID"` or `"MMSI"` is chosen, `spatial_aggregation` must be
 #' set to `TRUE`.
-#' @param spatial_aggregation Whether outputs should be aggregated. Must be `TRUE`
-#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
-#' @param filter_by Fields to filter Sentinel-2 vessel detections. See Details for
-#' possible options.
+#' @param spatial_aggregation Whether outputs should be aggregated in space.
+#' Must be `TRUE` if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`. When
+#' `spatial_aggregation = FALSE`, results will return with a `Lat` and `Lon`
+#' column and when `spatial_aggregation = TRUE` results will not contain these columns.
+#' @param filter_by Fields to filter Sentinel-2 vessel detections. Possible
+#' parameters are `flag`, `geartype`, `vessel_id`, `shiptype`, `matched`,
+#' `length`. See Details for usage.
 #' @param key Character, API token. Defaults to [gfw_auth()].
 #' @param print_request Boolean. Whether to print the request, for debugging
 #' purposes. When contacting the GFW team it will be useful to send this string.
@@ -43,25 +49,24 @@
 #' Possible filter options are:
 #' - `matched` – Whether detection matched with AIS data Example:
 #' `"matched='true'"` or `"matched='false'"`
-#' - flag – Vessel flag state (when matched with AIS). Example:
+#' - `flag` – Vessel flag state (when matched with AIS). Example:
 #' `"flag in ('ESP', 'USA')"`
 #' - `vessel_id` – Vessel identifier (when matched with AIS). See the identity
 #' vignette for details about Vessel ID.
 #' - `geartype` – Fishing gear type (when matched with AIS) → View
 #' [supported gear types](https://globalfishingwatch.org/our-apis/documentation#gear-types-supported).
 #'  Example: `"geartype in ('tuna_purse_seines', 'driftnets')"`
-#' - `neural_vessel_type` – AI classification based on neural network model.
-#' Values: <= 0.1: "Likely non-fishing", >= 0.9: "Likely fishing", 0.1 - 0.9: "Other/Unknown"
 #' - `shiptype` – Vessel type classification (when matched with AIS) → See
 #' [Vessel types](https://globalfishingwatch.org/our-apis/documentation#vessel-types)
+#' - `length` - Vessel length bins, in meters:
+#'   - `length = "<20"`
+#'   - `length = "20-60"`
+#'   - `length = "60-100"`
+#'   - `length = ">100"`
 #'
-#' For detailed information about the 4Wings SAR vessel detections API, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections
-#'
-#' For more details on the 4Wings SAR vessel detections API data caveats, please
-#' refer to the official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
+#' For detailed information about the Optical Sentinel 2 Vessel Detections
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation/docs/v3/4wings#optical-sentinel-2-vessel-detections)
+#' and [Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#optical-sentinel-2-vessel-detections-data-caveats)
 #'
 #' @examples
 #' \dontrun{
@@ -71,8 +76,8 @@
 #' gfw_s2_vessel_detections(spatial_resolution = "LOW",
 #'                          temporal_resolution = "YEARLY",
 #'                          group_by = "FLAG",
-#'                          start_date = "2021-01-01",
-#'                          end_date = "2022-01-01",
+#'                          start_date = "2019-01-01",
+#'                          end_date = "2020-01-01",
 #'                          region = code_eez$id,
 #'                          region_source = "EEZ",
 #'                          key = gfw_auth())
@@ -109,6 +114,7 @@ gfw_s2_vessel_detections <- function(spatial_resolution = NULL,
                                   filter_by = NULL,
                                   key = gfw_auth(),
                                   print_request = FALSE) {
+
 
    s2_detections <- gfw_4wings(api_endpoint = "SENTINEL2",
                              spatial_resolution = spatial_resolution,

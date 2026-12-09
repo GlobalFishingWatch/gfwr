@@ -3,7 +3,7 @@
 ^README\.Rmd$
 ^LICENSE\.md$
 CodeOfConduct.md
-Contributing.md
+CONTRIBUTING.md
 docs/
 pkgdown
 data-raw
@@ -12,7 +12,6 @@ data-raw
 ^gfwr.*\.tgz$
 ^data-raw$
 vignettes
-R/get_sar_infraes.R
 ^\.vscode$
 ^\.lintr$
 ^codecov\.yml$

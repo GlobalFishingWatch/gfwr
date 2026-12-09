@@ -42,8 +42,10 @@ YYYY-MM-DD format and \strong{excluding this date}.}
 \code{"VESSEL_ID"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or \code{"MMSI"} is chosen,
 spatial_aggregation must be set to \code{TRUE}.}
 
-\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
-if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
+\item{spatial_aggregation}{Whether outputs should be aggregated in space.
+Must be \code{TRUE} if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}. When
+\code{spatial_aggregation = FALSE}, results will return with a \code{Lat} and \code{Lon}
+column and when \code{spatial_aggregation = TRUE} results will not contain these columns.}
 
 \item{filter_by}{Fields to filter AIS-based vessel presence. Possible options
 are \code{flag}, \code{vessel_type}, \code{speed}. See Details for more information}

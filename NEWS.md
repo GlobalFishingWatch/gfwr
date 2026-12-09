@@ -1,11 +1,13 @@
-# gfwr 4.0
+# gfwr 4.0.0
 
 This is a major release of the package, with one key breaking change and many 
 additions and corrections.
 
-## Breaking change 
+## Breaking change
 
-### `group-by = MMSI` and `group-by = VESSEL_ID` and new `spatial-aggregation` parameter
+- `gfw_ais_presence()`, `gfw_ais_fishing_hours()`, `gfw_sar_vessel_detections()`
+and `gfw_s2_vessel_detections()` (all 4Wings API functions) have a new 
+`spatial-aggregation` parameter
 
 - Due to infrastructure constraints and an upstream data dependency issue, we 
 have paused the following specific query parameters: `group-by = MMSI` and 
@@ -56,21 +58,27 @@ apis@globalfishingwatch.org in case you want access to them.
   An accompanying vignette has been added to the package website.
  See the [Insights API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/insights) documentation for more details
 
-- __[Bulk Download API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#create-a-bulk-report)__ Implements downloading reports from the Bulk Donwload API endpoint,
+- __`gfw_bulk_report_xxx()`__ — __[Bulk Download API](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#create-a-bulk-report)__ Implements downloading reports from the Bulk Download API endpoint,
 giving access to the fixed infrastructure data derived from Sentinel-1 and Sentinel-2.
 
   - `gfw_bulk_report_create()`: create a report based on specified filters 
       and spatial parameters, and returns its ID
+  - `gfw_bulk_report_download()`: Download the requested report. 
+
+The two step process (`gfw_bulk_report_create()`, then 
+  `gfw_bulk_report_download()`) frees the session until the report is ready.
+  The `"wait"` parameter in `gfw_bulk_report_download()` allows the user to run
+  both functions in sequence and wait until the report is done if preferred.
+
+Two auxiliary functions help access reports ID if needed 
   - `gfw_bulk_report_get_all()`: fetch all reports created previously
   - `gfw_bulk_report_by_id()`: fetch a specific report by its ID
-  - `gfw_bulk_report_download()`: Asynchronously download the requested report. 
-  This frees the session until the report is ready, but the `"wait"` parameter 
-  allows the user to run the function and wait until the report is done. 
 
 ## Bug fixes
 
 - **`gfw_vessel_info()`** 
-    - `$matchCriteria` was implemented in `gfw_vessel_info()`. It was previously 
+
+  - `$matchCriteria` was implemented in `gfw_vessel_info()`. It was previously 
     missing from the function response this addition could break some workflows 
     that rely on the number of elements of the response. This slot adds key 
     information about the matching between AIS and registry information
@@ -80,15 +88,15 @@ giving access to the fixed infrastructure data derived from Sentinel-1 and Senti
     valid value is `"POTENTIAL_RELATED_SELF_REPORTED_INFO"`. Previously, 
     `includes` was not validated against `search_type` and could produce 
     silently incorrect API requests.
+  - `gfw_api_request()` internal fix of pagination loop
 
 ## Improvements
 
 - **Update to raw data from Marine Regions** - Information about the [Antarctic
-200 NM zone beyond the coastline](Antarctic
-200 NM zone beyond the coastline https://www.marineregions.org/gazetteer.php?p=details&id=8489)
+200 NM zone beyond the coastline](https://www.marineregions.org/gazetteer.php?p=details&id=8489)
 (iso code: ATA, Marine Regions id: 8489 and Polygon Type: 200NM beyond the coastline) was included in 
 `gfw_marine_regions` and is now available when using `gfw_regions()` and 
-`gfw_region_id()`. This polygon was present in Marine Regions v11, but is no 
+`gfw_region_id()`. This polygon was present in Marine Regions v11, and is no 
 longer present in Marine Regions v12, but users have requested its inclusion due
 to the importance of this region. This is the only added polygon from Marine 
 Regions v12 and the addition was done using package [`mregions2`](https://docs.ropensci.org/mregions2/)
@@ -102,14 +110,7 @@ caveats, and terms of use.
 matching is used to account for spelling variation. `ids` parameter clarified to
 accept a vector of one or more `vesselId`s.
 
-- **Error handling** — `parse_response_error()` now handles both structured API 
-error objects (with `title`/`detail` fields) and plain character error messages,
-and includes the API `transaction-id` in parsed error responses to aid support 
-requests.
-
-
-
-# gfwr 3.0
+# gfwr 3.0.0
 
 
 This is a major release of the package, with several changes and additions.

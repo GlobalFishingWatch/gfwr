@@ -2,7 +2,7 @@
 % Please edit documentation in R/gfw_s2_vessel_detections.R
 \name{gfw_s2_vessel_detections}
 \alias{gfw_s2_vessel_detections}
-\title{Retrieve vessel detections from Sentinel-2 and convert response to tibble}
+\title{Retrieve optical Sentinel-2 vessel detections and convert response to tibble}
 \usage{
 gfw_s2_vessel_detections(
   spatial_resolution = NULL,
@@ -26,7 +26,8 @@ or \code{"HIGH"} (0.01 degree).}
 \code{"DAILY"}, \code{"MONTHLY"}, \code{"YEARLY"} or \code{"ENTIRE"}.}
 
 \item{start_date}{Required. Start of date range to search events, in
-YYYY-MM-DD format and including this date.}
+YYYY-MM-DD format and including this date. Importantly, Sentinel-2 vessel
+detections are available since 2019-01-01.}
 
 \item{end_date}{Required. End of date range to search events, in
 YYYY-MM-DD format and excluding this date.}
@@ -43,11 +44,14 @@ YYYY-MM-DD format and excluding this date.}
 If either \code{"VESSEL_ID"} or \code{"MMSI"} is chosen, \code{spatial_aggregation} must be
 set to \code{TRUE}.}
 
-\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
-if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
+\item{spatial_aggregation}{Whether outputs should be aggregated in space.
+Must be \code{TRUE} if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}. When
+\code{spatial_aggregation = FALSE}, results will return with a \code{Lat} and \code{Lon}
+column and when \code{spatial_aggregation = TRUE} results will not contain these columns.}
 
-\item{filter_by}{Fields to filter Sentinel-2 vessel detections. See Details for
-possible options.}
+\item{filter_by}{Fields to filter Sentinel-2 vessel detections. Possible
+parameters are \code{flag}, \code{geartype}, \code{vessel_id}, \code{shiptype}, \code{matched},
+\code{length}. See Details for usage.}
 
 \item{key}{Character, API token. Defaults to \code{\link[=gfw_auth]{gfw_auth()}}.}
 
@@ -55,37 +59,34 @@ possible options.}
 purposes. When contacting the GFW team it will be useful to send this string.}
 }
 \description{
-Retrieve vessel detections from Sentinel-2 and convert response to tibble
+Retrieve optical Sentinel-2 vessel detections and convert response to tibble
 }
 \details{
 Possible filter options are:
 \itemize{
 \item \code{matched} – Whether detection matched with AIS data Example:
 \code{"matched='true'"} or \code{"matched='false'"}
-\item flag – Vessel flag state (when matched with AIS). Example:
+\item \code{flag} – Vessel flag state (when matched with AIS). Example:
 \code{"flag in ('ESP', 'USA')"}
 \item \code{vessel_id} – Vessel identifier (when matched with AIS). See the identity
 vignette for details about Vessel ID.
 \item \code{geartype} – Fishing gear type (when matched with AIS) → View
 \href{https://globalfishingwatch.org/our-apis/documentation#gear-types-supported}{supported gear types}.
 Example: \code{"geartype in ('tuna_purse_seines', 'driftnets')"}
-\item \code{neural_vessel_type} – AI classification based on neural network model.
-Values: <= 0.1: "Likely non-fishing", >= 0.9: "Likely fishing", 0.1 - 0.9: "Other/Unknown"
 \item \code{shiptype} – Vessel type classification (when matched with AIS) → See
 \href{https://globalfishingwatch.org/our-apis/documentation#vessel-types}{Vessel types}
+\item \code{length} - Vessel length bins, in meters:
+\itemize{
+\item \code{length = "<20"}
+\item \code{length = "20-60"}
+\item \code{length = "60-100"}
+\item \code{length = ">100"}
+}
 }
 
-For detailed information about the 4Wings SAR vessel detections API, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections
-}
-
-For more details on the 4Wings SAR vessel detections API data caveats, please
-refer to the official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-vessel-detections-data-caveats
-}
+For detailed information about the Optical Sentinel 2 Vessel Detections
+\href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/4wings#optical-sentinel-2-vessel-detections}{documentation}
+and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#optical-sentinel-2-vessel-detections-data-caveats}{Data Caveats}
 }
 \examples{
 \dontrun{
@@ -95,8 +96,8 @@ code_eez <- gfw_region_id(region = "Chile", region_source = "EEZ")
 gfw_s2_vessel_detections(spatial_resolution = "LOW",
                          temporal_resolution = "YEARLY",
                          group_by = "FLAG",
-                         start_date = "2021-01-01",
-                         end_date = "2022-01-01",
+                         start_date = "2019-01-01",
+                         end_date = "2020-01-01",
                          region = code_eez$id,
                          region_source = "EEZ",
                          key = gfw_auth())

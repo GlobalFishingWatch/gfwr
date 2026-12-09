@@ -16,8 +16,10 @@
 #' @param group_by Optional. Parameter to group by. Can be `"VESSEL_ID"`, `"FLAG"`,
 #' `"GEARTYPE"`, `"FLAGANDGEARTYPE"` or `"MMSI"`. If either `"VESSEL_ID"` or
 #' `"MMSI"` is chosen, `spatial_aggregation` must be set to `TRUE`.
-#' @param spatial_aggregation Whether outputs should be aggregated. Must be `TRUE`
-#' if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`
+#' @param spatial_aggregation Whether outputs should be aggregated in space.
+#' Must be `TRUE` if `group_by` is set to `"VESSEL_ID"` or `"MMSI"`. When
+#' `spatial_aggregation = FALSE`, results will return with a `Lat` and `Lon`
+#' column and when `spatial_aggregation = TRUE` results will not contain these columns.
 #' @param filter_by Fields to filter AIS-based apparent fishing effort. Possible
 #' options are `flag`, `shipname`, `geartype` and `id` (to filter for vessel ids).
 #'  Receives SQL expressions like `filter_by = "flag IN ('ESP')"`.
@@ -56,8 +58,8 @@
 #' # With grouping and `spatial_aggregation = NULL` or `FALSE`: Lat and Lon
 #' gfw_ais_fishing_hours(spatial_resolution = "LOW",
 #'            temporal_resolution = "YEARLY",
-#'            #group_by = "FLAG",
-#'            spatial_aggregation = TRUE,
+#'            group_by = "FLAG",
+#'            spatial_aggregation = FALSE,
 #'            start_date = "2021-01-01",
 #'            end_date = "2022-01-01",
 #'            region = code_eez$id,
@@ -73,7 +75,7 @@
 #'            region = code_eez$id,
 #'            region_source = "EEZ",
 #'            print_request = TRUE)
-#'  # If group_by = 'SSVID' or 'MMSI', spatial_aggregation needs to be TRUE,
+#'  # If group_by = 'VESSEL_ID' or 'MMSI', spatial_aggregation needs to be TRUE,
 #'  # otherwise will fail with error 404 Not Found.
 #' code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 #' gfw_ais_fishing_hours(spatial_resolution = "LOW",

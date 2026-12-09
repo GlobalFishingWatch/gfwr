@@ -11,7 +11,9 @@ A shapefile with a single polygon.
 gfw_test_shape
 }
 \description{
-An sf shapefile to show as an example of user-defined GeoJSON in \code{\link[=gfw_event]{gfw_event()}},
-\code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}}, \code{\link[=gfw_ais_presence]{gfw_ais_presence()}}, and \code{\link[=gfw_sar_vessel_detections]{gfw_sar_vessel_detections()}}
+An sf shapefile to show as an example of user-defined GeoJSON in all functions
+accepting a region argument: \code{\link[=gfw_event]{gfw_event()}}, \code{\link[=gfw_ais_fishing_hours]{gfw_ais_fishing_hours()}},
+\code{\link[=gfw_ais_presence]{gfw_ais_presence()}}, \code{\link[=gfw_sar_vessel_detections]{gfw_sar_vessel_detections()}}, \code{\link[=gfw_s2_vessel_detections]{gfw_s2_vessel_detections()}}
+and \code{\link[=gfw_bulk_report_create]{gfw_bulk_report_create()}}
 }
 \keyword{datasets}

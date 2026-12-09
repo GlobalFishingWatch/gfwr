@@ -42,8 +42,10 @@ YYYY-MM-DD format and excluding this date.}
 \code{"GEARTYPE"}, \code{"FLAGANDGEARTYPE"} or \code{"MMSI"}. If either \code{"VESSEL_ID"} or
 \code{"MMSI"} is chosen, \code{spatial_aggregation} must be set to \code{TRUE}.}
 
-\item{spatial_aggregation}{Whether outputs should be aggregated. Must be \code{TRUE}
-if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}}
+\item{spatial_aggregation}{Whether outputs should be aggregated in space.
+Must be \code{TRUE} if \code{group_by} is set to \code{"VESSEL_ID"} or \code{"MMSI"}. When
+\code{spatial_aggregation = FALSE}, results will return with a \code{Lat} and \code{Lon}
+column and when \code{spatial_aggregation = TRUE} results will not contain these columns.}
 
 \item{filter_by}{Fields to filter AIS-based apparent fishing effort. Possible
 options are \code{flag}, \code{shipname}, \code{geartype} and \code{id} (to filter for vessel ids).
@@ -69,30 +71,37 @@ See also \href{https://globalfishingwatch.org/dataset-and-code-fishing-activity/
 library(gfwr)
 # using region codes
 code_eez <- gfw_region_id(region = "CIV", region_source = "EEZ")
+# With grouping and `spatial_aggregation = NULL` or `FALSE`: Lat and Lon
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "YEARLY",
            group_by = "FLAG",
+           spatial_aggregation = FALSE,
            start_date = "2021-01-01",
            end_date = "2022-01-01",
            region = code_eez$id,
            region_source = "EEZ",
            print_request = TRUE)
+# With spatial_aggregation = TRUE, no lat lon columns:
+gfw_ais_fishing_hours(spatial_resolution = "LOW",
+           temporal_resolution = "YEARLY",
+           group_by = "FLAG",
+           spatial_aggregation = TRUE,
+           start_date = "2021-01-01",
+           end_date = "2022-01-01",
+           region = code_eez$id,
+           region_source = "EEZ",
+           print_request = TRUE)
+ # If group_by = 'VESSEL_ID' or 'MMSI', spatial_aggregation needs to be TRUE,
+ # otherwise will fail with error 404 Not Found.
 code_mpa <- gfw_region_id(region = "Galapagos", region_source = "MPA")
 gfw_ais_fishing_hours(spatial_resolution = "LOW",
            temporal_resolution = "MONTHLY",
-           group_by = "FLAG",
+           group_by = "MMSI",
+           spatial_aggregation = TRUE,
            start_date = "2022-01-01",
            end_date = "2023-01-01",
            region = code_mpa$id[3],
            region_source = "MPA")
-code_rfmo <- gfw_region_id(region = "IATTC", region_source = "RFMO")
-gfw_ais_fishing_hours(spatial_resolution = "LOW",
-           temporal_resolution = "MONTHLY",
-           spatial_aggregation = TRUE,
-           start_date = "2022-01-01",
-           end_date = "2023-01-01",
-           region = code_rfmo$id[1],
-           region_source = "RFMO")
 #using a sf from disk /loading a test sf object
 data(gfw_test_shape)
 gfw_ais_fishing_hours(spatial_resolution = "LOW",

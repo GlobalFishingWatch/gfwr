@@ -20,7 +20,7 @@ NULL
 #' production API base URL: `"https://gateway.api.globalfishingwatch.org/v3/"`.
 #'
 #' @name gfw_base_url
-#' @keywords internal
+#' @noRd
 gfw_base_url <- function() {
   url <- Sys.getenv("GFW_BASE_URL", unset = "")
   url <- trimws(url)
@@ -35,6 +35,23 @@ gfw_base_url <- function() {
 #' Get user API token from .Renviron
 #'
 #' @name gfw_auth
+#' @details
+#' The use of `gfwr` requires a GFW API token, which users can request from the
+#' [GFW API Portal](https://globalfishingwatch.org/our-apis/tokens).
+#'
+#' Save this token to your `.Renviron` file using [usethis::edit_r_environ()]
+#' and adding a variable named `GFW_TOKEN` to the file:
+#'
+#' `GFW_TOKEN="PASTE_YOUR_TOKEN_HERE"`
+#'
+#' Save the `.Renviron` file and restart the R session to make the edit effective.
+#'
+#' `gfwr` functions are set to use `key = gfw_auth()` by default so in general
+#' you shouldn’t need to refer to the key in your function calls.
+#' If the token configuration was not done properly you will see the following error:
+#'    Error in `httr2::req_perform()`:
+#'      ! HTTP 401 Unauthorized.
+#'
 #' @export
 gfw_auth <- function() {
   # Define authorization token
@@ -44,23 +61,22 @@ gfw_auth <- function() {
 
 #' Set user agent for gfwr API requests
 #' @name gfw_user_agent
-#' @export
-#' @keywords internal
+#' @noRd
 gfw_user_agent <- function() {
   # Define user agent version
-  return("gfwr/4.0.0 (https://github.com/GlobalFishingWatch/gfwr)")
+  return(paste("gfwr/", utils::packageVersion("gfwr"), "(https://github.com/GlobalFishingWatch/gfwr)"))
 }
 
 #' Basic function to make length 1 lists into characters
 #' @name make_char
-#' @keywords internal
+#' @noRd
 make_char <- function(col) {
   ifelse(is.list(col) & lengths(col) == 1, as.character(col), col)
 }
 
 #' Helper function to convert datetime responses
 #' @name make_datetime
-#' @keywords internal
+#' @noRd
 make_datetime <- function(x) {
   as.POSIXct(as.character(x), format = "%Y-%m-%dT%H:%M:%S", tz = "UTC")
 }
@@ -84,15 +100,15 @@ make_datetime <- function(x) {
 #'
 #' @examples
 #' \dontrun{
-#' req <- httr2::request("https://gateway.api.globalfishingwatch.org/v3/4wings/report") |>
-#'   httr2::req_headers(Authorization = paste("Bearer", "...")) |>
-#'   httr2::req_error(body = \(resp) parse_response_error(resp)$formatted)
+#' req <-
+#' httr2::request("https://gateway.api.globalfishingwatch.org/v3/4wings/report") |>
+#' httr2::req_headers(Authorization = paste("Bearer", "...")) |>
+#' httr2::req_error(body = \(resp) parse_response_error(resp)$formatted)
 #'
 #' resp <- req |> httr2::req_perform()
 #' }
 #'
-#' @keywords internal
-#' @export
+#' @noRd
 parse_response_error <- function(resp) {
   status_code <- httr2::resp_status(resp)
   error <- httr2::resp_status_desc(resp)
@@ -219,7 +235,7 @@ parse_response_error <- function(resp) {
 #' @importFrom httr2 req_perform
 #' @importFrom httr2 resp_body_json
 #' @importFrom httr2 req_user_agent
-#' @keywords internal
+#' @noRd
 # API request function
 gfw_api_request <- function(endpoint, key) {
   # Make initial API request
@@ -279,8 +295,7 @@ gfw_api_request <- function(endpoint, key) {
 #' @param type The type of data to paste, will be "events", "datasets", or "vessel" depending on the context
 #' @return A named vector in the format required by the API, with names followed
 #' by a zero-indexed suffix (ex. datasets\\[0\\])
-#' @keywords internal
-#' @export
+#' @noRd
 #' @examples
 #' vector_to_array(x = 1, type = "vessel")
 #' vector_to_array(x = "a", type = "vessel")
@@ -300,9 +315,10 @@ vector_to_array <- function(x, type = "vessel") {
 #'
 #' @param sf_shape The sf shapefile to transform
 #' @param endpoint The GFW endpoint destination for the geojson ("raster" or "event")
-#' @returns A correctly-formatted geojson to be used in [gfw_ais_fishing_hours()] or [gfw_event()]
+#' @returns A correctly-formatted geojson to be used in functions that accept sf
+#' objects like [gfw_ais_fishing_hours()] or [gfw_event()]
 #' @importFrom geojsonsf sf_geojson
-#' @keywords internal
+#' @noRd
 
 sf_to_geojson <- function(sf_shape, endpoint = "raster") {
   geoj <- geojsonsf::sf_geojson(sf_shape)

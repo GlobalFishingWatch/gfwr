@@ -1,4 +1,3 @@
-#'
 #' Function to get API dataset name for given event type
 #'
 #' @param dataset_type Type of dataset to get API dataset name for. It can be "raster",
@@ -7,7 +6,7 @@
 #' @importFrom httr2 request
 #' @importFrom httr2 req_url_path_append
 #' @importFrom httr2 req_url_query
-#' @keywords internal
+#' @noRd
 
 gfw_endpoint <- function(dataset_type,
                          ...) {
@@ -96,8 +95,8 @@ gfw_endpoint <- function(dataset_type,
 #' @param dataset_type Type of identity dataset to get API dataset name for. It can be a vector with any combination of "support_vessel", "carrier_vessel" or "fishing_vessel"
 #' @param search_type Type of vessel search to perform. Can be "search" or "id". "advanced" is no longer in use as of gfwr 2.0.0 and basic and advanced options can be accessed with parameters query and where
 #' @param ids optional, a vector with vessel ids
-#' @keywords internal
 #' @param ... Other arguments that would depend on the dataset type.
+#' @noRd
 
 gfw_identity_endpoint <- function(dataset_type,
                                   search_type,

@@ -10,14 +10,10 @@
 #' status is `"done"`, download its files with [gfw_bulk_report_download()].
 #'
 #' @details
-#' For detailed information about the Get Bulk Report by ID API endpoint, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id
-#' - https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-#'
-#' For more details on the Get Bulk Report by ID data caveats, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
+#' For detailed information about the Bulk Download API, please
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)
 #'
 #' @param id Required. Character. Unique identifier (ID) of the bulk report. Can
 #' be retrieved either in the output of [gfw_bulk_report_create()] or by

@@ -44,18 +44,10 @@ function to check the status of a previously created bulk report. Once its
 status is \code{"done"}, download its files with \code{\link[=gfw_bulk_report_download]{gfw_bulk_report_download()}}.
 }
 \details{
-For detailed information about the Get Bulk Report by ID API endpoint, please refer to the
-official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id
-\item https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-}
-
-For more details on the Get Bulk Report by ID data caveats, please refer to the
-official Global Fishing Watch API documentation:
-\itemize{
-\item https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
-}
+For detailed information about the Bulk Download API, please
+refer to the official
+\href{https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id}{documentation}
+and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats}{Fixed Infrastructure Data Caveats}
 }
 \examples{
 \dontrun{

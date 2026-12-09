@@ -1,4 +1,4 @@
-#' Base function to get vessel information from API and convert response to tibble
+#' Get vessel information from API and convert response to tibble
 #'
 #' @param search_type Type of vessel search to perform. Can be `"search"` (the
 #' default) to search for identity markers or `"id"` to search per `vesselId`.
@@ -143,9 +143,9 @@ gfw_vessel_info <- function(query = NULL,
 
   #Default is search
   # Search id - ID search now receives a vector
-  if (search_type == "id" & is.null(ids)) stop("parameter 'ids' must be specified when search_type = 'id'")
-  if (!is.null("ids") & is.null(where) & is.null(query) & search_type == "search") stop("search_type must be 'id' when ids are specified")
-  if (!is.null("ids") & search_type == "id") {
+  if (search_type == "id" && is.null(ids)) stop("parameter 'ids' must be specified when search_type = 'id'")
+  if (!is.null(ids) && is.null(where) && is.null(query) && search_type == "search") stop("search_type must be 'id' when ids are specified")
+  if (!is.null(ids) && search_type == "id") {
     path_append <- "vessels"
     ids <- vector_to_array(ids, type = "ids")
     args <- c(args, ids)

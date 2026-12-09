@@ -9,3 +9,20 @@ gfw_auth()
 \description{
 Get user API token from .Renviron
 }
+\details{
+The use of \code{gfwr} requires a GFW API token, which users can request from the
+\href{https://globalfishingwatch.org/our-apis/tokens}{GFW API Portal}.
+
+Save this token to your \code{.Renviron} file using \code{\link[usethis:edit_r_environ]{usethis::edit_r_environ()}}
+and adding a variable named \code{GFW_TOKEN} to the file:
+
+\code{GFW_TOKEN="PASTE_YOUR_TOKEN_HERE"}
+
+Save the \code{.Renviron} file and restart the R session to make the edit effective.
+
+\code{gfwr} functions are set to use \code{key = gfw_auth()} by default so in general
+you shouldn’t need to refer to the key in your function calls.
+If the token configuration was not done properly you will see the following error:
+Error in \code{httr2::req_perform()}:
+! HTTP 401 Unauthorized.
+}

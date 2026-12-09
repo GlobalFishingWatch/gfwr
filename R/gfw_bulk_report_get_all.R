@@ -6,14 +6,10 @@
 #' filtering criteria.
 #'
 #' @details
-#' For detailed information about the Get All Bulk Reports API endpoint, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#get-all-bulk-reports-by-user
-#' - https://globalfishingwatch.org/our-apis/documentation#bulk-download-api
-#'
-#' For more details on the Get All Bulk Reports data caveats, please refer to the
-#' official Global Fishing Watch API documentation:
-#' - https://globalfishingwatch.org/our-apis/documentation#sar-fixed-infrastructure-data-caveats
+#' For detailed information about the Bulk Download API, please
+#' refer to the official
+#' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)
 #'
 #' @param limit Optional. Integer. Maximum number of bulk reports to return.
 #' Defaults to `99999`. Example: `99999`.
