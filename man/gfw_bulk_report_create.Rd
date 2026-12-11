@@ -7,9 +7,9 @@
 gfw_bulk_report_create(
   name = NULL,
   dataset = "public-fixed-infrastructure-data:latest",
-  geojson = NULL,
-  format = "CSV",
+  region_source = NULL,
   region = NULL,
+  format = "CSV",
   filters = NULL,
   key = gfw_auth(),
   print_request = FALSE
@@ -22,16 +22,23 @@ gfw_bulk_report_create(
 Defaults to \code{"public-fixed-infrastructure-data:latest"}.
 Allowed values: \code{"public-fixed-infrastructure-data:latest"}.}
 
-\item{geojson}{Optional. Character string, a nested list representing GeoJSON or an \code{sf}, \code{sfc}, \code{sfg} object.
-Custom GeoJSON geometry to filter the bulk report. Defaults to \code{NULL}.
-Example: \verb{list(type = "Polygon", coordinates = [...])}.}
+\item{region_source}{Optional. Character. Source of the region used to
+filter the bulk report: \code{"EEZ"}, \code{"MPA"}, \code{"RFMO"} or \code{"USER_SHAPEFILE"}.
+Case-insensitive. Must be given together with \code{region}. When both are
+\code{NULL} (the default), the bulk report is not filtered by area.}
+
+\item{region}{Optional. The region used to filter the bulk report, together
+with \code{region_source}:
+\itemize{
+\item For \code{"EEZ"}, \code{"MPA"} and \code{"RFMO"}, a single region id (numeric or
+character), as returned by \code{\link[=gfw_region_id]{gfw_region_id()}} or \code{\link[=gfw_regions]{gfw_regions()}}.
+\item For \code{"USER_SHAPEFILE"}, an \code{sf}, \code{sfc} or \code{sfg} polygon, a GeoJSON
+string, or a nested list representing GeoJSON. Coordinates must be in
+WGS84 (EPSG:4326).
+}}
 
 \item{format}{Character. Bulk report result format. Defaults to \code{"CSV"}.
 Allowed values: \code{"JSON"}, \code{"CSV"}.}
-
-\item{region}{Optional. List. Predefined region information to filter the bulk report.
-Must contain \code{dataset} (one of \code{"public-eez-areas"}, \code{"public-mpa-all"}, \code{"public-rfmo"})
-and \code{id} (non-empty string). Defaults to \code{NULL}. Example: \code{list(dataset = "public-eez-areas", id = "8466")}.}
 
 \item{filters}{Optional. Character vector. Filters to apply when generating the bulk report.
 Example: \code{c("label = 'oil'")}.}
@@ -61,8 +68,8 @@ containing following columns:
 }
 \description{
 Generates a bulk report based on specified filters and spatial parameters
-(GeoJSON or predefined regions).
-This endpoint is currently available for \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2}{Fixed infrastructure detections from Sentinel-1 and Sentinel-2},
+(a predefined EEZ, MPA or RFMO, or a user-provided polygon).
+This endpoint is currently available for \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2}{Fixed infrastructure detections from Sentinel-1 and Sentinel-2}.
 
 The function returns immediately after the bulk report is created, without
 waiting for it to be generated. Use the returned \code{id} to check its status
@@ -70,7 +77,7 @@ with \code{\link[=gfw_bulk_report_by_id]{gfw_bulk_report_by_id()}} or \code{\lin
 its files with \code{\link[=gfw_bulk_report_download]{gfw_bulk_report_download()}} once its status is \code{"done"}.
 
 \strong{Disclaimer:}
-Depending on the complexity and size of your request (e.g., large geojson or region,
+Depending on the complexity and size of your request (e.g., large region,
 long date range etc), generating the bulk report can take several minutes to
 several hours.
 }
@@ -84,15 +91,14 @@ and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-
 \dontrun{
 library(gfwr)
 
-# Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
+# Fixed infrastructure with oil structure filters in the Argentinian EEZ
+code_eez <- gfw_region_id(region = "ARG", region_source = "EEZ")
 report_region <- gfw_bulk_report_create(
   name = "fixed_infrastructure-gfwr-package-example-1",
   dataset = "public-fixed-infrastructure-data:latest",
   format = "CSV",
-  region = list(
-    dataset = "public-eez-areas",
-    id = "8466"
-  ),
+  region_source = "EEZ",
+  region = code_eez$id[1],
   filters = c(
     "label = 'oil'",
     "structure_start_date between '2020-01-01' and '2025-01-01'"
@@ -100,30 +106,14 @@ report_region <- gfw_bulk_report_create(
   print_request = TRUE
 )
 
-# Create a bulk report for SAR fixed infrastructure with oil structure filters using custom GeoJSON
-geojson <- list(
-  type = "Polygon",
-  coordinates = list(
-    list(
-      c(-180.0, -85.0511287798066),
-      c(-180.0, 0.0),
-      c(0.0, 0.0),
-      c(0.0, -85.0511287798066),
-      c(-180.0, -85.0511287798066)
-    )
-  )
-)
-
-report_geojson <- gfw_bulk_report_create(
+# Same filters using a custom polygon (sf object)
+data(gfw_test_shape)
+report_shape <- gfw_bulk_report_create(
   name = "fixed_infrastructure-gfwr-package-example-2",
-  dataset = "public-fixed-infrastructure-data:latest",
   format = "CSV",
-  geojson = geojson,
-  filters = c(
-    "label = 'oil'",
-    "structure_start_date between '2020-01-01' and '2025-01-01'"
-  ),
-  print_request = TRUE
+  region_source = "USER_SHAPEFILE",
+  region = gfw_test_shape,
+  filters = "label = 'oil'"
 )
 }
 

@@ -20,7 +20,7 @@ package will fail.
 
 - This version has been updated to implement `spatial_aggregation` and reflect 
 these changes. The main effect of this change is that __4Wings requests grouped by
-`MMSI` and `VESSEL_ID` require `spatial_agreggation = TRUE`, and these results 
+`MMSI` and `VESSEL_ID` require `spatial_aggregation = TRUE`, and these results 
 will no longer have `lat` and `lon` columns__. Only requests grouped by other 
 parameters (`FLAG`, `GEARTYPE`, `FLAGANDGEARTYPE`) will have spatialized results. 
 
@@ -88,7 +88,8 @@ Two auxiliary functions help access reports ID if needed
     valid value is `"POTENTIAL_RELATED_SELF_REPORTED_INFO"`. Previously, 
     `includes` was not validated against `search_type` and could produce 
     silently incorrect API requests.
-  - `gfw_api_request()` internal fix of pagination loop
+    
+- **`gfw_api_request()`** internal fix of pagination loop
 
 ## Improvements
 

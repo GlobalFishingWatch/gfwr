@@ -2,9 +2,9 @@
 #'
 #' @description
 #' Generates a bulk report based on specified filters and spatial parameters
-#' (GeoJSON or predefined regions).
+#' (a predefined EEZ, MPA or RFMO, or a user-provided polygon).
 #' This endpoint is currently available for [Fixed infrastructure detections from
-#' Sentinel-1 and Sentinel-2](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2),
+#' Sentinel-1 and Sentinel-2](https://globalfishingwatch.org/our-apis/documentation/docs/v3/bulk-download#fixed-infrastructure-detections-from-sentinel-1-and-sentinel-2).
 #'
 #' The function returns immediately after the bulk report is created, without
 #' waiting for it to be generated. Use the returned `id` to check its status
@@ -12,7 +12,7 @@
 #' its files with [gfw_bulk_report_download()] once its status is `"done"`.
 #'
 #' **Disclaimer:**
-#' Depending on the complexity and size of your request (e.g., large geojson or region,
+#' Depending on the complexity and size of your request (e.g., large region,
 #' long date range etc), generating the bulk report can take several minutes to
 #' several hours.
 #'
@@ -22,19 +22,31 @@
 #' Defaults to `"public-fixed-infrastructure-data:latest"`.
 #' Allowed values: `"public-fixed-infrastructure-data:latest"`.
 #'
-#' @param geojson Optional. Character string, a nested list representing GeoJSON or an `sf`, `sfc`, `sfg` object.
-#' Custom GeoJSON geometry to filter the bulk report. Defaults to `NULL`.
-#' Example: `list(type = "Polygon", coordinates = [...])`.
+#' @param region_source Optional. Character. Source of the region used to
+#'   filter the bulk report: `"EEZ"`, `"MPA"`, `"RFMO"` or `"USER_SHAPEFILE"`.
+#'   Case-insensitive. Must be given together with `region`. When both are
+#'   `NULL` (the default), the bulk report is not filtered by area.
+#'
+#' @param region Optional. The region used to filter the bulk report, together
+#'   with `region_source`:
+#'   * For `"EEZ"`, `"MPA"` and `"RFMO"`, a single region id (numeric or
+#'     character), as returned by [gfw_region_id()] or [gfw_regions()].
+#'   * For `"USER_SHAPEFILE"`, an `sf`, `sfc` or `sfg` polygon, a GeoJSON
+#'     string, or a nested list representing GeoJSON. Coordinates must be in
+#'     WGS84 (EPSG:4326).
 #'
 #' @param format Character. Bulk report result format. Defaults to `"CSV"`.
 #' Allowed values: `"JSON"`, `"CSV"`.
 #'
-#' @param region Optional. List. Predefined region information to filter the bulk report.
-#' Must contain `dataset` (one of `"public-eez-areas"`, `"public-mpa-all"`, `"public-rfmo"`)
-#' and `id` (non-empty string). Defaults to `NULL`. Example: `list(dataset = "public-eez-areas", id = "8466")`.
-#'
 #' @param filters Optional. Character vector. Filters to apply when generating the bulk report.
-#' Example: `c("label = 'oil'")`.
+#' For `public-fixed-infrastructure-data:latest`, available filters include:
+#' - `label` (`oil`, `wind`, `unknown`)
+#' - `structure_start_date` (date format YYYY-MM-DD)
+#'  - `structure_end_date` (date format YYYY-MM-DD)
+#'  - `label_confidence` (`low`, `medium`, `high`)
+#'  - `structure_id` (integer or string)
+#'  Example:
+#'    `c("label = 'oil'", "structure_start_date between '2020-01-01' and '2025-01-01'")`
 #'
 #' @param key Character. API token. Defaults to [gfw_auth()].
 #'
@@ -69,15 +81,14 @@
 #' \dontrun{
 #' library(gfwr)
 #'
-#' # Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
+#' # Fixed infrastructure with oil structure filters in the Argentinian EEZ
+#' code_eez <- gfw_region_id(region = "ARG", region_source = "EEZ")
 #' report_region <- gfw_bulk_report_create(
 #'   name = "fixed_infrastructure-gfwr-package-example-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
-#'   region = list(
-#'     dataset = "public-eez-areas",
-#'     id = "8466"
-#'   ),
+#'   region_source = "EEZ",
+#'   region = code_eez$id[1],
 #'   filters = c(
 #'     "label = 'oil'",
 #'     "structure_start_date between '2020-01-01' and '2025-01-01'"
@@ -85,38 +96,22 @@
 #'   print_request = TRUE
 #' )
 #'
-#' # Create a bulk report for SAR fixed infrastructure with oil structure filters using custom GeoJSON
-#' geojson <- list(
-#'   type = "Polygon",
-#'   coordinates = list(
-#'     list(
-#'       c(-180.0, -85.0511287798066),
-#'       c(-180.0, 0.0),
-#'       c(0.0, 0.0),
-#'       c(0.0, -85.0511287798066),
-#'       c(-180.0, -85.0511287798066)
-#'     )
-#'   )
-#' )
-#'
-#' report_geojson <- gfw_bulk_report_create(
+#' # Same filters using a custom polygon (sf object)
+#' data(gfw_test_shape)
+#' report_shape <- gfw_bulk_report_create(
 #'   name = "fixed_infrastructure-gfwr-package-example-2",
-#'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
-#'   geojson = geojson,
-#'   filters = c(
-#'     "label = 'oil'",
-#'     "structure_start_date between '2020-01-01' and '2025-01-01'"
-#'   ),
-#'   print_request = TRUE
+#'   region_source = "USER_SHAPEFILE",
+#'   region = gfw_test_shape,
+#'   filters = "label = 'oil'"
 #' )
 #' }
 #'
 gfw_bulk_report_create <- function(name = NULL,
                                    dataset = "public-fixed-infrastructure-data:latest",
-                                   geojson = NULL,
-                                   format = "CSV",
+                                   region_source = NULL,
                                    region = NULL,
+                                   format = "CSV",
                                    filters = NULL,
                                    key = gfw_auth(),
                                    print_request = FALSE) {
@@ -155,72 +150,11 @@ gfw_bulk_report_create <- function(name = NULL,
     filters <- as.list(trimws(filters))
   }
 
-  ## Validate region ----------------------------------------------------------
-  if (!is.null(region)) {
-    if (!is.list(region)) {
-      cli::cli_abort("`region` must be a list containing `dataset` and `id`.")
-    }
-
-    region_dataset <- trimws(as.character(region$dataset))
-    if (!rlang::is_string(region_dataset) || !nzchar(region_dataset)) {
-      cli::cli_abort("`region$dataset` is required and must be a non-empty character string.")
-    }
-    region_dataset <- rlang::arg_match0(
-      arg = region_dataset,
-      values = c("public-eez-areas", "public-mpa-all", "public-rfmo"),
-      arg_nm = "region$dataset"
-    )
-
-    region_id <- trimws(as.character(region$id))
-    if (!rlang::is_string(region_id) || !nzchar(region_id)) {
-      cli::cli_abort("`region$id` is required and must be a non-empty character string.")
-    }
-
-    region <- list(dataset = region_dataset, id = region_id)
-  }
-
-  ## Validate geojson ---------------------------------------------------------
-  if (!is.null(geojson)) {
-    geojson_sf_obj <- tryCatch(
-      {
-
-        if (inherits(geojson, "sf")) {
-          geojson
-        } else if (inherits(geojson, "sfc")) {
-          sf::st_sf(geometry = geojson)
-        } else if (inherits(geojson, "sfg")) {
-          sf::st_sf(geometry = sf::st_sfc(geojson, crs = 4326))
-        } else if (rlang::is_string(geojson)) {
-          geojsonsf::geojson_sf(geojson)
-        } else if (is.list(geojson) && !rlang::is_empty(geojson) && rlang::is_named(geojson)) {
-          geojson |>
-            jsonlite::toJSON(auto_unbox = TRUE) |>
-            geojsonsf::geojson_sf()
-        } else {
-          cli::cli_abort("`geojson` must be a sf/sfc/sfg object, character string (JSON)
-          or a nested list representing GeoJSON.")
-        }
-      },
-      error = function(e) {
-        cli::cli_abort(
-          message = "`geojson` could not be parsed into a valid spatial object.
-          Ensure it is a valid sf/sfc/sfg object, character string (JSON) or a nested list representing GeoJSON.",
-          parent = e
-        )
-      }
-    )
-
-    if (any(sf::st_is_empty(geojson_sf_obj)) || !all(sf::st_is_valid(geojson_sf_obj))) {
-      cli::cli_abort(
-        message = "`geojson` is not a valid spatial object.
-          Ensure it is a valid sf/sfc/sfg object, character string (JSON) or a nested list representing GeoJSON.",
-      )
-    }
-
-    geojson <- geojson_sf_obj |>
-      geojsonsf::sf_geojson(atomise = TRUE) |>
-      jsonlite::fromJSON(simplifyVector = FALSE)
-  }
+  ## Validate region_source and region ---------------------------------------
+  region_body <- gfw_bulk_report_region(
+    region_source = region_source,
+    region = region
+  )
 
   ## Validate key -------------------------------------------------------------
   if (!rlang::is_string(key) || !nzchar(key)) {
@@ -228,13 +162,14 @@ gfw_bulk_report_create <- function(name = NULL,
   }
 
   ## Build API request body ---------------------------------------------------
-  req_body <- list(
-    name = name,
-    dataset = dataset,
-    geojson = geojson,
-    format = format,
-    region = region,
-    filters = filters
+  req_body <- c(
+    list(
+      name = name,
+      dataset = dataset,
+      format = format,
+      filters = filters
+    ),
+    region_body
   ) |> purrr::discard(is.null)
 
   ## Build API request --------------------------------------------------------
@@ -274,4 +209,107 @@ gfw_bulk_report_create <- function(name = NULL,
   ))
 
   return(resp_df)
+}
+
+# Build the spatial part of the bulk report request body from `region_source`
+# and `region`, using the same conventions as gfw_4wings() and gfw_event().
+# Returns `list(region = list(dataset, id))`, `list(geojson = <list>)` or
+# `list()` when no spatial filter is requested.
+gfw_bulk_report_region <- function(region_source = NULL,
+                                   region = NULL,
+                                   call = rlang::caller_env()) {
+  if (is.null(region_source) && is.null(region)) {
+    return(list())
+  }
+  if (is.null(region_source) || is.null(region)) {
+    cli::cli_abort(
+      "{.arg region_source} and {.arg region} must be supplied together.",
+      call = call
+    )
+  }
+  if (!rlang::is_string(region_source)) {
+    cli::cli_abort("{.arg region_source} must be a single string.", call = call)
+  }
+
+  region_source <- rlang::arg_match0(
+    arg = toupper(trimws(region_source)),
+    values = c("EEZ", "MPA", "RFMO", "USER_SHAPEFILE"),
+    arg_nm = "region_source",
+    error_call = call
+  )
+
+  if (region_source == "USER_SHAPEFILE") {
+    return(list(geojson = gfw_bulk_report_geojson(region, call = call)))
+  }
+
+  if (inherits(region, c("sf", "sfc", "sfg"))) {
+    cli::cli_abort(
+      c(
+        "{.arg region} is a spatial object but {.arg region_source} is {.val {region_source}}.",
+        "i" = "Use {.code region_source = \"USER_SHAPEFILE\"} for custom polygons."
+      ),
+      call = call
+    )
+  }
+  if (length(region) != 1 || !(is.numeric(region) || is.character(region)) ||
+      is.na(region) || !nzchar(trimws(as.character(region)))) {
+    cli::cli_abort(
+      "{.arg region} must be a single {region_source} id (numeric or character).",
+      call = call
+    )
+  }
+
+  dataset <- switch(region_source,
+    EEZ = "public-eez-areas",
+    MPA = "public-mpa-all",
+    RFMO = "public-rfmo"
+  )
+  list(region = list(dataset = dataset, id = trimws(as.character(region))))
+}
+
+# Validate a user polygon and convert it to a GeoJSON list for the request body.
+gfw_bulk_report_geojson <- function(region, call = rlang::caller_env()) {
+  region_sf <- tryCatch(
+    {
+      if (inherits(region, "sf")) {
+        region
+      } else if (inherits(region, "sfc")) {
+        sf::st_sf(geometry = region)
+      } else if (inherits(region, "sfg")) {
+        sf::st_sf(geometry = sf::st_sfc(region, crs = 4326))
+      } else if (rlang::is_string(region)) {
+        geojsonsf::geojson_sf(region)
+      } else if (is.list(region) && !rlang::is_empty(region) && rlang::is_named(region)) {
+        region |>
+          jsonlite::toJSON(auto_unbox = TRUE) |>
+          geojsonsf::geojson_sf()
+      } else {
+        cli::cli_abort("unsupported type")
+      }
+    },
+    error = function(e) {
+      cli::cli_abort(
+        c(
+          "{.arg region} could not be parsed into a valid spatial object.",
+          "i" = "With {.code region_source = \"USER_SHAPEFILE\"}, supply an sf/sfc/sfg polygon, a GeoJSON string or a nested list representing GeoJSON."
+        ),
+        parent = e,
+        call = call
+      )
+    }
+  )
+
+  if (any(sf::st_is_empty(region_sf)) || !all(sf::st_is_valid(region_sf))) {
+    cli::cli_abort(
+      "{.arg region} is empty or not a valid geometry.",
+      call = call
+    )
+  }
+  if (!all(sf::st_geometry_type(region_sf) %in% c("POLYGON", "MULTIPOLYGON"))) {
+    cli::cli_abort("{.arg region} must be a POLYGON or MULTIPOLYGON.", call = call)
+  }
+
+  region_sf |>
+    geojsonsf::sf_geojson(atomise = TRUE) |>
+    jsonlite::fromJSON(simplifyVector = FALSE)
 }

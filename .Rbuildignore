@@ -2,6 +2,7 @@
 ^\.Rproj\.user$
 ^README\.Rmd$
 ^LICENSE\.md$
+bulk-reports
 CodeOfConduct.md
 CONTRIBUTING.md
 docs/
