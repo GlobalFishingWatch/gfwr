@@ -39,7 +39,14 @@
 #' Allowed values: `"JSON"`, `"CSV"`.
 #'
 #' @param filters Optional. Character vector. Filters to apply when generating the bulk report.
-#' Example: `c("label = 'oil'")`.
+#' For `public-fixed-infrastructure-data:latest`, available filters include:
+#' - `label` (`oil`, `wind`, `unknown`)
+#' - `structure_start_date` (date format YYYY-MM-DD)
+#'  - `structure_end_date` (date format YYYY-MM-DD)
+#'  - `label_confidence` (`low`, `medium`, `high`)
+#'  - `structure_id` (integer or string)
+#'  Example:
+#'    `c("label = 'oil'", "structure_start_date between '2020-01-01' and '2025-01-01'")`
 #'
 #' @param key Character. API token. Defaults to [gfw_auth()].
 #'

@@ -64,7 +64,7 @@ gfw_auth <- function() {
 #' @noRd
 gfw_user_agent <- function() {
   # Define user agent version
-  return(paste("gfwr/", utils::packageVersion("gfwr"), "(https://github.com/GlobalFishingWatch/gfwr)"))
+  return(paste0("gfwr/", utils::packageVersion("gfwr"), "(https://github.com/GlobalFishingWatch/gfwr)"))
 }
 
 #' Basic function to make length 1 lists into characters

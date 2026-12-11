@@ -24,7 +24,7 @@
 #' For detailed information about the Bulk Download API, please
 #' refer to the official
 #' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
-#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)#'
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)
 #'
 #' @param id Required. Character. Unique identifier (ID) of the bulk report, as
 #' returned by [gfw_bulk_report_create()]. Example:

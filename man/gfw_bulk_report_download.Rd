@@ -82,7 +82,7 @@ The function will throw an error if:
 For detailed information about the Bulk Download API, please
 refer to the official
 \href{https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id}{documentation}
-and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats}{Fixed Infrastructure Data Caveats}#'
+and \href{https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats}{Fixed Infrastructure Data Caveats}
 }
 \examples{
 \dontrun{

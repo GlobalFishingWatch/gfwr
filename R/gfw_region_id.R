@@ -124,14 +124,14 @@ gfw_region_id <- function(region = NULL,
 
     if (!region_source %in% c("EEZ", "MPA", "RFMO")) stop("Enter valid region source")
 
-  result <- gfw_endpoint(dataset_type = region_source) %>%
-    httr2::req_headers(Authorization = paste("Bearer", key, sep = " ")) %>%
-    httr2::req_user_agent(gfw_user_agent()) %>%
-    #httr2::req_error(body = parse_response_error) %>%
-    httr2::req_perform(.) %>%
-    httr2::resp_body_json(.) %>%
-    dplyr::bind_rows() %>%
-    dplyr::relocate("id")
+  # result <- gfw_endpoint(dataset_type = region_source) %>%
+  #   httr2::req_headers(Authorization = paste("Bearer", key, sep = " ")) %>%
+  #   httr2::req_user_agent(gfw_user_agent()) %>%
+  #   #httr2::req_error(body = parse_response_error) %>%
+  #   httr2::req_perform(.) %>%
+  #   httr2::resp_body_json(.) %>%
+  #   dplyr::bind_rows() %>%
+  #   dplyr::relocate("id")
   if (region_source == "EEZ") {
 
     # Make data available

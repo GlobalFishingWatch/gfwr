@@ -18,7 +18,7 @@
 #' For detailed information about the Bulk Download API, please
 #' refer to the official
 #' [documentation](https://globalfishingwatch.org/our-apis/documentation#get-bulk-report-by-id)
-#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)#'
+#' and [Fixed Infrastructure Data Caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats#sar-fixed-infrastructure-data-caveats)
 #'
 #' @param id Required. Character. Unique identifier (ID) of the bulk report. Example:
 #' `"adbb9b62-5c08-4142-82e0-b2b575f3e058"`.
@@ -60,7 +60,7 @@
 #'
 #' # Create a bulk report for SAR fixed infrastructure with oil structure filters in Argentina EEZ
 #' report_created <- gfw_bulk_report_create(
-#'   name = "sar-vessel-detection-gfwr-package-example-poll-wait-1",
+#'   name = "gfwr-bulk-report-poll-wait-1",
 #'   dataset = "public-fixed-infrastructure-data:latest",
 #'   format = "CSV",
 #'   region_source = "EEZ",
